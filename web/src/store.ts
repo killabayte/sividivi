@@ -1,11 +1,13 @@
 // Everything the site remembers lies in the browser under this prefix. Sites under one github.io name share one
 // storage. The number changes when old values can no longer be read.
 const prefix = "sividivi:1:";
+/** What a browser refused to keep. It lasts until the page is closed. */
+const refused = new Map<string, string>();
 
-/** The saved value, or `fallback` when there is none, when it is damaged or when the browser refuses storage. */
+/** The saved value, or `fallback` when there is none or when it is damaged. */
 export function load<T>(key: string, fallback: T, valid: (value: unknown) => value is T): T {
   try {
-    const kept = localStorage.getItem(prefix + key);
+    const kept = refused.get(key) ?? localStorage.getItem(prefix + key);
     if (kept === null) return fallback;
     const value: unknown = JSON.parse(kept);
     return valid(value) ? value : fallback;
@@ -14,14 +16,12 @@ export function load<T>(key: string, fallback: T, valid: (value: unknown) => val
   }
 }
 
-/** Returns false if the value cannot be written as JSON or the browser refuses to keep it. */
-export function save(key: string, value: unknown): boolean {
+export function save(key: string, value: unknown) {
+  const text = JSON.stringify(value);
   try {
-    const text: string | undefined = JSON.stringify(value);
-    if (text === undefined) return false;
     localStorage.setItem(prefix + key, text);
-    return true;
+    refused.delete(key);
   } catch {
-    return false;
+    refused.set(key, text);
   }
 }

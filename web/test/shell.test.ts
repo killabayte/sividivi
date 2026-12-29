@@ -29,10 +29,8 @@ test("the store survives damaged values and a browser that refuses storage", () 
   const storage = { getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => void kept.set(key, value) };
   Object.defineProperty(globalThis, "localStorage", { configurable: true, get: () => storage });
   assert.equal(load("theme", "linen", isText), "linen");
-  assert.equal(save("theme", "frost"), true);
+  save("theme", "frost");
   assert.deepEqual([...kept.keys()], ["sividivi:1:theme"]);
-  assert.equal(load("theme", "linen", isText), "frost");
-  assert.equal(save("theme", undefined), false);
   assert.equal(load("theme", "linen", isText), "frost");
   assert.equal(load("missing", "linen", (value): value is string | null => value === null || isText(value)), "linen");
   kept.set("sividivi:1:theme", "{");
@@ -41,5 +39,11 @@ test("the store survives damaged values and a browser that refuses storage", () 
   assert.equal(load("theme", "linen", isText), "linen");
   Object.defineProperty(globalThis, "localStorage", { configurable: true, get: () => { throw new Error("refused"); } });
   assert.equal(load("theme", "linen", isText), "linen");
-  assert.equal(save("theme", "frost"), false);
+  save("theme", "grove");
+  assert.equal(load("theme", "linen", isText), "grove");
+  // It keeps again, and the newer value wins.
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get: () => storage });
+  assert.equal(load("theme", "linen", isText), "grove");
+  save("theme", "hearth");
+  assert.deepEqual([load("theme", "linen", isText), kept.get("sividivi:1:theme")], ["hearth", '"hearth"']);
 });

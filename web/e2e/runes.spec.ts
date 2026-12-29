@@ -6,6 +6,9 @@ const slip = (page: Page, number: number) => page.getByRole("button", { name: `R
 const rune = (page: Page) => page.getByRole("heading", { level: 1 });
 const kept = (page: Page) => page.evaluate(() => localStorage.getItem("sividivi:1:runes.day"));
 
+// An ordinary day: from 31 December to 14 January the table looks different.
+test.beforeEach(({ page }) => page.clock.setFixedTime(new Date(2026, 10, 15, 12)));
+
 test("the slip you touch is the slip you get", async ({ page }) => {
   // With nothing but zeros the shuffle moves every rune one place back: slip 8 holds the ninth rune.
   await page.addInitScript(() => (crypto.getRandomValues = (values) => values));
@@ -20,7 +23,7 @@ test("the slip you touch is the slip you get", async ({ page }) => {
 });
 
 test("the rune stays until midnight, a friend's draw never touches it", async ({ page }) => {
-  await page.clock.install({ time: new Date(2026, 11, 31, 22) });
+  await page.clock.install({ time: new Date(2026, 10, 30, 22) });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await button(page, "Cast the runes").click();
@@ -51,13 +54,13 @@ test("the rune stays until midnight, a friend's draw never touches it", async ({
   await slip(page, 9).click();
   await expect(page.getByText("Rune of the day")).toBeVisible();
   const next = await rune(page).innerText();
-  expect(await kept(page)).toContain("2027-01-01");
+  expect(await kept(page)).toContain("2026-12-01");
   await page.reload();
   await expect(rune(page)).toHaveText(next);
 });
 
 test("midnight clears an open cloth and a turning slip", async ({ page }) => {
-  await page.clock.install({ time: new Date(2026, 11, 30, 23) });
+  await page.clock.install({ time: new Date(2026, 10, 30, 23) });
   await page.goto("./");
   await button(page, "Cast the runes").click();
   await expect(slip(page, 1)).toBeEnabled();

@@ -42,7 +42,11 @@ async function draw(page: Page, slip: number) {
   await expect(page.locator(".reading")).toBeVisible();
 }
 
-test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: "reduce" }));
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  // An ordinary day: from 31 December to 14 January the table looks different.
+  await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
+});
 
 test("a phone gets one JPEG of the right rune in its share menu, a friend's too", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -146,6 +150,7 @@ test("the host cannot tell the rune, the friend's rune or the language from what
         expect([baseURL, ...files]).toContain(request.url());
         asked.add([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
       });
+      await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
       await known(page);
       await menu(page);
       await context.addInitScript((language) => localStorage.setItem("sividivi:1:language", JSON.stringify(language)), language);
