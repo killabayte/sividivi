@@ -7,7 +7,7 @@ function listen(page: Page) {
   const asked: string[] = [];
   page.on("request", (request) => {
     const name = nameOf(request.url());
-    if (name && !["pouch", "oats"].includes(name)) asked.push(name);
+    if (name && !["pouch", "oats", "candle", "mandarin", "spruce"].includes(name)) asked.push(name);
   });
   return asked;
 }

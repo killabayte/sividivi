@@ -3,6 +3,7 @@ import mark from "./art/mark.svg";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
 import cis from "./runes/cis.json" with { type: "json" };
 import en from "./runes/en.json" with { type: "json" };
+import { isEve } from "./runes/eve.ts";
 import type { Rune, Text } from "./runes/runes.ts";
 import { Runes } from "./runes/table.tsx";
 import { useToday } from "./runes/today.ts";
@@ -41,7 +42,7 @@ export function App() {
 
   return (
     <>
-      <div class="linen" />
+      <div class={isEve(day) ? "linen candlelight" : "linen"} />
       <header class="masthead">
         <a class="brand" href="#/">
           <img class="mark" src={mark} alt="" width="40" height="40" />

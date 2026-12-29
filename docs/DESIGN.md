@@ -79,6 +79,8 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 | Biorhythms | Plotter (graph paper, pens), Phosphor (oscilloscope), LCD-75 (pocket calculator) | The pen races through your whole life up to today, and the cat puts a paw on the paper |
 | Changes | Ink (paper, brush, seal), Bamboo (slips on indigo), Bronze (patina, coins) | Changing lines break or join, and one hexagram becomes the other |
 
+From 31 December to 14 January, by the date of the device, Linen lies in candlelight with a candle, a mandarin and a twig of spruce on it. It is a look and nothing else: words, buttons and the draw stay as they are.
+
 One excellent theme for each tab comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. Tabs which are not ready are not shown.
 
 DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. Sounds are synthesised in the browser and off until switched on. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
