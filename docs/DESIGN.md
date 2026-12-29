@@ -115,8 +115,6 @@ One issue, one pull request each. The issues hold the details.
 | **4. Accounts** | server, registration and sessions; recovery, export and deletion; readings on every device; production server and backup | Sign in for free and find the saved readings on another device |
 | **5. Book of Changes** (6 February 2027, Chinese New Year) | engine; glossary and hexagrams 1 to 8; the other 56 in four parts; coins and Ink; library, saving and sharing; stalks; two more themes; more languages | Consult the book the way Zhu Xi describes it |
 
-If time runs short on 31 December, the finished rune of the day with its picture and the short About goes public alone. What is not finished stays hidden.
-
 ## 9. How these decisions were made
 
 Three advisers (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon) proposed independently and then argued about the merged draft, chaired by Claude Opus 5.6. Votes that were not unanimous:

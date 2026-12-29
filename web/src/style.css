@@ -131,7 +131,6 @@ h1:focus { outline: none; }
   color: var(--muted); font: 500 15px/1.3 var(--sans); text-decoration: underline 1px; text-underline-offset: .23em;
 }
 .choices .quiet { justify-self: center; margin-top: -4px; padding: 0 12px; }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Twenty-five backs on the cloth. The table is seen from above: a falling stone comes from near the eye. */
 .scatter { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 3svh, 34px); padding: 8px 0 28px; }
@@ -168,7 +167,7 @@ h1:focus { outline: none; }
   .fresh .actions { animation-delay: .46s; }
   .fresh .actions:focus-within { opacity: 1 !important; transform: none !important; }
 }
-@keyframes fall { from { opacity: 0; transform: var(--rest, translate(0)) translate(var(--fx), var(--fy)) rotate(70deg) scale(2.3); } 45% { opacity: 1; } }
+@keyframes fall { from { opacity: 0; transform: var(--rest) translate(var(--fx), var(--fy)) rotate(70deg) scale(2.3); } 45% { opacity: 1; } }
 @keyframes lift { to { transform: translate(var(--dx), var(--dy)) scale(2.5); } }
 @keyframes flip { to { transform: rotateY(180deg); } }
 @keyframes arrive { from { transform: translate(var(--across, 0), var(--down, 0)) scale(var(--from, 1)); } }
@@ -272,6 +271,5 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   article .closing { font-size: 23px; }
   .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .pair > * { padding-inline: 12px; font-size: 17px; }
-  .pair > :only-child { grid-column: 1 / -1; max-width: 320px; justify-self: center; }
   .about p { font-size: 20px; }
 }

@@ -40,7 +40,7 @@ export function usePicture(name: string, what: string | undefined, draw: () => P
 }
 
 /** The picture is ready before its button is: a phone opens the menu only straight after a touch. Other buttons are children. */
-export function Share({ picture: { file, again }, words, children }: { picture: Picture; words: Words; children?: ComponentChildren }) {
+export function Share({ picture: { file, again }, words, children }: { picture: Picture; words: Words; children: ComponentChildren }) {
   const [refused, setRefused] = useState(false);
   const open = useRef(false);
   const menu = !refused && hasMenu(file ?? sample);

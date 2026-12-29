@@ -164,7 +164,7 @@ export function face(piece: Piece, rune?: Rune): Promise<HTMLCanvasElement | HTM
     });
     faces.set(key, one);
     one.catch(() => faces.delete(key));
-    // Two full tables. Each takes more than a megabyte of memory.
+    // Keep at most 24 carved canvases in memory.
     if (faces.size > 24) faces.delete(faces.keys().next().value!);
   }
   return one;

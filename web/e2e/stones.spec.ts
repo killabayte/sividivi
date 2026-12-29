@@ -11,8 +11,8 @@ function listen(page: Page) {
   });
   return asked;
 }
-const remember = (page: Page, key: string, value: unknown) =>
-  page.addInitScript(([key, value]) => localStorage.setItem(`sividivi:1:${key}`, value!), [key, JSON.stringify(value)]);
+const remember = (page: Page, value: unknown) =>
+  page.addInitScript((value) => localStorage.setItem("sividivi:1:runes.day", value), JSON.stringify(value));
 const today = new Date(2026, 11, 31, 12);
 const mine = (rune: string, piece?: string) => ({ day: "2026-12-31", rune, piece });
 
@@ -25,7 +25,7 @@ test("a reading that is already there asks for the stones in the same order as a
       const page = await context.newPage();
       const asked = listen(page);
       await page.clock.setFixedTime(today);
-      await remember(page, "runes.day", value);
+      await remember(page, value);
       await page.goto("./");
       await expect(page.locator(".stone > :first-child").first()).toBeVisible();
       await page.waitForLoadState("networkidle");
@@ -50,7 +50,7 @@ test("carvings that did not come are asked for together, whichever of them is on
         return route.abort();
       });
       await page.clock.setFixedTime(today);
-      await remember(page, "runes.day", mine(rune, "slate"));
+      await remember(page, mine(rune, "slate"));
       await page.goto("./");
       await expect.poll(() => asked.length).toBe(52);
       // The one that was missed takes its place in the reading, and nothing else is asked for.
@@ -79,6 +79,10 @@ test("a stone that does not come leaves its number, a carving its letter, and no
   await page.getByRole("button", { name: "Rune 2", exact: true }).click();
   await expect(heading(page)).toBeVisible();
   await expect(page.locator(".specimen b")).toHaveText("ᚦ");
+  // The picture to share does not wait for ever either.
+  await expect(page.locator(".fresh")).toHaveCount(0);
+  await page.clock.runFor(16_000);
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
 });
 
 test("a picture that hangs does not keep the others from being asked for again", async ({ page }) => {
@@ -99,7 +103,7 @@ test("a picture that hangs does not keep the others from being asked for again",
       ready.count += Number(this.src.startsWith("blob:"));
     };
   });
-  await remember(page, "runes.day", mine("raido", "slate"));
+  await remember(page, mine("raido", "slate"));
   await page.goto("./");
   // Time stands still until the other 48 are here.
   await expect.poll(() => page.evaluate(() => (window as unknown as { ready: { count: number } }).ready.count)).toBe(48);
@@ -108,6 +112,24 @@ test("a picture that hangs does not keep the others from being asked for again",
   await expect(page.locator(".specimen canvas")).toBeVisible();
   await expect(page.locator(".specimen b")).toHaveCount(0);
   expect(asked.slice(50)).toEqual(["raido", "oak"]);
+});
+
+test("a rune from before the stones lies on its usual one", async ({ browser, baseURL }) => {
+  const [before, usual, other] = await Promise.all([undefined, "basalt", "slate"].map(async (piece) => {
+    const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(today);
+    await remember(page, mine("raido", piece));
+    await page.goto("./");
+    const drawn = () => page.locator(".specimen canvas").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+    // An empty canvas has no more than a few hundred signs.
+    await expect.poll(async () => (await drawn()).length).toBeGreaterThan(10_000);
+    const picture = await drawn();
+    await context.close();
+    return picture;
+  }));
+  expect(before === usual).toBe(true);
+  expect(before === other).toBe(false);
 });
 
 test("a touch at the edge of a stone takes this stone and not the one beside it", async ({ browser, baseURL }) => {
