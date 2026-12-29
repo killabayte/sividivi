@@ -57,9 +57,11 @@ h1:focus { outline: none; }
 
 /* A find of the pouch in a square as tall as the tallest of them. It turns, its shadow keeps falling to the lower right. */
 .stone { display: block; width: 100%; aspect-ratio: 1; container-type: inline-size; position: relative; }
-.stone > img, .stone > canvas {
+.stone > img, .stone > canvas, .stone > i {
   position: absolute; left: 50%; top: 50%; height: calc(var(--tall) * 102%); width: auto; max-width: none;
   transform: translate(-50%, -50%) rotate(var(--turn)); -webkit-user-select: none; user-select: none;
+}
+.stone > img, .stone > canvas {
   --dx: calc(.6 * cos(var(--turn)) + .8 * sin(var(--turn)));
   --dy: calc(.8 * cos(var(--turn)) - .6 * sin(var(--turn)));
   filter:
@@ -67,13 +69,14 @@ h1:focus { outline: none; }
     drop-shadow(calc(4cqw * var(--dx)) calc(4cqw * var(--dy)) 3cqw rgba(var(--shade), .3))
     drop-shadow(calc(8cqw * var(--dx)) calc(8cqw * var(--dy)) 7cqw rgba(var(--shade), .2));
 }
+.stone > i { border-radius: 50%; }
 .stone > b {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 56%; aspect-ratio: 1;
   border: 1px solid currentColor; border-radius: 50%; color: var(--muted); font: 500 26cqw/1 var(--sans);
 }
 .stone > b:empty { display: none; }
 /* What stands in for a picture shows itself only when the picture is really late. */
-.late { animation: late .3s 1.5s backwards; }
+.late { animation: late 0s 1.5s backwards; }
 @keyframes late { from { opacity: 0; } }
 
 .masthead { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--mast-h); padding: 0 var(--side); }
@@ -163,9 +166,9 @@ h1:focus { outline: none; }
 /* The button is a square for a finger, the stone in it is bigger. */
 .casting .lift { width: 167.7%; }
 .coming .cast { visibility: hidden; }
-/* A touch takes the stone that is seen there: its square is bigger and lies over the neighbours. */
-.lift { pointer-events: none; }
-.lift img { pointer-events: auto; }
+/* A touch takes the stone that is seen there. The squares around the stones lie over each other. */
+.casting .cast, .lift { pointer-events: none; }
+.lift i, .lift b { pointer-events: auto; }
 .lift, .flip, .face { display: block; }
 .flip { position: relative; transform-style: preserve-3d; }
 .face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
@@ -191,6 +194,7 @@ h1:focus { outline: none; }
 .spread .cast:not(.picked) .lift { position: relative; left: var(--off-x); top: var(--off-y); }
 .picked { z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
+  .late { animation-duration: .3s; }
   .primary:active, .secondary:active { transform: translateY(1px); }
   .falling .cast { animation: fall .62s cubic-bezier(.25, .7, .35, 1) var(--late) backwards; }
   .turned .cast:not(.picked) { opacity: 0; transition: opacity .45s ease-out .1s; }

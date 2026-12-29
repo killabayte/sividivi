@@ -52,21 +52,32 @@ const arrive = new Map<string, (picture: HTMLImageElement) => void>();
 const pictures = new Map(names.map((name) => [name, new Promise<HTMLImageElement>((here) => arrive.set(name, here))]));
 const picture = (name: string) => pictures.get(name)!;
 
-async function bring(name: string) {
-  const answer = await fetch(addresses[`../art/stones/${name}.avif`]!);
-  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
-  const img = new Image();
-  img.src = URL.createObjectURL(await answer.blob());
-  await img.decode();
-  arrive.get(name)!(img);
-  arrive.delete(name);
+/** Gives up after `patience` milliseconds, or one that hangs would keep the others from being asked for again. */
+async function bring(name: string, patience: number) {
+  const late = new AbortController();
+  const timer = setTimeout(() => late.abort(), patience);
+  let address = "";
+  try {
+    const answer = await fetch(addresses[`../art/stones/${name}.avif`]!, { signal: late.signal });
+    if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+    const img = new Image();
+    img.src = address = URL.createObjectURL(await answer.blob());
+    await Promise.race([img.decode(), new Promise((_, refuse) => late.signal.addEventListener("abort", refuse))]);
+    arrive.get(name)!(img);
+    arrive.delete(name);
+  } catch (error) {
+    URL.revokeObjectURL(address);
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-/** Asks for all of them, whatever is drawn, and then again for all that did not come. */
+/** Asks for all of them, whatever is drawn, and then again for all that did not come, each time with more patience. */
 export async function gather() {
-  for (let pause = 2000; arrive.size; pause = Math.min(pause * 2, 60_000)) {
-    await Promise.allSettled([...arrive.keys()].map(bring));
-    if (arrive.size) await new Promise((again) => setTimeout(again, pause));
+  for (let round = 1; arrive.size; round *= 2) {
+    await Promise.allSettled([...arrive.keys()].map((name) => bring(name, round * 30_000)));
+    if (arrive.size) await new Promise((again) => setTimeout(again, Math.min(round * 2000, 60_000)));
   }
 }
 /** When all of them are here. */

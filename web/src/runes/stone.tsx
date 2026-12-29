@@ -4,13 +4,15 @@ import { face, tall, type Piece } from "./stones.ts";
 
 /**
  * A find on the cloth. Without `rune` it lies face down. It shows itself only whole, a drawn one with its rune. A sign
- * holds its place when it is late: the rune as a letter, or `number` on the back.
+ * holds its place when it is late: the rune as a letter, or `number` on the back. A numbered one can be touched, and the
+ * oval `i` is where: a square would reach over the stones beside it.
  */
 export function Stone({ piece, rune, number, turn = 0 }: { piece: Piece; rune?: Rune; number?: number; turn?: number }) {
   const what = `${piece} ${rune}`;
   const photo = useRef<HTMLImageElement>(null);
   const cut = useRef<HTMLCanvasElement>(null);
-  const [here, setHere] = useState<string>();
+  /** What is drawn now, and how wide it is for its height. */
+  const [here, setHere] = useState<{ what: string; shape: number }>();
   useLayoutEffect(() => {
     let gone = false;
     face(piece, rune).then((thing) => {
@@ -22,7 +24,7 @@ export function Stone({ piece, rune, number, turn = 0 }: { piece: Piece; rune?: 
         canvas.height = thing.height;
         canvas.getContext("2d")!.drawImage(thing, 0, 0);
       }
-      setHere(what);
+      setHere({ what, shape: thing.width / thing.height });
     }).catch(() => {});
     return () => {
       gone = true;
@@ -31,7 +33,9 @@ export function Stone({ piece, rune, number, turn = 0 }: { piece: Piece; rune?: 
   return (
     <span class="stone" style={{ "--turn": `${turn}deg`, "--tall": tall(piece) }} aria-hidden="true">
       {!rune || rune === "blank" ? <img key={what} ref={photo} alt="" draggable={false} /> : <canvas key={what} ref={cut} width="1" height="1" />}
-      {here !== what && <b class="late">{rune ? runes[rune] : number}</b>}
+      {here?.what !== what
+        ? <b class="late">{rune ? runes[rune] : number}</b>
+        : number && <i style={{ aspectRatio: here.shape }} />}
     </span>
   );
 }

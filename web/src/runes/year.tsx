@@ -217,11 +217,11 @@ function End({ title, year, people, words, tag, texts, onNext, onClear }: Saying
   const picture = usePicture(`SiviDivi-${year}.jpg`, JSON.stringify([people, tag]), () =>
     draw({ title, address, people: people.map((guest) => ({ ...guest, essence: texts[guest.rune].name })) }));
   const { file } = picture;
-  const [shown, setShown] = useState<string>();
+  const [shown, setShown] = useState<{ file: File; place: string }>();
   useEffect(() => {
     if (!file) return;
     const place = URL.createObjectURL(file);
-    setShown(place);
+    setShown({ file, place });
     return () => URL.revokeObjectURL(place);
   }, [file]);
   // One careless touch must not take the runes of twelve people, and a second one in the same place cancels.
@@ -237,8 +237,8 @@ function End({ title, year, people, words, tag, texts, onNext, onClear }: Saying
         ? <Claimed named people={people} texts={texts} />
         : (
           <div class="print">
-            {shown
-              ? <img src={shown} alt={people.map(({ name, rune }) => `${name}: ${texts[rune].name}`).join(", ")} />
+            {shown && shown.file === file
+              ? <img src={shown.place} alt={people.map(({ name, rune }) => `${name}: ${texts[rune].name}`).join(", ")} />
               : <div class="late"><Claimed named people={people} texts={texts} /></div>}
           </div>
         )}

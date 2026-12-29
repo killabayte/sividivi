@@ -71,6 +71,8 @@ test("carvings that did not come are asked for together, whichever of them is on
 
 test("a stone that does not come leaves its number, a carving its letter, and nobody waits for ever", async ({ page }) => {
   await page.clock.install({ time: today });
+  // With nothing but zeros the shuffle moves every rune one place back: stone 2 holds the third rune, Thurisaz.
+  await page.addInitScript(() => (crypto.getRandomValues = (values) => values));
   // These two never answer.
   await page.route(/\/(oak|raido)-[^/]*\.avif$/, () => {});
   await remember(page, "runes.year", company([{ name: "Ann", rune: "raido", piece: "slate" }, { name: "Bo", rune: "isa", piece: "yew" }]));
@@ -81,7 +83,7 @@ test("a stone that does not come leaves its number, a carving its letter, and no
   await expect(page.locator(".cast b")).toHaveText(["2"]);
   await page.getByRole("button", { name: "Rune 2", exact: true }).click();
   await expect(heading(page)).toBeVisible();
-  await expect(page.locator(".specimen b")).toBeVisible();
+  await expect(page.locator(".specimen b")).toHaveText("ᚦ");
 
   await page.goto("./#/year");
   await expect(heading(page)).toHaveText("Bo");
@@ -92,6 +94,35 @@ test("a stone that does not come leaves its number, a carving its letter, and no
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
   await expect(page.locator(".claimed figcaption")).toHaveText(["AnnRaido", "BoIsa"]);
   await expect(page.locator(".claimed b")).toHaveText(["ᚱ"]);
+});
+
+test("a picture that hangs does not keep the others from being asked for again", async ({ page }) => {
+  await page.clock.install({ time: today });
+  const asked = listen(page);
+  let missed = false;
+  await page.route(/\/oak-[^/]*\.avif$/, () => {});
+  await page.route(/\/raido-[^/]*\.avif$/, (route) => {
+    if (missed) return route.continue();
+    missed = true;
+    return route.abort();
+  });
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode, ready = { count: 0 };
+    Object.assign(window, { ready });
+    HTMLImageElement.prototype.decode = async function () {
+      await decode.call(this);
+      ready.count += Number(this.src.startsWith("blob:"));
+    };
+  });
+  await remember(page, "runes.day", mine("raido", "slate"));
+  await page.goto("./");
+  // Time stands still until the other 48 are here.
+  await expect.poll(() => page.evaluate(() => (window as unknown as { ready: { count: number } }).ready.count)).toBe(48);
+  await expect(page.locator(".specimen b")).toHaveText("ᚱ");
+  await page.clock.runFor(33_000);
+  await expect(page.locator(".specimen canvas")).toBeVisible();
+  await expect(page.locator(".specimen b")).toHaveCount(0);
+  expect(asked.slice(50)).toEqual(["raido", "oak"]);
 });
 
 test("a table from before the stones keeps its company, and a damaged one is cleared", async ({ browser, baseURL }) => {
@@ -129,14 +160,21 @@ test("a table from before the stones keeps its company, and a damaged one is cle
   for (const people of damaged) expect(people).toEqual([]);
 });
 
-test("a touch at the edge of a stone takes this stone and not the one beside it", async ({ page }) => {
-  await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
-  await page.goto("./");
-  await page.locator(".primary").click();
-  await expect(page.locator(".cast:enabled")).toHaveCount(25);
-  // On the phone the square around the sixth find reaches over the lower right edge of the first.
-  const cloth = (await page.locator(".casting").boundingBox())!;
-  await page.mouse.click(cloth.x + (cloth.width * 87) / 366, cloth.y + (cloth.height * 88) / 434);
-  await expect(page.getByText("Rune of the day")).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("sividivi:1:runes.day")!).piece)).toBe("chalk");
+test("a touch at the edge of a stone takes this stone and not the one beside it", async ({ browser, baseURL }) => {
+  // On the phone the squares around the sixth and the eleventh find reach over the edges of the first and the tenth.
+  const taken = await Promise.all(([[87, 88], [113, 198]] as const).map(async ([x, y]) => {
+    const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
+    await page.goto("./");
+    await page.locator(".primary").click();
+    await expect(page.locator(".cast:enabled")).toHaveCount(25);
+    const cloth = (await page.locator(".casting").boundingBox())!;
+    await page.mouse.click(cloth.x + (cloth.width * x) / 366, cloth.y + (cloth.height * y) / 434);
+    await expect(page.getByText("Rune of the day")).toBeVisible();
+    const { piece } = await page.evaluate(() => JSON.parse(localStorage.getItem("sividivi:1:runes.day")!));
+    await context.close();
+    return piece;
+  }));
+  expect(taken).toEqual(["chalk", "rust"]);
 });
