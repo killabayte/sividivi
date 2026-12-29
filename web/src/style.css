@@ -105,6 +105,11 @@ nav {
 nav a { flex: 1; display: grid; place-items: center; color: var(--muted); }
 nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0 3px var(--accent); }
 
+/* A tall tablet: the still life grows with the cloth. */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 1000px) {
+  .arrangement { width: min(94vw, 760px); }
+}
+
 @media (min-width: 900px) {
   :root { --side: clamp(44px, 6.1vw, 130px); --mast-h: clamp(86px, 11.55svh, 126px); }
   .brand { font-size: 34px; gap: 12px; }

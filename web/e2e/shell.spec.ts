@@ -12,6 +12,9 @@ test("the table opens, fits the phone and asks no other host", async ({ page, ba
   await expect(page.getByRole("heading", { name: "Прорицания" })).toBeVisible();
   await expect(page).toHaveTitle("SiviDivi · Прорицания");
   await expect(page.getByRole("navigation")).toHaveCount(0);
+  await expect(page.locator(".pouch")).toBeVisible();
+  await expect(page.locator(".hero-piece")).toHaveCount(3);
+  expect(await page.locator(".linen").evaluate((cloth) => getComputedStyle(cloth, "::after").backgroundImage)).toContain("url(");
   await page.waitForLoadState("networkidle");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.evaluate(() => [...document.fonts].some((font) => font.status === "loaded"))).toBe(true);
