@@ -209,7 +209,7 @@ test("About opens from everywhere, and a friend finds the rune again", async ({ 
   await expect(heading(page)).toHaveText("Hagalaz");
 });
 
-test("a slip that was turning when About came has turned, for the owner and for a friend", async ({ page }) => {
+test("a stone that was turning when About came has turned, for the owner and for a friend", async ({ page }) => {
   await known(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   // About is the page before the table, so the way back leads there from an open cloth.

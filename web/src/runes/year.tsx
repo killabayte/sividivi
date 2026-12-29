@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Words } from "../language.ts";
-import { Slip } from "../slip.tsx";
 import { load, save } from "../store.ts";
 import { Cloth, seats, tilt, useArrival } from "./cloth.tsx";
 import { shuffle } from "./draw.ts";
@@ -9,22 +8,22 @@ import { year as draw } from "./picture.ts";
 import { ids, runes, type Rune, type Text } from "./runes.ts";
 import { address, Share, usePicture } from "./share.tsx";
 import { Still } from "./still.tsx";
+import { Stone } from "./stone.tsx";
+import { isPiece, pieces, type Piece } from "./stones.ts";
 
 const most = 12;
 
-type Guest = { name: string; rune: Rune };
+type Guest = { name: string; rune: Rune; piece: Piece };
 /** `done` when the company has asked for its picture. */
 type Table = { year: number; people: Guest[]; done: boolean };
 const isTable = (value: unknown): value is Table => {
   const { year, people, done } = (value ?? {}) as Partial<Table>;
   return (
     typeof year === "number" && typeof done === "boolean" && Array.isArray(people) && people.length <= most &&
-    people.every((guest) => typeof guest?.name === "string" && Object.hasOwn(runes, guest.rune)) &&
-    new Set(people.map(({ rune }) => rune)).size === people.length
+    people.every((guest) => typeof guest?.name === "string" && Object.hasOwn(runes, guest.rune) && isPiece(guest.piece)) &&
+    new Set(people.flatMap(({ rune, piece }) => [rune, piece])).size === 2 * people.length
   );
 };
-
-const slipOf = (rune: Rune) => ({ glyph: runes[rune].glyph, cut: ids.indexOf(rune) });
 
 type Saying = { year: number; words: Words; tag: string; texts: Record<Rune, Text> };
 
@@ -42,7 +41,7 @@ export function Year({ year, words, tag, texts }: Saying) {
     for (const face of ['1em "Source Serif 4 Variable"', '1em "Golos Text Variable"']) document.fonts.load(face, " ").catch(() => {});
     return recall();
   });
-  // While a slip turns, nothing changes on the cloth.
+  // While a stone turns, nothing changes on the cloth.
   const turning = useRef(false);
   // The guest whose turn it is: first without a name, then with one and all the runes in a new order.
   const [guest, setGuest] = useState<{ name: string; bag: Rune[] } | "next">();
@@ -80,7 +79,8 @@ export function Year({ year, words, tag, texts }: Saying) {
   };
   const fill = (text: string) => text.replace("{year}", String(year));
 
-  const free = (rune: Rune, { people }: Table) => people.length < most && !people.some((other) => other.rune === rune);
+  const free = (thing: Rune | Piece, { people }: Table) =>
+    people.length < most && !people.some(({ rune, piece }) => rune === thing || piece === thing);
 
   if (guest && guest !== "next")
     return (
@@ -88,16 +88,17 @@ export function Year({ year, words, tag, texts }: Saying) {
         key={people.length}
         spread
         bag={guest.bag.filter((rune) => free(rune, table))}
+        stones={pieces.filter((piece) => free(piece, table))}
         title={<><span class="whose">{guest.name}</span> {words.touch}</>}
-        slip={words.slip}
-        onTouch={(rune) => {
-          // Another tab may have taken this rune just now. Then the slips that are left fall anew.
+        label={words.slip}
+        onTouch={(rune, piece) => {
+          // Another tab may have taken one of them just now. Then the stones that are left fall anew.
           const now = recall();
-          if (!free(rune, now)) {
+          if (!free(rune, now) || !free(piece, now)) {
             meet(now);
             return false;
           }
-          save("runes.year", { ...now, people: [...now.people, { name: guest.name, rune }], done: false });
+          save("runes.year", { ...now, people: [...now.people, { name: guest.name, rune, piece }], done: false });
           return (turning.current = true);
         }}
         onTurned={(place) => {
@@ -162,9 +163,9 @@ function Claimed({ people, texts }: { people: Guest[]; texts: Record<Rune, Text>
   const places = seats(people.length, 5);
   return (
     <div class={people.length > 4 ? "claimed crowded" : "claimed"}>
-      {people.map(({ name, rune }, i) => (
-        <figure aria-label={`${name}: ${texts[rune].name}`} style={people.length > 4 ? { "--place": places[i]!.width } : undefined}>
-          <Slip {...slipOf(rune)} turn={[-7, 5, -2, 8][i % 4]!} />
+      {people.map(({ name, ...drawn }, i) => (
+        <figure aria-label={`${name}: ${texts[drawn.rune].name}`} style={people.length > 4 ? { "--place": places[i]!.width } : undefined}>
+          <Stone {...drawn} turn={[-7, 5, -2, 8][i % 4]!} />
           <figcaption>{name}</figcaption>
         </figure>
       ))}
@@ -183,7 +184,7 @@ function Person({ guest, kind, text, words, from, children }: {
         <h1 ref={heading} tabIndex={-1} aria-describedby="kind rune">{guest.name}</h1>
         <div class="portrait">
           <span class="fruit" />
-          <div class="specimen" ref={specimen}><Slip {...slipOf(guest.rune)} turn={tilt} /></div>
+          <div class="specimen" ref={specimen}><Stone piece={guest.piece} rune={guest.rune} turn={tilt} /></div>
           <span class="oats" />
         </div>
         <h2 id="rune">{text.name}</h2>
@@ -203,7 +204,7 @@ function End({ title, year, people, words, tag, texts, onNext, onClear }: Saying
   title: string; people: Guest[]; onNext: () => void; onClear: () => void;
 }) {
   const picture = usePicture(`SiviDivi-${year}.jpg`, JSON.stringify([people, tag]), () =>
-    draw({ title, address, people: people.map(({ name, rune }) => ({ name, rune: texts[rune].name, ...slipOf(rune) })) }));
+    draw({ title, address, people: people.map((guest) => ({ ...guest, essence: texts[guest.rune].name })) }));
   const { file } = picture;
   const [shown, setShown] = useState<string>();
   useEffect(() => {

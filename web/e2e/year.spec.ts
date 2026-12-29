@@ -63,7 +63,11 @@ test("four people draw with one phone over midnight, and the names leave it only
   const table = await kept(page);
   expect(table!.people.map(({ name }) => name)).toEqual(["Olena", "Marko", "Sofia", "Adam"]);
   expect(new Set(table!.people.map(({ rune }) => rune)).size).toBe(4);
-  for (const { name, rune } of table!.people) expect(asked.filter((request) => request.includes(name) || request.includes(rune))).toEqual([]);
+  // All 26 stones, all 24 carvings and the three things beside them are asked for, and nothing else speaks of a rune or a name.
+  const art = asked.filter((request) => request.endsWith(".avif"));
+  expect(new Set(art).size).toBe(53);
+  for (const { name, rune } of table!.people)
+    expect(asked.filter((request) => request.includes(name) || (request.includes(rune) && !art.includes(request)))).toEqual([]);
 
   // The table is still there after a reload, and two touches in one place do not clear it.
   await page.reload();
@@ -193,7 +197,7 @@ test("a table that is there before the page loads tells the host nothing either"
       const orders: string[][] = [];
       for (const done of [false, true]) {
         const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
-        await context.addInitScript((table) => localStorage.setItem("sividivi:1:runes.year", table), JSON.stringify({ year: 2027, people: [{ name, rune: "raido" }], done }));
+        await context.addInitScript((table) => localStorage.setItem("sividivi:1:runes.year", table), JSON.stringify({ year: 2027, people: [{ name, rune: "raido", piece: "oak" }], done }));
         const page = await context.newPage();
         // The order counts here: the letters of a name must not come before those that everybody asks for.
         const fonts: string[] = [];

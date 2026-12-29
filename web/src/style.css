@@ -24,15 +24,6 @@
     linear-gradient(158deg, transparent 66%, #4f321005 72%, #4527080b 74%, #fffded18 75.5%, transparent 79%),
     linear-gradient(100deg, transparent 81%, #38220008 86%, #fffdf51c 88%, #22150207 92%, transparent 98%);
 
-  /* Wood. The colours of the board itself are baked into the pictures, see scripts/textures.ts. */
-  --edge-light: #b67a46;
-  --edge-mid: #9c6037;
-  --edge-dark: #794624;
-  --base: #60371d;
-  --cut-deep: #2a170e;
-  --cut-side: #804523;
-  --cut: #392015;
-  --cut-light: #ffe4ab;
   --shade: 68, 42, 18;
 
   --side: clamp(18px, 6.15vw, 36px);
@@ -64,27 +55,25 @@ h1:focus { outline: none; }
 .linen::before { content: ""; background: var(--folds); }
 .linen::after { content: ""; background: url(art/flax.svg) repeat; background-size: 144px; opacity: var(--fiber); }
 
-/* A slip turns, its shadow keeps falling to the lower right. */
-.masters { position: absolute; pointer-events: none; }
-.slip {
-  position: relative; display: block; width: 100%; aspect-ratio: 112/170;
-  transform: rotate(var(--turn)); isolation: isolate; container-type: inline-size;
+/* A find of the pouch in a square as tall as the tallest of them. It turns, its shadow keeps falling to the lower right. */
+.stone { display: block; width: 100%; aspect-ratio: 1; container-type: inline-size; position: relative; }
+.stone > * {
+  position: absolute; left: 50%; top: 50%; height: calc(var(--tall) * 102%); width: auto; max-width: none;
+  transform: translate(-50%, -50%) rotate(var(--turn)); -webkit-user-select: none; user-select: none;
 }
-.slip > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.slip::before {
-  content: ""; position: absolute; inset: 5% 4% 2%; border-radius: 15% / 10%;
-  background: rgba(var(--shade), .72);
-  --dx: calc(.46 * cos(var(--turn)) + .89 * sin(var(--turn)));
-  --dy: calc(.89 * cos(var(--turn)) - .46 * sin(var(--turn)));
-  box-shadow:
-    calc(2cqw * var(--dx)) calc(2cqw * var(--dy)) 3cqw 1cqw rgba(var(--shade), .54),
-    calc(6cqw * var(--dx)) calc(6cqw * var(--dy)) 8cqw 0 rgba(var(--shade), .37),
-    calc(12cqw * var(--dx)) calc(12cqw * var(--dy)) 18cqw 0 rgba(var(--shade), .24);
+.stone > img {
+  --dx: calc(.6 * cos(var(--turn)) + .8 * sin(var(--turn)));
+  --dy: calc(.8 * cos(var(--turn)) - .6 * sin(var(--turn)));
+  filter:
+    drop-shadow(calc(1.6cqw * var(--dx)) calc(1.6cqw * var(--dy)) 1cqw rgba(var(--shade), .55))
+    drop-shadow(calc(4cqw * var(--dx)) calc(4cqw * var(--dy)) 3cqw rgba(var(--shade), .3))
+    drop-shadow(calc(8cqw * var(--dx)) calc(8cqw * var(--dy)) 7cqw rgba(var(--shade), .2));
 }
+.stone > canvas { pointer-events: none; }
 
 .masthead { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--mast-h); padding: 0 var(--side); }
 .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 28px; }
-.brand .icon { width: 33px; height: 33px; color: var(--accent); }
+.mark { width: 35px; height: 35px; }
 .language { position: relative; display: flex; align-items: center; color: var(--muted); }
 .language .icon { position: absolute; left: 0; width: 22px; height: 22px; stroke-width: 1.9; pointer-events: none; }
 .language select {
@@ -100,12 +89,19 @@ h1:focus { outline: none; }
   position: absolute; top: 50%; left: 0; aspect-ratio: 740/600;
   width: min(115vw, max(304px, (100svh - 330px) * 1.27), 596px); transform: translate(-12%, -50%);
 }
-.pouch { position: absolute; inset: 0 auto auto 0; width: 54.595%; aspect-ratio: 404/568; background: url(art/pouch.svg) left top / contain no-repeat; }
+.pouch, .oats, .fruit { position: absolute; background: center / contain no-repeat; pointer-events: none; }
+.pouch {
+  left: -4.4%; top: 2.5%; width: 50.3%; aspect-ratio: 643/900; background-image: url(art/pouch.avif); transform: rotate(4deg);
+  filter: drop-shadow(1px 1.5px 1.5px rgba(var(--shade), .5)) drop-shadow(4px 6px 6px rgba(var(--shade), .3));
+}
 .hero-piece { position: absolute; transform: translate(-50%, -50%); }
-.hero-piece:nth-of-type(2) { width: 19.865%; left: 63.784%; top: 26.5%; }
-.hero-piece:nth-of-type(3) { width: 20.406%; left: 46.622%; top: 62%; }
-.hero-piece:nth-of-type(4) { width: 19.595%; left: 75.541%; top: 68.5%; }
-.oats { position: absolute; top: 10px; right: 0; width: min(24vw, 151px); aspect-ratio: 3/5; background: url(art/oats.svg) 100% 50% / contain no-repeat; }
+.hero-piece:nth-of-type(2) { width: 33%; left: 66%; top: 25%; }
+.hero-piece:nth-of-type(3) { width: 34%; left: 47%; top: 64%; }
+.hero-piece:nth-of-type(4) { width: 31%; left: 77%; top: 73%; }
+.oats {
+  top: 10px; right: -5px; width: min(26vw, 164px); aspect-ratio: 466/700; background-image: url(art/oats.avif); transform: rotate(-3deg);
+  filter: drop-shadow(2px 3px 1.5px rgba(var(--shade), .28));
+}
 .welcome { padding: 8px var(--side) clamp(20px, 7svh, 72px); }
 .welcome h1 { font-size: clamp(38px, 11.6vw, 54px); }
 .welcome p { margin-top: 10px; max-width: 21em; font: 400 20px/1.42 var(--serif); color: var(--muted); text-wrap: pretty; }
@@ -130,14 +126,14 @@ h1:focus { outline: none; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* From 31 December to 14 January a mandarin lies on the table. */
-.fruit { position: absolute; aspect-ratio: 388/340; background: url(art/mandarin.svg) center / contain no-repeat; transform-origin: 39% 44%; pointer-events: none; }
+.fruit {
+  aspect-ratio: 467/620; background-image: url(art/mandarin.avif); transform: rotate(-6deg);
+  filter: drop-shadow(1.5px 2.5px 2.5px rgba(var(--shade), .4)) drop-shadow(5px 8px 8px rgba(var(--shade), .35));
+}
 .season { grid-template-rows: minmax(185px, 1fr) auto; }
 .season .arrangement { width: min(101vw, max(240px, (100svh - 345px) * 1.24), 540px); }
 .season .oats { top: max(0px, 50% - min(40vw, 214px)); }
-.season .fruit {
-  background-image: url(art/mandarin.svg#turned);
-  width: min(40vw, 202px); right: max(-18vw, -88px); top: calc(50% + min(3vw, 22px)); transform: rotate(-68deg);
-}
+.season .fruit { width: min(29.5vw, 160px); right: max(-8vw, -44px); top: calc(50% + min(3.5vw, 19px)); }
 .season .welcome { padding-block: 4px clamp(8px, 3svh, 36px); }
 .season .welcome h1 { font-size: clamp(36px, 10.7vw, 52px); text-wrap: balance; }
 .season .choices { margin-top: 20px; }
@@ -152,35 +148,38 @@ h1:focus { outline: none; }
 }
 .enrol .primary { margin-top: 6px; }
 
-/* Twenty-four backs on the cloth. The table is seen from above: a falling slip comes from near the eye. */
+/* Twenty-five backs on the cloth. The table is seen from above: a falling stone comes from near the eye. */
 .scatter { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(16px, 3svh, 34px); padding: 8px 0 28px; }
 .scatter h1, .reading h1 { font-size: clamp(30px, 8.85vw, 41px); }
 .scatter h1 { padding: 0 var(--side); text-align: center; text-wrap: balance; transition: opacity .3s; }
 .casting { position: relative; width: min(96vw, max(300px, (100svh - 200px) * .843), 480px); aspect-ratio: 366/434; }
 .cast { perspective: 900px; }
-.casting .cast { --rest: translate(-50%, -50%); position: absolute; left: var(--x); top: var(--y); width: 12.35%; transform: var(--rest); }
+.casting .cast { --rest: translate(-50%, -50%); position: absolute; left: var(--x); top: var(--y); width: 13%; aspect-ratio: 1; display: grid; place-items: center; transform: var(--rest); }
+/* The button is a square for a finger, the stone in it is bigger. */
+.casting .lift { width: 167.7%; }
+.coming .cast { visibility: hidden; }
 .lift, .flip, .face { display: block; }
 .flip { position: relative; transform-style: preserve-3d; }
 .face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.face .slip { --turn: var(--a) !important; }
+.face .stone { --turn: var(--a) !important; }
 .front { position: absolute; inset: 0; transform: rotateY(180deg); }
-.front .slip { --turn: -5deg !important; }
+.front .stone { --turn: -5deg !important; }
 .turned h1 { opacity: 0; }
 
-/* The New Year table: above the slips that are drawn, below the ones that are left */
+/* The New Year table: above the stones that are drawn, below the ones that are left */
 .claimed, .spread { --board: clamp(38px, min(12.4vw, 7.5svh), 64px); display: flex; flex-wrap: wrap; justify-content: center; }
 .claimed { align-items: flex-start; width: min(96vw, 528px); row-gap: 12px; }
 .claimed figure { display: grid; justify-items: center; gap: 6px; width: var(--place, 24.5%); margin: 0; padding-inline: 3px; }
-.claimed .slip { width: calc(var(--board) * .85); }
+.claimed .stone { width: calc(var(--board) * 1.4); }
 .claimed figcaption { min-width: 0; font: 500 15px/1.22 var(--sans); overflow-wrap: anywhere; text-align: center; }
-.crowded .slip { width: calc(var(--board) * .73); }
+.crowded .stone { width: calc(var(--board) * 1.2); }
 .crowded figcaption { font-size: 14px; }
 .scatter h1 { max-width: 100%; overflow-wrap: anywhere; }
 .whose { display: block; }
 .spread { position: relative; width: min(98vw, 520px); row-gap: clamp(3px, 1svh, 10px); }
 .spread .cast { display: grid; place-items: center; flex: 0 0 var(--seat); min-width: 44px; min-height: max(54px, var(--board) * 1.56); border-radius: 8px; }
 .spread .cast:focus-visible { outline-offset: -2px; }
-.spread .lift { width: calc(var(--board) * .95); }
+.spread .lift { width: calc(var(--board) * 1.55); }
 .spread .cast:not(.picked) .lift { position: relative; left: var(--off-x); top: var(--off-y); }
 .picked { z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
@@ -205,7 +204,9 @@ h1:focus { outline: none; }
 .reading { flex: 1; width: min(100% - 2 * var(--side), 500px); margin-inline: auto; padding: 4px 0 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .reading-head { width: 100%; text-align: center; }
 .kind, .until { color: var(--muted); }
-.specimen { width: clamp(84px, min(27vw, 12.5svh), 128px); margin: 12px auto 16px; }
+/* Here every find is as tall as the tallest. */
+.specimen { width: clamp(130px, min(42vw, 19.5svh), 200px); margin: 8px auto 12px; }
+.specimen .stone, .claimed .stone { --tall: .97 !important; }
 .sign { margin-top: 2px; color: var(--accent); font-weight: 600; }
 article { width: 100%; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hair); font: 400 18px/1.4 var(--serif); text-wrap: pretty; }
 article p + p { margin-top: 8px; }
@@ -226,8 +227,8 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 .person h1 { max-width: 100%; margin-top: 3px; font-size: clamp(34px, 10vw, 50px); overflow-wrap: anywhere; }
 .person h2 { font: 400 clamp(31px, 8.8vw, 43px)/1.13 var(--serif); letter-spacing: -.03em; }
 .portrait { position: relative; display: grid; place-items: center; width: 100vw; max-width: 720px; margin-left: 50%; transform: translateX(-50%); overflow: hidden; }
-.portrait .specimen { width: clamp(96px, min(33vw, 18svh), 162px); margin: 17px auto 26px; }
-.portrait .fruit { left: -12%; top: 4%; width: 39%; }
+.portrait .specimen { width: clamp(148px, min(52vw, 28svh), 250px); margin: 13px auto 22px; }
+.portrait .fruit { left: -5%; top: 6%; width: 25%; }
 .portrait .oats { width: 25%; inset: auto -1% 0 auto; }
 .print {
   width: min(100%, max(230px, (100svh - 270px) * .79), 488px); padding: 6px; background: #fffdf6;
@@ -282,7 +283,7 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .pair { gap: 9px; }
   .foot { margin-top: 0; }
   .person { padding-block: 3px 16px; }
-  .portrait .specimen { width: clamp(84px, 15.8svh, 110px); margin-block: 10px 17px; }
+  .portrait .specimen { width: clamp(130px, 24.5svh, 170px); margin-block: 6px 13px; }
   .print { width: min(100%, max(224px, (100svh - 262px) * .8)); }
   .about { padding-block: 10px 16px; }
   .about section { margin-top: 15px; }
@@ -293,7 +294,7 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
 /* On the shortest phones both ways on stay in sight below the rune of a guest. */
 @media (max-width: 480px) and (max-height: 660px) {
   .person { padding-bottom: 8px; }
-  .portrait .specimen { width: clamp(84px, 14.5svh, 96px); margin-block: 8px 14px; }
+  .portrait .specimen { width: clamp(130px, 22.5svh, 149px); margin-block: 4px 10px; }
 }
 
 /* A tall tablet: the still life grows with the cloth. */
@@ -304,7 +305,7 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
 @media (min-width: 900px) {
   :root { --side: clamp(44px, 6.1vw, 130px); --mast-h: clamp(86px, 11.55svh, 126px); }
   .brand { font-size: 34px; gap: 12px; }
-  .brand .icon { width: 40px; height: 40px; }
+  .mark { width: 42px; height: 42px; }
   .language { font-size: 17px; }
   .table { grid-template: minmax(420px, 1fr) / 54.5% 1fr; align-items: center; }
   .still { height: 100%; overflow: visible; }
@@ -317,7 +318,7 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .choices .primary { min-height: 65px; font-size: 20px; }
   .season { grid-template: minmax(500px, 1fr) / 54.5% 1fr; }
   .season .arrangement { width: min(58vw, max(600px, (100svh - 202px) * 1.24), 1080px); }
-  .season .fruit { top: 18%; left: 80%; width: 28%; }
+  .season .fruit { top: 18%; left: 80%; width: 22%; }
   .season .oats { top: auto; bottom: 1svh; width: min(7vw, 128px); }
   .season .welcome { padding-block: 20px 6svh; }
   .season .welcome h1 { font-size: clamp(48px, 4.8vw, 74px); }
@@ -334,14 +335,14 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .spread .cast { flex-basis: var(--wide-seat); }
   .person { max-width: 575px; }
   .portrait { max-width: none; overflow: visible; }
-  .portrait .specimen { width: min(18svh, 155px); }
-  .portrait .fruit { width: 240px; left: calc(50% - 390px); top: 10%; }
+  .portrait .specimen { width: min(28svh, 240px); }
+  .portrait .fruit { width: 180px; left: calc(50% - 390px); top: 10%; }
   .portrait .oats { position: absolute; width: 165px; right: 0; }
   .print { width: min(100%, max(300px, (100svh - var(--mast-h) - 145px) * .79), 545px); padding: 9px; }
   .casting { width: min(82vw, max(620px, (100svh - 260px) * 1.855), 1030px); aspect-ratio: 820/442; }
-  .casting .cast { left: var(--wide-x); top: var(--wide-y); width: 7.68%; }
-  .face .slip { --turn: var(--wide-a) !important; }
-  .front .slip { --turn: -5deg !important; }
+  .casting .cast { left: var(--wide-x); top: var(--wide-y); width: 7.66%; }
+  .face .stone { --turn: var(--wide-a) !important; }
+  .front .stone { --turn: -5deg !important; }
   .reading { width: min(654px, 65vw); }
   article { font-size: 20px; }
   article .closing { font-size: 23px; }

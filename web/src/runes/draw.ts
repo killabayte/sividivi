@@ -8,7 +8,7 @@ export function below(n: number, random = word): number {
   return value % n;
 }
 
-/** Fisher-Yates. The order is fixed once, when the slips fall. */
+/** Fisher-Yates. The order is fixed once, when the stones fall. */
 export function shuffle<T>(things: readonly T[]): T[] {
   const bag = [...things];
   for (let i = bag.length - 1; i > 0; i--) {

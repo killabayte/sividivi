@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { About } from "../about.tsx";
 import type { Words } from "../language.ts";
-import { Slip } from "../slip.tsx";
 import { load, save } from "../store.ts";
 import { Cloth, tilt, useArrival } from "./cloth.tsx";
 import { shuffle, today } from "./draw.ts";
@@ -10,14 +9,20 @@ import { ids, runes, type Rune, type Text } from "./runes.ts";
 import { address, Share, usePicture } from "./share.tsx";
 import { Origin } from "./origin.tsx";
 import { Still } from "./still.tsx";
+import { Stone } from "./stone.tsx";
+import { isPiece, usual, type Piece } from "./stones.ts";
 
-type Kept = { day: string; rune: Rune };
-const isKept = (value: unknown): value is Kept => {
+type Drawn = { rune: Rune; piece: Piece };
+type Kept = Drawn & { day: string };
+const isKept = (value: unknown): value is Omit<Kept, "piece"> & { piece?: unknown } => {
   const { day, rune } = (value ?? {}) as Partial<Kept>;
   return typeof day === "string" && typeof rune === "string" && Object.hasOwn(runes, rune);
 };
 /** The last rune, also when its day is over: only the next draw writes over it, so no tab can erase the rune of another. */
-const recall = () => load<Kept | null>("runes.day", null, isKept);
+const recall = (): Kept | null => {
+  const kept = load("runes.day", null, isKept);
+  return kept && { ...kept, piece: isPiece(kept.piece) ? kept.piece : usual(kept.rune) };
+};
 
 /** 31 December 2026, in the words of the reader and without the short "year" that some languages add. */
 const written = (day: string, tag: string) =>
@@ -30,10 +35,10 @@ type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text
 export function Runes({ day, look, season, about, words, tag, texts }: Saying & { look: () => void; season: boolean; about: boolean }) {
   const [kept, setKept] = useState(recall);
   const [cloth, setCloth] = useState<{ friend: boolean; bag: Rune[] }>();
-  const [guest, setGuest] = useState<Rune>();
-  // Where the slip lay when it was turned, so that the reading can take it over from there. Null without motion.
+  const [guest, setGuest] = useState<Drawn>();
+  // Where the stone lay when it was turned, so that the reading can take it over from there. Null without motion.
   const [from, setFrom] = useState<DOMRect | null>();
-  const mine = kept?.day === day ? kept.rune : undefined;
+  const mine = kept?.day === day ? kept : undefined;
 
   useEffect(() => {
     const follow = () => setKept(recall());
@@ -42,7 +47,7 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
   }, []);
 
   // About lies over the table, so a friend finds the rune again that nothing else remembers. It does not fly in twice,
-  // and a slip that was turning when About came has turned.
+  // and a stone that was turning when About came has turned.
   useLayoutEffect(() => {
     if (!about) return;
     setFrom(undefined);
@@ -50,14 +55,14 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
   }, [about, cloth, guest, mine]);
 
   const cast = (friend: boolean) => setCloth({ friend, bag: shuffle(ids) });
-  /** Says whether the touched slip may turn. */
-  const touch = (rune: Rune): boolean => {
+  /** Says whether the touched stone may turn. */
+  const touch = (rune: Rune, piece: Piece): boolean => {
     if (today() !== day) {
       look();
       return false;
     }
     if (cloth!.friend) {
-      setGuest(rune);
+      setGuest({ rune, piece });
       return true;
     }
     // Another tab may have drawn since. The oracle answers once.
@@ -68,7 +73,7 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
       setCloth(undefined);
       return false;
     }
-    const drawn = { day, rune };
+    const drawn = { day, rune, piece };
     save("runes.day", drawn);
     setKept(drawn);
     return true;
@@ -80,7 +85,7 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
       <Cloth
         bag={cloth.bag}
         title={cloth.friend ? words.friendTouch : words.touch}
-        slip={words.slip}
+        label={words.slip}
         onTouch={touch}
         onTurned={(place) => {
           setFrom(place);
@@ -90,13 +95,13 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
     );
   if (guest)
     return (
-      <Reading key="guest" title={words.friend} rune={guest} text={texts[guest]} from={from} {...{ day, words, tag }}>
+      <Reading key="guest" title={words.friend} drawn={guest} text={texts[guest.rune]} from={from} {...{ day, words, tag }}>
         <button class="secondary" onClick={() => { setFrom(null); setGuest(undefined); }}>{words.back}</button>
       </Reading>
     );
   if (mine)
     return (
-      <Reading key="mine" title={words.day} until={words.until} rune={mine} text={texts[mine]} from={from} {...{ day, words, tag }}>
+      <Reading key="mine" title={words.day} until={words.until} drawn={mine} text={texts[mine.rune]} from={from} {...{ day, words, tag }}>
         <button class="secondary" onClick={() => cast(true)}>{words.pass}</button>
         {season && <a class="secondary" href="#/year">{words.table}</a>}
       </Reading>
@@ -117,8 +122,8 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
   );
 }
 
-function Reading({ title, until, rune, text, day, words, tag, from, children }: {
-  title: string; until?: string; rune: Rune; text: Text; day: string; words: Words; tag: string;
+function Reading({ title, until, drawn: { rune, piece }, text, day, words, tag, from, children }: {
+  title: string; until?: string; drawn: Drawn; text: Text; day: string; words: Words; tag: string;
   from?: DOMRect | null; children: preact.ComponentChildren;
 }) {
   const { heading, specimen, fresh } = useArrival(from);
@@ -126,13 +131,13 @@ function Reading({ title, until, rune, text, day, words, tag, from, children }: 
   const picture = usePicture(`SiviDivi-${rune}.jpg`, fresh ? undefined : `${day} ${rune} ${tag}`, () =>
     draw({
       kind: words.day, name: text.name, sign: text.sign, legend: text.legend, closing: text.now,
-      glyph: runes[rune].glyph, cut: ids.indexOf(rune), date: written(day, tag), address,
+      rune, piece, date: written(day, tag), address,
     }));
   return (
     <main class={fresh ? "reading fresh" : "reading"}>
       <div class="reading-head">
         <p class="kind" id="kind">{title}</p>
-        <div class="specimen" ref={specimen}><Slip cut={ids.indexOf(rune)} glyph={runes[rune].glyph} turn={tilt} /></div>
+        <div class="specimen" ref={specimen}><Stone piece={piece} rune={rune} turn={tilt} /></div>
         <h1 ref={heading} tabIndex={-1} aria-describedby="kind">{text.name}</h1>
         <p class="sign">{text.sign}</p>
       </div>
