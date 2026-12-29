@@ -8,10 +8,10 @@ import { tabs } from "../src/tabs.ts";
 
 const texts: Record<string, Record<Rune, Text>> = { en, uk, cis };
 const longest = { name: 12, sign: 20, essence: 180, day: 110, question: 60 };
-// We never predict. The lists hold the ways to say "you will" and "awaits you".
+// We never predict. No pattern can prove that, these catch the common ways to say "you will" and "awaits you".
 const promise = {
-  en: /\byou(?:’ll| will| shall)\b|awaits? you|your (?:fate|future|destiny)/i,
-  uk: /(?<!\p{L})(?:ви|вас|вам|ваша?) (?:буде|чека|судил|дол)|станеться|\p{L}(?:ите|ете|єте)ся? незабаром/iu,
+  en: /\byou(?:['’]ll|\s+(?:will|shall))\b|\bawaits?\s+you\b|\byour\s+(?:fate|future|destiny)\b/i,
+  uk: /(?<!\p{L})(?:ви|вас|вам|ваша?) (?:буде|чека|судил|дол)|станеться|\p{L}(?:ите|ете|єте)(?:ся|сь)?\s+незабаром/iu,
   cis: /(?<!\p{L})(?:вы|вас|вам|ваша?) (?:буде|жд[её]т|ожида|сужд|судьб)|случится/iu,
 };
 
@@ -20,14 +20,14 @@ test("the 24 runes stand in the order of the Elder Futhark", () => {
   assert.equal(new Set(Object.values(runes).map(({ glyph }) => glyph)).size, 24);
 });
 
-test("every rune speaks every language of its tab, fits its place and predicts nothing", () => {
+test("every rune has complete texts of the right length in every language of the tab and avoids common predictions", () => {
   const languages = tabs.find(({ id }) => id === "runes")!.texts;
   assert.deepEqual(Object.keys(texts), languages);
   for (const language of languages) {
     const text = texts[language]!;
     assert.deepEqual(Object.keys(text), Object.keys(runes), language);
     for (const [rune, words] of Object.entries(text)) {
-      assert.deepEqual(Object.keys(words), Object.keys(longest), `${language}: ${rune}`);
+      assert.deepEqual(Object.keys(words).sort(), Object.keys(longest).sort(), `${language}: ${rune}`);
       for (const [field, limit] of Object.entries(longest) as [keyof Text, number][]) {
         const where = `${language}: ${rune}.${field}`;
         assert.ok(words[field].trim() && words[field].length <= limit, where);

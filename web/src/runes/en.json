@@ -2,7 +2,7 @@
   "fehu": {
     "name": "Fehu",
     "sign": "Cattle, wealth",
-    "essence": "Cattle, the first wealth: you could count it, give it away and lose it. It is a comfort while it moves from hand to hand, and it sets kin quarrelling when it is hoarded.",
+    "essence": "Wealth on four legs. You can count it, give it away or watch it wander off. In one poem wealth brings comfort. In another it sets a family quarrelling.",
     "day": "Look at what you already have plenty of. Share some, even if it is only bread or good news.",
     "question": "What do you have that is a pleasure to share?"
   },
@@ -23,16 +23,16 @@
   "ansuz": {
     "name": "Ansuz",
     "sign": "God, word",
-    "essence": "A god in the North, and in the English poem the mouth that speech comes from. A word makes peace, teaches and comforts. It also carries gossip faster than the wind.",
-    "day": "A day for the conversation you have been putting off. Say it simply, then listen to the end.",
+    "essence": "Odin in the Icelandic poem, a mouth in the English one. Words make peace, teach and comfort. They’re also remarkably good at spreading gossip.",
+    "day": "A day for the conversation you’ve been putting off. Say it simply, then let the other person finish.",
     "question": "Which words have been waiting for their moment?"
   },
   "raido": {
     "name": "Raido",
     "sign": "Riding, road",
     "essence": "Riding. The English poem smiles at it: riding is easy while you sit at home, and quite another matter in the saddle on a long road.",
-    "day": "A road begins before you notice it. Take one real step today, even a short one.",
-    "question": "Where could you get to if you did not hurry?"
+    "day": "Think of somewhere you keep meaning to go. Start by finding your shoes.",
+    "question": "Where could you get to if you didn’t hurry?"
   },
   "kenaz": {
     "name": "Kenaz",
@@ -52,77 +52,77 @@
     "name": "Wunjo",
     "sign": "Joy",
     "essence": "The joy of someone who knows little trouble and has a roof overhead. It is quiet, it lives at home, and it fades when you boast about it.",
-    "day": "Joy is the size of a coin today. Do not walk past it: pick it up and put it in your pocket.",
+    "day": "If you spot a bit of joy the size of a coin, pick it up. That’s what pockets are for.",
     "question": "What has made you glad lately?"
   },
   "hagalaz": {
     "name": "Hagalaz",
     "sign": "Hail",
     "essence": "Hail, the whitest of grains. It drops from the sky, drums on the roof, and then it melts and turns into water.",
-    "day": "If hail has hit your plans, do not mend everything at once. Let it melt and see what is still standing.",
+    "day": "If hail has hit your plans, don’t mend everything at once. Let it melt and see what’s still standing.",
     "question": "What stays when the bad weather passes?"
   },
   "naudiz": {
     "name": "Naudiz",
     "sign": "Need",
     "essence": "Need presses on the chest, says the English poem, yet it helps those who listen to it in time. It takes away the extra and teaches you to make fire with two dry sticks.",
-    "day": "Separate what you need from what you want. For the need, what is at hand is often enough.",
+    "day": "Set the wish list aside for a minute. You may already have what you need.",
     "question": "What could you easily do without?"
   },
   "isa": {
     "name": "Isa",
     "sign": "Ice",
-    "essence": "Ice shines like a gem and lays a bridge across the river. You can cross it, only not at a run.",
-    "day": "Ice holds while you walk calmly. Standing still today is not a punishment, it is a foothold.",
+    "essence": "Frost lays a floor across the river. It gleams like glass and sparkles like a jewel. Beautiful work. Very slippery.",
+    "day": "There’s room for a pause between ‘Could you?’ and ‘Of course.’",
     "question": "Where would it help simply to stand still?"
   },
   "jera": {
     "name": "Jera",
     "sign": "Year, harvest",
     "essence": "A good year, when the earth gives its fruit to rich and poor alike. It cannot be hurried: what is sown in spring is cut in autumn.",
-    "day": "Something is ripe already, though you are used to calling it green. Check before you sow anything new.",
+    "day": "Before you sow anything new, take another look at what you left to ripen.",
     "question": "What is ripe, and what still needs time?"
   },
   "eihwaz": {
     "name": "Eihwaz",
     "sign": "Yew",
     "essence": "The yew, a tree with rough bark, firm in the earth, a keeper of fire. It is green in winter too. Bows were made of it, and its needles are poisonous.",
-    "day": "The day may be rough on the outside. Hold on to your roots: a familiar task, a loyal friend, hot tea.",
+    "day": "If the day feels rough as bark, go back to your roots. A familiar task, an old friend, a cup of tea.",
     "question": "What has helped you to stand firm before?"
   },
   "perthro": {
     "name": "Perthro",
     "sign": "Mystery, play",
-    "essence": "Nobody knows for certain what this name means. In the English poem it is a pastime: warriors sit in the beer hall, play and laugh. Perhaps dice in a cup. Perhaps simply a mystery.",
+    "essence": "Nobody knows for sure what the name means. The English poem gives us warriors making merry in a beer hall. Dice rattling in a cup? That’s a guess.",
     "day": "Not everything needs solving today. Leave one small thing to chance and see how it lands.",
-    "question": "What does not have to be decided in advance?"
+    "question": "What doesn’t have to be decided in advance?"
   },
   "algiz": {
     "name": "Algiz",
     "sign": "Sedge, protection",
     "essence": "The name is disputed. In the English poem it is a tough sedge in the marsh that cuts the hand of anyone who grabs it. Protection without malice: just leave it alone.",
     "day": "Today you can say no and explain nothing. Sedge does not make excuses.",
-    "question": "With whom can you catch your breath?"
+    "question": "Who can you say no to without rehearsing it first?"
   },
   "sowilo": {
     "name": "Sowilo",
     "sign": "Sun",
     "essence": "The sun, the hope of sailors until their ship brings them to land. It melts the ice and shines for everybody at once, so nobody can keep it for themselves.",
-    "day": "Turn towards the light, literally too. Ten minutes at the window count.",
+    "day": "Give the sun ten minutes of your day. A seat by the window counts.",
     "question": "Where do you find warmth?"
   },
   "tiwaz": {
     "name": "Tiwaz",
     "sign": "Týr, loyalty",
-    "essence": "Týr, the god who gave his hand as a pledge and lost it. In the English poem it is a sign in the sky: it holds its course above the mists of night and never fails.",
-    "day": "Choose one direction and keep to it. One word kept is worth three new promises.",
-    "question": "Which promise does it matter to you to keep?"
+    "essence": "In the old story Týr gave his hand as a pledge and lost it. In the English poem a guiding star holds its course above the night mist and never fails.",
+    "day": "Choose one direction and stick to it. One promise kept is worth three new ones.",
+    "question": "Which promise do you most want to keep?"
   },
   "berkana": {
     "name": "Berkana",
     "sign": "Birch",
-    "essence": "The birch, greenest of leaf. In the English poem it has no seed and still puts out shoots. Quiet growth that is easy to trample without noticing.",
-    "day": "Small growth needs water and peace. Do something for what has only just begun.",
+    "essence": "The birch has the greenest leaves. In the English poem it bears no fruit, yet sends up shoots without seed. One careless step can flatten them.",
+    "day": "A young shoot needs a little water. The whole bucket might be overdoing it.",
     "question": "Which young shoot is asking for care?"
   },
   "ehwaz": {
@@ -130,27 +130,27 @@
     "sign": "Horse",
     "essence": "The horse, a rider’s joy and a comfort to the restless. Two move as one while they trust each other. Jerk the reins, and both stand still.",
     "day": "Find somebody you walk in step with. Even a dull road is shorter for two.",
-    "question": "With whom is it easy to keep in step?"
+    "question": "Who slows down when you fall behind?"
   },
   "mannaz": {
     "name": "Mannaz",
     "sign": "Human",
-    "essence": "People are the joy of people, says the Icelandic poem. The English one adds that everyone fails someone one day. Both are right.",
+    "essence": "The Icelandic poem says we delight in each other. The English one says we all let someone down sooner or later. Both have a point.",
     "day": "Call somebody for no reason. Just to hear their voice.",
-    "question": "In whom close to you do you recognise yourself?"
+    "question": "Whose laugh can you hear in your own?"
   },
   "laguz": {
     "name": "Laguz",
     "sign": "Water",
     "essence": "Water without end for those who put out to sea in a rocking boat. It carries and it tosses, and the horse of the sea does not heed the bridle.",
-    "day": "You do not have to row everywhere. See where the current takes you by itself.",
+    "day": "Rest your oars for a moment. See which way you drift.",
     "question": "Where do you row against the current, and what for?"
   },
   "ingwaz": {
     "name": "Ingwaz",
     "sign": "Ing, seed",
-    "essence": "Ing, a hero of old: first seen among the East Danes, then gone over the wave with his wagon rolling after him. A seed also drops out of sight in order to return.",
-    "day": "It does a plan good to lie in the dark. Do not dig it up every hour to see whether it is growing.",
+    "essence": "Ing, a hero of old: first seen among the East Danes, then gone over the wave with his wagon rolling after him. A seed can be out of sight and already putting down roots.",
+    "day": "Some plans need a little time underground. Don’t dig yours up every hour to see if it’s growing.",
     "question": "Which plan needs to be given time?"
   },
   "dagaz": {
@@ -164,7 +164,7 @@
     "name": "Othala",
     "sign": "Home",
     "essence": "The family home, dear to everyone who lives there in harmony. Its walls are good to lean on, and its doorstep can be the hardest one to cross.",
-    "day": "Do something for your home: mend, cook, clear one shelf. Or simply be there.",
+    "day": "Oil a hinge, make soup, clear a shelf. Or simply spend a little time at home.",
     "question": "What do you carry with you from your first home?"
   }
 }

@@ -3,8 +3,9 @@ type Sign = { sign: string; motif: Motif; glyph: string; uncertain?: true };
 
 /**
  * The 24 runes of the Elder Futhark in their old order. `sign` is the character of Unicode, `glyph` our own strokes on a
- * slip of 110 by 160, `uncertain` marks a name or a meaning that scholars dispute. The words are in the files beside,
- * their images come from the three rune poems in the edition of Bruce Dickins (1915).
+ * slip of 110 by 160, `uncertain` marks a name or a meaning that scholars dispute. The words are in the files beside.
+ * They draw chiefly on the Old English, Norwegian and Icelandic rune poems in the edition of Bruce Dickins (1915), Gebo also
+ * on Hávamál 145, Tiwaz on the story of Týr and the wolf in the Edda. The daily texts and the questions are our own.
  */
 export const runes = {
   fehu: { sign: "ᚠ", motif: "hold", glyph: "M38 129V31M38 89L80 57M38 61L78 31" },
