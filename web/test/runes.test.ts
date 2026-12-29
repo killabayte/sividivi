@@ -12,8 +12,8 @@ const borrowed: string[] = ["ansuz", "raido", "perthro", "sowilo", "tiwaz", "ehw
 const longest = { name: 14, sign: 36, legend: 530, past: 125, now: 125, ahead: 125, origin: 155, source: 62 };
 
 test("the 24 runes stand in the order of the Elder Futhark, the blank one is the last", () => {
-  assert.equal(Object.values(runes).map(({ sign }) => sign).join(""), "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ");
-  assert.equal(new Set(Object.values(runes).map(({ glyph }) => glyph)).size, 25);
+  assert.equal(Object.values(runes).join(""), "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ");
+  assert.equal(Object.keys(runes).length, 25);
   assert.equal(Object.keys(runes).at(-1), "blank");
 });
 

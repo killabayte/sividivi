@@ -23,9 +23,9 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 | Rune of the day | What is now. It stays the same until local midnight | Modern custom |
 | Three runes | What was / What is / What may come | Scattered lots and three picks are in Tacitus, *Germania* 10. He does not call the marks runes. The positions are modern |
 | Two runes | What is / What may come | Our own |
-| The New Year table | From 31 December to 14 January. The phone goes round, everybody types a name and touches one slip, no rune repeats. The end is one picture with everybody's rune of the year | Our own |
+| The New Year table | From 31 December to 14 January. The phone goes round, everybody types a name and touches one stone, no rune repeats. The end is one picture with everybody's rune of the year | Our own |
 
-**The draw.** 25 wooden slips fall face down on the cloth. The person touches one, two or three, each turns over. The browser shuffles once when the slips fall (`crypto.getRandomValues`, Fisher-Yates with rejection sampling). The slip you touch is the slip you get. Themes and animation never change a draw.
+**The draw.** 25 finds from a shore, 19 stones, five pieces of wood and one of antler, fall face down on the cloth, and no two are alike. The person touches one, two or three, each turns over. The browser shuffles once when they fall (`crypto.getRandomValues`, Fisher-Yates with rejection sampling). The stone you touch is the stone you get, and it stays the same stone after the turn. The carving is a layer of its own that goes on any find, so no back gives a rune away. Only the blank rune changes its stone: it turns into Odin's, a dark pebble with a hole, after the Stone of Odin that stood at Stenness in Orkney until 1814. Themes and animation never change a draw.
 
 **A friend's turn** starts a separate draw which is not stored and never touches the owner's rune of the day.
 
@@ -74,17 +74,17 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 
 ## 5. Look
 
-**Objects on a table in daylight.** Each tab looks like the thing it physically is: wood and cloth, instruments of the 1970s, ink and bamboo. One light source, visible material, asymmetry, much empty space. Forbidden: purple gradients, gold serifs, stars, particles, blurred glass, fake runic letters.
+**Objects on a table in daylight.** Each tab looks like the thing it physically is: stones and cloth, instruments of the 1970s, ink and bamboo. One light source, visible material, asymmetry, much empty space. Forbidden: purple gradients, gold serifs, stars, particles, blurred glass, fake runic letters.
 
 | Tab | Themes (the first is the default) | Signature moment |
 | --- | --- | --- |
-| Runes | Linen (ash wood, daylight), Hearth (oak, firelight), Frost (plum stone, a lamp indoors, frost on the window), Grove (a spring morning among plants, in green tones) | The slips fall, and the one you touch turns over |
+| Runes | Linen (stones from a shore, daylight), Hearth (oak, firelight), Frost (plum stone, a lamp indoors, frost on the window), Grove (a spring morning among plants, in green tones) | The stones fall, and the one you touch turns over |
 | Biorhythms | Plotter (graph paper, pens), Phosphor (oscilloscope), LCD-75 (pocket calculator) | The pen races through your whole life up to today, and the cat puts a paw on the paper |
 | Changes | Ink (paper, brush, seal), Bamboo (slips on indigo), Bronze (patina, coins) | Changing lines break or join, and one hexagram becomes the other |
 
-One excellent theme for each tab comes first, the other two follow. The first screen is the cloth with the slips already on it, never a menu. Tabs which are not ready are not shown.
+One excellent theme for each tab comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. Tabs which are not ready are not shown.
 
-DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share. Sounds are synthesised in the browser and off until switched on. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
+DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. Sounds are synthesised in the browser and off until switched on. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
 
 ## 6. Accounts
 

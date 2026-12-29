@@ -20,7 +20,7 @@ It is a game with old signs. It tells you a legend and hints at your day. It doe
 
 ## Try it on your computer
 
-You need Node.js 24 (`nvm install` reads the version from `.nvmrc`) and Chrome for the browser test and the textures.
+You need Node.js 24 (`nvm install` reads the version from `.nvmrc`) and Chrome for the browser tests.
 
 ```sh
 cd web
@@ -28,6 +28,6 @@ npm ci
 npm run dev
 ```
 
-`npm run check`, `npm test`, `npm run build` and then `npm run e2e` are the checks of every pull request. `npm run textures` bakes the drawn wood of [`art`](art) into the pictures in `web/src/art`.
+`npm run check`, `npm test`, `npm run build` and then `npm run e2e` are the checks of every pull request.
 
 License: [Apache 2.0](LICENSE). The fonts Source Serif 4 and Golos Text are under the SIL Open Font License.

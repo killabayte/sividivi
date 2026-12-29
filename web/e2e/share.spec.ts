@@ -6,24 +6,30 @@ const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 /** The two buttons that every language has: cast or share first, the friend second. */
 const first = (page: Page) => page.locator(".primary");
 const second = (page: Page) => page.locator(".secondary");
-/** With nothing but zeros the shuffle moves every rune one place back: slip 8 holds the ninth rune, Hagalaz. */
+/** With nothing but zeros the shuffle moves every rune one place back: stone 8 holds the ninth rune, Hagalaz. */
 const known = (page: Page) => page.addInitScript(() => (crypto.getRandomValues = (values) => values));
 
 type Answer = "taken" | "closed" | "refused";
+/** `texts` is everything written on a picture since the last one that was shared. */
+type Shared = { name: string; type: string; keys: string[]; address: string; texts: string[] };
 /** A share menu that writes down what it gets and answers as told, one answer after the other. */
 const menu = (page: Page, ...answers: Answer[]) =>
   page.addInitScript((answers) => {
-    const shared: { name: string; type: string; keys: string[]; address: string }[] = [];
+    const shared: Shared[] = [], texts: string[] = [], write = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (...what) {
+      texts.push(what[0]);
+      write.apply(this, what);
+    };
     Object.assign(window, { shared });
     navigator.canShare = () => true;
     navigator.share = async (what) => {
       const [file] = what!.files!;
-      shared.push({ name: file!.name, type: file!.type, keys: Object.keys(what!), address: URL.createObjectURL(file!) });
+      shared.push({ name: file!.name, type: file!.type, keys: Object.keys(what!), address: URL.createObjectURL(file!), texts: texts.splice(0) });
       const answer = answers[shared.length - 1] ?? "taken";
       if (answer !== "taken") throw new DOMException("", answer === "closed" ? "AbortError" : "NotAllowedError");
     };
   }, answers);
-const shared = (page: Page) => page.evaluate(() => (window as unknown as { shared: { name: string; type: string; keys: string[]; address: string }[] }).shared);
+const shared = (page: Page) => page.evaluate(() => (window as unknown as { shared: Shared[] }).shared);
 const sizeOf = (page: Page, address: string) =>
   page.evaluate(async (src) => {
     const img = Object.assign(new Image(), { src });
@@ -37,8 +43,8 @@ const reads = async (page: Page, rune: string) => {
   await expect(page.locator(".cast")).toHaveCount(0);
 };
 
-async function draw(page: Page, slip: number) {
-  await page.locator(".cast").nth(slip - 1).click();
+async function draw(page: Page, stone: number) {
+  await page.locator(".cast").nth(stone - 1).click();
   await expect(page.locator(".reading")).toBeVisible();
 }
 
@@ -62,7 +68,9 @@ test("a phone gets one JPEG of the right rune in its share menu, a friend's too"
   await button(page, "Share the picture").click();
   await expect.poll(() => shared(page)).toHaveLength(2);
   const all = await shared(page);
-  expect(all).toMatchObject(["hagalaz", "uruz"].map((rune) => ({ name: `SiviDivi-${rune}.jpg`, type: "image/jpeg", keys: ["files"] })));
+  // The name of the file says no rune: it stays in the list of downloads.
+  expect(all).toMatchObject(Array(2).fill({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] }));
+  expect(all.map(({ texts }) => ["Hagalaz", "Uruz"].filter((rune) => texts.includes(rune)))).toEqual([["Hagalaz"], ["Uruz"]]);
   for (const { address } of all) expect(await sizeOf(page, address)).toEqual([1080, 1350]);
 });
 
@@ -81,7 +89,7 @@ test("a closed menu is an answer, a refused one offers to save", async ({ page }
   await expect(page.getByRole("status")).toHaveText("Couldn’t share the picture. You can save it instead.");
   expect(saved).toEqual([]);
   await button(page, "Save the picture").click();
-  await expect.poll(() => saved).toEqual(["SiviDivi-hagalaz.jpg"]);
+  await expect.poll(() => saved).toEqual(["SiviDivi-2026-11-15.jpg"]);
 });
 
 test("a browser without the menu saves the picture", async ({ page }) => {
@@ -91,7 +99,7 @@ test("a browser without the menu saves the picture", async ({ page }) => {
   await first(page).click();
   await draw(page, 8);
   const [saved] = await Promise.all([page.waitForEvent("download"), button(page, "Save the picture").click()]);
-  expect(saved.suggestedFilename()).toBe("SiviDivi-hagalaz.jpg");
+  expect(saved.suggestedFilename()).toBe("SiviDivi-2026-11-15.jpg");
   expect(await sizeOf(page, `data:image/jpeg;base64,${readFileSync(await saved.path()).toString("base64")}`)).toEqual([1080, 1350]);
 });
 
@@ -204,19 +212,19 @@ test("About opens from everywhere, and a friend finds the rune again", async ({ 
     await expect(page.locator(".fresh")).toHaveCount(0);
   }
   await button(page, "Share the picture").click();
-  await expect.poll(async () => (await shared(page)).map(({ name }) => name)).toEqual(["SiviDivi-uruz.jpg"]);
+  await expect.poll(async () => (await shared(page)).map(({ texts }) => texts.includes("Uruz"))).toEqual([true]);
   await button(page, "Back to my rune").click();
   await expect(heading(page)).toHaveText("Hagalaz");
 });
 
-test("a slip that was turning when About came has turned, for the owner and for a friend", async ({ page }) => {
+test("a stone that was turning when About came has turned, for the owner and for a friend", async ({ page }) => {
   await known(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   // About is the page before the table, so the way back leads there from an open cloth.
   await page.goto("./#/about");
   await page.getByRole("link", { name: "Back to the table" }).click();
-  const interrupted = async (slip: number) => {
-    await page.locator(".cast:enabled").nth(slip - 1).click();
+  const interrupted = async (stone: number) => {
+    await page.locator(".cast:enabled").nth(stone - 1).click();
     await page.locator(".picked .flip").evaluate((flip) => flip.getAnimations()[0]!.pause());
     await page.goBack();
     await expect(heading(page)).toHaveText("About SiviDivi");

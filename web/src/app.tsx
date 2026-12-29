@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import mark from "./art/mark.svg";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
 import cis from "./runes/cis.json" with { type: "json" };
 import { newYear } from "./runes/draw.ts";
@@ -8,7 +9,6 @@ import { Runes } from "./runes/table.tsx";
 import { useToday } from "./runes/today.ts";
 import uk from "./runes/uk.json" with { type: "json" };
 import { Year } from "./runes/year.tsx";
-import { Masters } from "./slip.tsx";
 import { load, save } from "./store.ts";
 import { ready, tabOf } from "./tabs.ts";
 
@@ -44,13 +44,10 @@ export function App() {
 
   return (
     <>
-      <Masters />
       <div class="linen" />
       <header class="masthead">
         <a class="brand" href="#/">
-          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M12.5 9.5 20 2l9 9-12 12M30.5 12.5 38 20l-9 9-12-12M27.5 30.5 20 38l-9-9 12-12M9.5 27.5 2 20l9-9 12 12M10.8 15v9m18.4-8v9M15 29.2h9M16 10.8h9" />
-          </svg>
+          <img class="mark" src={mark} alt="" width="40" height="40" />
           SiviDivi
         </a>
         <label class="language">
