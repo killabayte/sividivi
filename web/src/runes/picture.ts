@@ -1,4 +1,5 @@
 import flax from "../art/flax.svg";
+import mandarin from "../art/mandarin.svg";
 import mark from "../art/mark.svg";
 import oats from "../art/oats.svg";
 import pouch from "../art/pouch.svg";
@@ -9,6 +10,9 @@ export type Card = {
   kind: string; name: string; sign: string; line: string; question: string;
   glyph: string; cut: number; date: string; address: string;
 };
+
+/** A guest of the New Year table. */
+export type Person = { name: string; rune: string; glyph: string; cut: number };
 
 type Brush = CanvasRenderingContext2D;
 type Stops = [number, string][];
@@ -26,9 +30,10 @@ async function image(address: string): Promise<HTMLImageElement> {
   return img;
 }
 
-async function objects() {
-  const [threads, knot, stalks, bag, ...wood] = await Promise.all([flax, mark, oats, pouch, ...cuts.map((cut) => cut.wood)].map(image));
-  return { threads: threads!, knot: knot!, stalks: stalks!, bag: bag!, wood };
+/** Everything that lies on the cloth. `piece` is the pouch or the fruit. */
+async function objects(piece: string) {
+  const [threads, knot, stalks, still, ...wood] = await Promise.all([flax, mark, oats, piece, ...cuts.map((cut) => cut.wood)].map(image));
+  return { threads: threads!, knot: knot!, stalks: stalks!, still: still!, wood };
 }
 
 function ramp(gradient: CanvasGradient, stops: Stops) {
@@ -167,15 +172,33 @@ function wrap(c: Brush, text: string, width: number): string[] {
   return rows;
 }
 
-/** Draws the picture on the device. Nothing leaves it before the person chooses where to. */
-export async function picture({ kind, name, sign, line, question, glyph, cut, date, address }: Card): Promise<Blob> {
-  // Without the spaces: every file of a font has one, so a space would fetch all the alphabets.
-  const words = [kind, name, sign, line, question, date, address].join("").replace(/\s/g, "");
-  // A picture in the letters of the device is better than none.
-  const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => document.fonts.load(face, words).catch(() => []));
-  const [{ threads, knot, stalks, bag, wood }] = await Promise.all([objects(), ...faces]);
+/** The address of the site, in the middle when there is no date beside it. */
+function footer(c: Brush, knot: HTMLImageElement, address: string, date?: string) {
+  const face = font(40, sans, 500);
+  c.font = face;
+  const x = date ? 66 : mid - (c.measureText(address).width + 61) / 2;
+  c.drawImage(knot, x, 1267, 46, 46);
+  label(c, address, x + 61, 1303, face, muted, 560, "left");
+  if (date) label(c, date, W - 66, 1303, font(34, sans), muted, 303, "right");
+}
+
+/**
+ * The letters of these words, or those of the device: a plainer picture is better than none.
+ * Without the spaces: every file of a font has one, so a space would fetch all the alphabets.
+ */
+const letters = (face: string, words: string) => document.fonts.load(face, words.replace(/\s/g, "")).catch(() => []);
+const file = (c: Brush) =>
+  new Promise<Blob>((done, failed) => c.canvas.toBlob((blob) => (blob ? done(blob) : failed(new Error("no picture"))), "image/jpeg", 0.92));
+
+// Both pictures are drawn on the device. Nothing leaves it before the person chooses where to.
+
+/** One rune and what it says about the day. */
+export async function day({ kind, name, sign, line, question, glyph, cut, date, address }: Card): Promise<Blob> {
+  const words = [kind, name, sign, line, question, date, address].join(" ");
+  const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => letters(face, words));
+  const [{ threads, knot, stalks, still, wood }] = await Promise.all([objects(pouch), ...faces]);
   const c = linen(threads);
-  c.drawImage(bag, -235, -93, 548, 770);
+  c.drawImage(still, -235, -93, 548, 770);
   c.drawImage(stalks, 814, 65, 285, 475);
   label(c, kind, mid, 95, font(46, sans, 500), muted, 530);
 
@@ -207,8 +230,93 @@ export async function picture({ kind, name, sign, line, question, glyph, cut, da
     label(c, row, mid, y, font(size, serif, "italic"), accent, width);
     y += size * 1.19;
   }
-  c.drawImage(knot, 66, 1267, 46, 46);
-  label(c, address, 127, 1303, font(40, sans, 500), muted, 560, "left");
-  label(c, date, W - 66, 1303, font(34, sans), muted, 303, "right");
-  return new Promise((done, failed) => c.canvas.toBlob((blob) => (blob ? done(blob) : failed(new Error("no picture"))), "image/jpeg", 0.92));
+  footer(c, knot, address, date);
+  return file(c);
+}
+
+// How many people sit in each row, by the size of the company.
+const plans = [
+  [], [1], [2], [1, 2], [2, 2], [2, 3], [3, 3], [2, 3, 2],
+  [3, 2, 3], [3, 3, 3], [2, 3, 3, 2], [3, 3, 3, 2], [3, 3, 3, 3],
+];
+const leans = [-7, 6, -3, 8, -5, 4, -8, 3, 7, -4, 6, -6];
+
+/** A long name takes two lines. */
+function guestName(c: Brush, name: string, width: number, size: number): string[] {
+  c.font = font(size, serif, 600);
+  if (c.measureText(name).width <= width * 1.12) return [name];
+  // Keep the hyphen with the first half of a double name.
+  let best: string[] | undefined, limit = width * 1.3;
+  for (const match of name.matchAll(/[\s\u2010\u2011-]/gu)) {
+    const at = match.index + 1;
+    const pair = [name.slice(0, at).trim(), name.slice(at).trim()];
+    const longest = Math.max(...pair.map(part => c.measureText(part).width));
+    if (pair.every(Boolean) && longest <= limit) {
+      best = pair;
+      limit = longest;
+    }
+  }
+  if (best) return best;
+  // A long single name has no natural space. Halve it by its width, and keep every accent with its letter.
+  const signs = Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(name), ({ segment }) => segment);
+  const halves = signs.slice(1).map((_, i) => [signs.slice(0, i + 1).join(""), signs.slice(i + 1).join("")]);
+  const wider = (pair: string[]) => Math.max(...pair.map((part) => c.measureText(part).width));
+  return halves.reduce((best, pair) => (wider(pair) < wider(best) ? pair : best));
+}
+
+/** The runes of the whole table, from one person to twelve. */
+export async function year({ title, people, address }: { title: string; people: Person[]; address: string }): Promise<Blob> {
+  const names = people.map((person) => person.name).join(" ");
+  const [{ threads, knot, stalks, still, wood }] = await Promise.all([
+    objects(mandarin), letters(font(80, serif, 600), title + names), letters(font(49, sans, 600), address + people.map((person) => person.rune).join(" ")),
+  ]);
+  const plan = plans[people.length]!;
+  const c = linen(threads);
+  const count = plan.length;
+  const room = [0, 1000, 528, 362, 274][count]!;
+  const [size, left, top] = ([[468, -164, 196], [316, -106, 148], [214, -75, 111]] as const)[plan[0]! - 1]!;
+  c.drawImage(still, left, top, size, size * 340 / 388);
+  // Keep the stalks clear of the last name, even when it runs to two lines.
+  const last = people.at(-1)!;
+  c.font = font(people.length === 1 ? 104 : count === 1 ? 80 : 68, serif, 600);
+  const nameWidth = c.measureText(last.name).width;
+  c.font = font(count === 1 ? 57 : 49, sans, 600);
+  const clearance = Math.max(nameWidth, c.measureText(last.rune).width) / 2;
+  if (people.length === 1 && clearance < 278) c.drawImage(stalks, 832, 776, 315, 525);
+  else if (people.length <= 4 && clearance < 136) c.drawImage(stalks, 917, 957, 235, 392);
+  else {
+    c.save();
+    c.translate(843, 1238);
+    c.rotate(-0.7);
+    c.drawImage(stalks, -46, 0, 187, 312);
+    c.restore();
+  }
+  const head = count === 4 ? 81 : 90;
+  label(c, title, mid, count === 4 ? 104 : 132, font(head, serif, 500), ink, 960);
+
+  let index = 0;
+  plan.forEach((columns, row) => {
+    const pitch = columns === 2 ? (people.length === 2 ? 475 : 444) : 342;
+    const width = columns === 1 ? 774 : pitch - 26;
+    const nameSize = [0, columns === 1 ? 104 : 80, 68, 57, 51][count]!;
+    const runeSize = [0, 57, 49, 44, 40][count]!;
+    const written = people.slice(index, index + columns).map(p => guestName(c, p.name, width, nameSize));
+    const extra = written.some(n => n.length > 1) ? nameSize : 0;
+    const maxBoard = [0, columns === 1 ? 456 : 325, 214, 146, 108][count]!;
+    const board = Math.min(maxBoard, (room - nameSize - extra - runeSize - (count === 4 ? 34 : 56)) / 1.54);
+    const rowY = [0, 688, 700, 705, 687][count]! + (row - (count - 1) / 2) * room;
+    const gap = [0, 60, 32, 21, 14][count]!;
+    const h = board * 1.52 + gap + nameSize + extra + runeSize * 1.15;
+    for (let j = 0; j < columns; ++j) {
+      const person = people[index]!, name = written[j]!, x = mid + (j - (columns - 1) / 2) * pitch;
+      const y = rowY - h / 2;
+      slip(c, wood, person, x, y + board * 0.76, board, leans[index]!);
+      const first = y + board * 1.52 + gap + nameSize * 0.8 + (name.length === 1 ? extra / 2 : 0);
+      name.forEach((part, k) => label(c, part, x, first + k * nameSize, font(nameSize, serif, 600), ink, width));
+      label(c, person.rune, x, first + (name.length - 1) * nameSize + runeSize * 1.14, font(runeSize, sans, 600), accent, width);
+      index++;
+    }
+  });
+  footer(c, knot, address);
+  return file(c);
 }
