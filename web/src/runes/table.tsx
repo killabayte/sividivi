@@ -33,25 +33,41 @@ const isKept = (value: unknown): value is Kept | null => {
   return typeof day === "string" && typeof rune === "string" && Object.hasOwn(runes, rune);
 };
 const recall = () => load<Kept | null>("runes.day", null, isKept);
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Today by the clock of the device, also when the page stays open past midnight. */
-function useToday(): string {
+/** Today by the clock of the device, and a way to look at the clock again. */
+function useToday(): [string, () => void] {
   const [day, setDay] = useState(today);
+  const look = () => setDay(today());
   useEffect(() => {
-    const look = () => setDay(today());
-    const timer = setInterval(look, 5000);
-    document.addEventListener("visibilitychange", look);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const wait = () => {
+      look();
+      clearTimeout(timer);
+      const now = new Date();
+      timer = setTimeout(wait, +new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - +now);
+    };
+    wait();
+    // A sleeping device is late with its timers.
+    document.addEventListener("visibilitychange", wait);
+    addEventListener("pageshow", wait);
     return () => {
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", look);
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", wait);
+      removeEventListener("pageshow", wait);
     };
   }, []);
-  return day;
+  return [day, look];
 }
 
-export function Runes({ words, texts }: { words: Words; texts: Record<Rune, Text> }) {
-  const day = useToday();
+type Saying = { words: Words; texts: Record<Rune, Text> };
+
+/** At midnight the whole table is set anew, whatever was going on. */
+export function Runes(saying: Saying) {
+  const [day, look] = useToday();
+  return <Day key={day} day={day} look={look} {...saying} />;
+}
+
+function Day({ day, look, words, texts }: Saying & { day: string; look: () => void }) {
   const [kept, setKept] = useState(recall);
   const [cloth, setCloth] = useState<{ friend: boolean; bag: Rune[] }>();
   const [guest, setGuest] = useState<Rune>();
@@ -59,17 +75,36 @@ export function Runes({ words, texts }: { words: Words; texts: Record<Rune, Text
   const [from, setFrom] = useState<DOMRect | null>();
   const mine = kept?.day === day ? kept.rune : undefined;
 
-  const cast = (friend: boolean) => {
+  useEffect(() => {
+    if (kept && !mine) save("runes.day", null);
+    const follow = () => setKept(recall());
+    addEventListener("storage", follow);
+    return () => removeEventListener("storage", follow);
+  }, []);
+
+  const cast = (friend: boolean) => setCloth({ friend, bag: shuffle(ids) });
+  /** Says whether the touched slip may turn. */
+  const draw = (rune: Rune): boolean => {
+    if (today() !== day) {
+      look();
+      return false;
+    }
+    if (cloth!.friend) {
+      setGuest(rune);
+      return true;
+    }
+    // Another tab may have drawn since. The oracle answers once.
     const before = recall();
-    // Another tab may have asked already. The oracle answers once.
-    if (!friend && before?.day === today()) return setKept(before);
-    setCloth({ friend, bag: shuffle(ids) });
-  };
-  const draw = (rune: Rune) => {
-    if (cloth!.friend) return setGuest(rune);
-    const drawn = { day: today(), rune };
+    if (before?.day === day) {
+      setKept(before);
+      setFrom(null);
+      setCloth(undefined);
+      return false;
+    }
+    const drawn = { day, rune };
     save("runes.day", drawn);
     setKept(drawn);
+    return true;
   };
 
   if (cloth)
@@ -94,13 +129,7 @@ export function Runes({ words, texts }: { words: Words; texts: Record<Rune, Text
   if (mine)
     return (
       <Reading key="mine" title={words.day} rune={mine} text={texts[mine]} words={words} from={from}>
-        <button class="secondary" onClick={() => cast(true)}>
-          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="m3 20 7-3h8a2.1 2.1 0 0 1 0 4h-5m7-1 6-3c3-1.5 5 1 2 3.5L18 27H9l-6 2" />
-            <rect x="12" y="2" width="8" height="11" rx="1.5" transform="rotate(13 16 7)" />
-          </svg>
-          {words.pass}
-        </button>
+        <button class="secondary" onClick={() => cast(true)}>{words.pass}</button>
         <p class="until">{words.until}</p>
       </Reading>
     );
@@ -123,35 +152,52 @@ export function Runes({ words, texts }: { words: Words; texts: Record<Rune, Text
 }
 
 function Cloth({ bag, title, slip, onTouch, onTurned }: {
-  bag: Rune[]; title: string; slip: string; onTouch: (rune: Rune) => void; onTurned: (place: DOMRect | null) => void;
+  bag: Rune[]; title: string; slip: string; onTouch: (rune: Rune) => boolean; onTurned: (place: DOMRect | null) => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const once = useRef(false);
+  const casting = useRef<HTMLDivElement>(null);
+  const [landed, setLanded] = useState(false);
   const [touched, setTouched] = useState<number>();
+
+  // A slip can be touched when all of them lie still. Without motion that is at once.
   useLayoutEffect(() => {
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
+    const falls = casting.current!.getAnimations({ subtree: true });
+    Promise.allSettled(falls.map((fall) => fall.finished)).then(() => setLanded(true));
   }, []);
 
+  // The reading follows the turn. It also follows when the turn is cut short or there is none.
+  useLayoutEffect(() => {
+    if (touched === undefined) return;
+    let gone = false;
+    const flip = casting.current!.querySelector(".picked .flip")!;
+    const turned = (place: DOMRect | null) => gone || onTurned(place);
+    const turn = flip.getAnimations()[0];
+    if (turn) turn.finished.then(() => turned(flip.getBoundingClientRect()), () => turned(null));
+    else turned(null);
+    return () => {
+      gone = true;
+    };
+  }, [touched]);
+
   const touch = (index: number, button: HTMLElement) => {
-    if (once.current) return;
-    once.current = true;
-    onTouch(bag[index]!);
-    if (calm()) return onTurned(null);
-    const table = button.parentElement!;
-    button.style.setProperty("--dx", `${table.clientWidth / 2 - button.offsetLeft}px`);
-    button.style.setProperty("--dy", `${table.clientHeight / 2 - button.offsetTop}px`);
+    if (!onTouch(bag[index]!)) return;
+    const { clientWidth, clientHeight } = casting.current!;
+    button.style.setProperty("--dx", `${clientWidth / 2 - button.offsetLeft}px`);
+    button.style.setProperty("--dy", `${clientHeight / 2 - button.offsetTop}px`);
     setTouched(index);
   };
 
   return (
     <main class={touched === undefined ? "scatter" : "scatter turned"}>
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
-      <div class="casting">
+      <div class="casting" ref={casting}>
         {places.map(([x, y, turn, wideX, wideY, wideTurn], i) => (
           <button
             class={i === touched ? "cast picked" : "cast"}
             aria-label={`${slip} ${i + 1}`}
+            disabled={!landed || touched !== undefined}
             style={{
               "--x": `${x / 3.66}%`, "--y": `${y / 4.34}%`, "--a": `${turn}deg`,
               "--wide-x": `${wideX / 8.2}%`, "--wide-y": `${wideY / 4.42}%`, "--wide-a": `${wideTurn}deg`,
@@ -160,12 +206,9 @@ function Cloth({ bag, title, slip, onTouch, onTurned }: {
             onClick={(event) => touch(i, event.currentTarget)}
           >
             <span class="lift">
-              <span
-                class="flip"
-                onAnimationEnd={(event) => event.animationName === "flip" && onTurned(event.currentTarget.getBoundingClientRect())}
-              >
+              <span class="flip">
                 <span class="face"><Slip cut={i} /></span>
-                {i === touched && <span class="face front"><Slip cut={i} glyph={runes[bag[i]!].glyph} turn={tilt} /></span>}
+                {i === touched && <span class="face front"><Slip cut={ids.indexOf(bag[i]!)} glyph={runes[bag[i]!].glyph} turn={tilt} /></span>}
               </span>
             </span>
           </button>
@@ -185,13 +228,11 @@ function Reading({ title, rune, text, words, from, children }: {
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
     if (from === null) return;
+    const { style } = specimen.current!;
     const to = specimen.current!.getBoundingClientRect();
-    const across = from.x + from.width / 2 - to.x - to.width / 2;
-    const down = from.y + from.height / 2 - to.y - to.height / 2;
-    specimen.current!.animate(
-      [{ transform: `translate(${across}px, ${down}px) scale(${from.width / to.width})` }, { transform: "none" }],
-      { duration: 560, easing: "cubic-bezier(.3, 0, .2, 1)" },
-    );
+    style.setProperty("--across", `${from.x + from.width / 2 - to.x - to.width / 2}px`);
+    style.setProperty("--down", `${from.y + from.height / 2 - to.y - to.height / 2}px`);
+    style.setProperty("--from", `${from.width / to.width}`);
   }, []);
   return (
     <main class={from === undefined ? "reading" : "reading fresh"}>

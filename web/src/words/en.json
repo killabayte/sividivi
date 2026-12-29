@@ -7,13 +7,13 @@
   "biorhythms": "Biorhythms",
   "changes": "Book of Changes",
   "cast": "Cast the runes",
-  "touch": "Touch one",
+  "touch": "Choose a rune",
   "slip": "Rune",
   "day": "Rune of the day",
-  "question": "A question to take along",
-  "until": "It’s yours until midnight.",
-  "pass": "Pass to a friend",
+  "question": "A question for today",
+  "until": "Your rune stays with you until midnight.",
+  "pass": "Let a friend draw",
   "friend": "Your friend’s rune",
-  "friendTouch": "Let your friend touch one",
+  "friendTouch": "Your turn. Choose a rune.",
   "back": "Back to my rune"
 }

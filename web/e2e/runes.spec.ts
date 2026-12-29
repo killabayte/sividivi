@@ -1,45 +1,115 @@
 import { expect, test, type Page } from "@playwright/test";
+import { runes } from "../src/runes/runes.ts";
 
-const slips = (page: Page) => page.getByRole("button", { name: /^Rune \d+$/ });
+const button = (page: Page, name: string) => page.getByRole("button", { name });
+const slip = (page: Page, number: number) => page.getByRole("button", { name: `Rune ${number}`, exact: true });
 const rune = (page: Page) => page.getByRole("heading", { level: 1 });
+const kept = (page: Page) => page.evaluate(() => localStorage.getItem("sividivi:1:runes.day"));
 
-test("the rune of the day stays until midnight, a friend's draw never touches it", async ({ page }) => {
-  await page.clock.setFixedTime(new Date(2026, 11, 31, 22));
+test("the slip you touch is the slip you get", async ({ page }) => {
+  // With nothing but zeros the shuffle moves every rune one place back: slip 8 holds the ninth rune.
+  await page.addInitScript(() => (crypto.getRandomValues = (values) => values));
   await page.goto("./");
-  await page.getByRole("button", { name: "Cast the runes" }).click();
-  await expect(slips(page)).toHaveCount(24);
-  await slips(page).nth(7).click();
+  await button(page, "Cast the runes").click();
+  await expect(page.locator(".cast")).toHaveCount(24);
+  await slip(page, 8).click();
+  await expect(page.locator(".front path").first()).toHaveAttribute("d", runes.hagalaz.glyph);
+  await expect(page.getByText("Rune of the day")).toBeVisible();
+  await expect(rune(page)).toHaveText("Hagalaz");
+  await expect(page.locator(".specimen path").first()).toHaveAttribute("d", runes.hagalaz.glyph);
+});
+
+test("the rune stays until midnight, a friend's draw never touches it", async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 31, 22) });
+  await page.goto("./");
+  await button(page, "Cast the runes").click();
+  await slip(page, 8).click();
   await expect(page.getByText("Rune of the day")).toBeVisible();
   const mine = await rune(page).innerText();
-  const kept = await page.evaluate(() => JSON.stringify(localStorage));
-  expect(kept).toContain(mine.toLowerCase());
-
+  const before = await kept(page);
   await page.reload();
   await expect(rune(page)).toHaveText(mine);
   await expect(page.getByRole("button")).toHaveCount(1);
 
-  await page.getByRole("button", { name: "Pass to a friend" }).click();
-  await slips(page).nth(3).click();
+  await button(page, "Let a friend draw").click();
+  await slip(page, 4).click();
   await expect(page.getByText("Your friend’s rune")).toBeVisible();
-  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(kept);
-  await page.getByRole("button", { name: "Back to my rune" }).click();
+  expect(await kept(page)).toBe(before);
+  await button(page, "Back to my rune").click();
   await expect(rune(page)).toHaveText(mine);
 
-  // The page stays open past midnight.
-  await page.clock.setFixedTime(new Date(2027, 0, 1, 0, 0, 1));
-  await expect(page.getByRole("button", { name: "Cast the runes" })).toBeVisible({ timeout: 8000 });
+  // Midnight comes while a friend is reading. The old rune is gone from the device, too.
+  await button(page, "Let a friend draw").click();
+  await slip(page, 5).click();
+  await expect(page.getByText("Your friend’s rune")).toBeVisible();
+  await page.clock.fastForward("02:00:00");
+  await expect(button(page, "Cast the runes")).toBeVisible();
+  await expect.poll(() => kept(page)).toBe("null");
+
+  await button(page, "Cast the runes").click();
+  await slip(page, 9).click();
+  await expect(page.getByText("Rune of the day")).toBeVisible();
+  const next = await rune(page).innerText();
+  expect(await kept(page)).toContain("2027-01-01");
+  await page.reload();
+  await expect(rune(page)).toHaveText(next);
+});
+
+test("midnight clears an open cloth and a turning slip", async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 30, 23) });
+  await page.goto("./");
+  await button(page, "Cast the runes").click();
+  await expect(slip(page, 1)).toBeEnabled();
+  await page.clock.fastForward("01:00:00");
+  await button(page, "Cast the runes").click();
+  await slip(page, 1).click();
+  await page.clock.fastForward("24:00:00");
+  await expect(button(page, "Cast the runes")).toBeVisible();
+});
+
+test("two tabs give one rune", async ({ page, context }) => {
+  const other = await context.newPage();
+  for (const tab of [page, other]) {
+    await tab.goto("./");
+    await button(tab, "Cast the runes").click();
+    await expect(slip(tab, 1)).toBeEnabled();
+  }
+  await page.bringToFront();
+  await slip(page, 2).click();
+  await expect(page.getByText("Rune of the day")).toBeVisible();
+  const mine = await rune(page).innerText();
+  await other.bringToFront();
+  await slip(other, 3).click();
+  for (const tab of [other, page]) {
+    await expect(rune(tab)).toHaveText(mine);
+    await tab.reload();
+    await expect(rune(tab)).toHaveText(mine);
+  }
 });
 
 test("the keyboard draws, and nothing moves for a person who asked for calm", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
-  await page.getByRole("button", { name: "Cast the runes" }).press("Enter");
+  await button(page, "Cast the runes").press("Enter");
   await expect(rune(page)).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(slips(page).first()).toBeFocused();
+  await expect(slip(page, 1)).toBeFocused();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await page.keyboard.press("Enter");
   await expect(page.getByText("Rune of the day")).toBeVisible();
   await expect(rune(page)).toBeFocused();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test("calm asked for in the middle of the turn still leads to the reading", async ({ page }) => {
+  await page.goto("./");
+  await button(page, "Cast the runes").click();
+  await expect(page.locator(".cast:disabled")).toHaveCount(24);
+  await slip(page, 6).click();
+  await expect(page.locator(".cast:disabled")).toHaveCount(24);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.getByText("Rune of the day")).toBeVisible();
+  await expect(rune(page)).toBeFocused();
+  await button(page, "Let a friend draw").click();
+  await expect(slip(page, 1)).toBeEnabled();
 });
