@@ -91,10 +91,13 @@ function Day({ day, look, about, words, tag, texts }: Saying & { day: string; lo
     return () => removeEventListener("storage", follow);
   }, []);
 
-  // About lies over the table, so a friend finds the rune again that nothing else remembers. It does not fly in twice.
-  useEffect(() => {
-    if (about) setFrom(undefined);
-  }, [about]);
+  // About lies over the table, so a friend finds the rune again that nothing else remembers. It does not fly in twice,
+  // and a slip that was turning when About came has turned.
+  useLayoutEffect(() => {
+    if (!about) return;
+    setFrom(undefined);
+    if (cloth && (cloth.friend ? guest : mine)) setCloth(undefined);
+  }, [about, cloth, guest, mine]);
 
   const cast = (friend: boolean) => setCloth({ friend, bag: shuffle(ids) });
   /** Says whether the touched slip may turn. */

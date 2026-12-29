@@ -31,6 +31,12 @@ const sizeOf = (page: Page, address: string) =>
     return [img.naturalWidth, img.naturalHeight];
   }, address);
 
+/** Says that the page has come to rest in the reading of this rune. */
+const reads = async (page: Page, rune: string) => {
+  await expect(heading(page)).toHaveText(rune);
+  await expect(page.locator(".cast")).toHaveCount(0);
+};
+
 async function draw(page: Page, slip: number) {
   await page.locator(".cast").nth(slip - 1).click();
   await expect(page.locator(".reading")).toBeVisible();
@@ -127,7 +133,7 @@ test("the host cannot tell the rune, the friend's rune or the language from what
     ([["en", 8, 1], ["uk", 3, 20], ["cis", 24, 13]] as const).map(async ([language, mine, friend]) => {
       const context = await browser.newContext({ baseURL, locale: "en-US", reducedMotion: "reduce" });
       const page = await context.newPage();
-      const asked = new Set<string>();
+      const asked: string[] = [];
       // Each step on its own: a person may leave after the first one.
       const steps: string[][] = [];
       const step = async () => {
@@ -137,7 +143,7 @@ test("the host cannot tell the rune, the friend's rune or the language from what
       page.on("request", (request) => {
         if (/^(data|blob):/.test(request.url())) return;
         expect([baseURL, ...files]).toContain(request.url());
-        asked.add([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
+        asked.push([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
       });
       await known(page);
       await menu(page);
@@ -195,4 +201,31 @@ test("About opens from everywhere, and a friend finds the rune again", async ({ 
   await expect.poll(async () => (await shared(page)).map(({ name }) => name)).toEqual(["SiviDivi-uruz.jpg"]);
   await button(page, "Back to my rune").click();
   await expect(heading(page)).toHaveText("Hagalaz");
+});
+
+test("a slip that was turning when About came has turned, for the owner and for a friend", async ({ page }) => {
+  await known(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // About is the page before the table, so the way back leads there from an open cloth.
+  await page.goto("./#/about");
+  await page.getByRole("link", { name: "Back to the table" }).click();
+  const interrupted = async (slip: number) => {
+    await page.locator(".cast:enabled").nth(slip - 1).click();
+    await page.locator(".picked .flip").evaluate((flip) => flip.getAnimations()[0]!.pause());
+    await page.goBack();
+    await expect(heading(page)).toHaveText("About SiviDivi");
+    await page.goForward();
+  };
+  await first(page).click();
+  // An untouched cloth waits for its choice.
+  await page.goBack();
+  await page.goForward();
+  await expect(page.locator(".cast")).toHaveCount(24);
+  await interrupted(8);
+  await reads(page, "Hagalaz");
+  await second(page).click();
+  await interrupted(1);
+  await reads(page, "Uruz");
+  await button(page, "Back to my rune").click();
+  await reads(page, "Hagalaz");
 });
