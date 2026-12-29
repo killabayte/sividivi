@@ -179,8 +179,20 @@ test("whoever turns a stone reads that rune, also when somebody draws in another
   await expect(heading(page)).toHaveText("Ann");
   await expect(heading(page)).toHaveAccessibleDescription("Rune for 2027, reversed Fehu");
   await expect(page.locator(".closing")).toHaveText(en.fehu.reversed.ahead);
-  await button(page, "Finish").click();
+
+  // Her reading ends with the table. The next company in the other tab is followed like any other, also when one of them
+  // draws the rune that was hers.
+  await other.bringToFront();
+  await button(other, "Finish").click();
   await expect(page.locator(".print > img")).toHaveAttribute("alt", "Ann: Fehu, reversed; Bo: Isa");
+  await button(other, "Clear the table").click();
+  await button(other, "Clear").click();
+  await turn(other, "Dan", 25);
+  await expect(heading(page)).toHaveText("Dan");
+  await expect(heading(page)).toHaveAccessibleDescription("Rune for 2027 Fehu");
+  await button(other, "Next person").click();
+  await turn(other, "Eve", 9);
+  await expect(heading(page)).toHaveText("Eve");
 });
 
 test("the host learns nothing about a name, not even its alphabet", async ({ browser, baseURL }) => {

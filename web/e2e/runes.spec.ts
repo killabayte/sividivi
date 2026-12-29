@@ -6,9 +6,15 @@ const stone = (page: Page, number: number) => page.getByRole("button", { name: `
 const rune = (page: Page) => page.getByRole("heading", { level: 1 });
 const kept = (page: Page) => page.evaluate(() => localStorage.getItem("sividivi:1:runes.day"));
 
-/** With nothing but ones the first stone keeps the first rune, Fehu, and every stone that can lies upside down. */
+/**
+ * With nothing but ones the first stone keeps the first rune, Fehu, and every stone that can lies upside down. A page that
+ * already has a rune gets nothing but zeros: then every stone would lie upright.
+ */
 const upsideDown = (page: Page) =>
-  page.addInitScript(() => (crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = Number(i % 4 === 0))), values)));
+  page.addInitScript(() => {
+    const one = Number(localStorage.getItem("sividivi:1:runes.day") === null);
+    crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = i % 4 ? 0 : one)), values);
+  });
 
 // An ordinary day: from 31 December to 14 January the table looks different.
 test.beforeEach(({ page }) => page.clock.setFixedTime(new Date(2026, 10, 15, 12)));
@@ -56,8 +62,6 @@ test("a rune can fall upside down, and it stays so in every tab", async ({ page,
   expect(JSON.parse((await kept(page))!)).toMatchObject({ rune: "fehu", reversed: true });
   await other.bringToFront();
   await stone(other, 3).click();
-  // After that this tab has nothing but zeros too.
-  await page.addInitScript(() => (crypto.getRandomValues = (values) => values));
   for (const tab of [page, other, page, other]) {
     await expect(rune(tab)).toHaveText("Fehu");
     await expect(rune(tab)).toHaveAccessibleDescription("Rune of the day, reversed");

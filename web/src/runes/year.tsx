@@ -62,10 +62,15 @@ export function Year({ year, words, tag, texts }: Saying) {
   const last = people.find(({ rune }) => rune === own) ?? people.at(-1);
   const step = guest === "next" || (!guest && !last) ? "name" : guest ? "draw" : table.done ? "end" : "person";
 
+  /** The table as it is now. A rune that was drawn here ends with its table. */
+  const adopt = (now: Table) => {
+    setOwn((rune) => (!now.done && now.people.some((guest) => guest.rune === rune) ? rune : undefined));
+    setTable(now);
+  };
   /** What another tab has done. Whoever finds the table full is not a guest any more, also after it was cleared. */
   const meet = (now: Table) => {
     if (now.people.length === most) setGuest(undefined);
-    setTable(now);
+    adopt(now);
   };
   useEffect(() => {
     const follow = () => turning.current || meet(recall());
@@ -82,7 +87,7 @@ export function Year({ year, words, tag, texts }: Saying) {
 
   const keep = (next: Table) => {
     save("runes.year", next);
-    setTable(next);
+    adopt(next);
   };
   const next = () => {
     setOwn(undefined);
@@ -123,7 +128,7 @@ export function Year({ year, words, tag, texts }: Saying) {
         onTurned={(place) => {
           setFrom(place);
           turning.current = false;
-          setTable(recall());
+          adopt(recall());
           setGuest(undefined);
         }}
       >
