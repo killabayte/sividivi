@@ -88,7 +88,7 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 
 | Tab | Themes (the first is the default) | Signature moment |
 | --- | --- | --- |
-| Runes | Linen (ash wood, daylight), Hearth (oak, firelight), Frost (slate, window frost) | The slips fall, and the one you touch turns over |
+| Runes | Linen (ash wood, daylight), Hearth (oak, firelight), Frost (plum stone, a lamp indoors, frost on the window), Grove (a spring morning among plants, in green tones) | The slips fall, and the one you touch turns over |
 | Biorhythms | Plotter (graph paper, pens), Phosphor (oscilloscope), LCD-75 (pocket calculator) | The pen races through your whole life up to today, and the cat puts a paw on the paper |
 | Changes | Ink (paper, brush, seal), Bamboo (slips on indigo), Bronze (patina, coins) | Changing lines break or join, and one hexagram becomes the other |
 
@@ -121,7 +121,7 @@ One issue, one pull request each. The issues hold the details.
 | Milestone | Issues | What a person can do after it |
 | --- | --- | --- |
 | **1. New Year: runes for everybody** (31 December 2026) | shell and publishing; rune drawings and daily texts; rune of the day and a friend's turn; sharing and a short About; the New Year table | Open a public address on a phone, draw, and send the picture to the family chat |
-| **2. Runes complete** | own domain; library, poems and position texts; three runes; two runes; themes Hearth and Frost with sound; further languages | Ask a question, read about every rune, choose a theme and a language |
+| **2. Runes complete** | own domain; library, poems and position texts; three runes; two runes; themes Hearth, Frost and Grove with sound; further languages | Ask a question, read about every rune, choose a theme |
 | **3. Biorhythms** (14 January 2027, Old New Year) | engine, chart and Plotter; the cat; round days and a friend; Phosphor, LCD-75 and sound | Drag the paper through their life and send the cat |
 | **4. Accounts** | server, registration and sessions; recovery, export and deletion; readings on every device; production server and backup | Sign in for free and find the saved readings on another device |
 | **5. Book of Changes** (6 February 2027, Chinese New Year) | engine; glossary and hexagrams 1 to 8; the other 56 in four parts; coins and Ink; library, saving and sharing; stalks; two more themes; more languages | Consult the book the way Zhu Xi describes it |

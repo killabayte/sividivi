@@ -1,14 +1,15 @@
 import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
+import { runes } from "./runes/runes.ts";
 import { Masters, Slip } from "./slip.tsx";
 import { load, save } from "./store.ts";
 import { ready, tabOf } from "./tabs.ts";
 
 /** The slips in front of the pouch: Algiz, Raido and Gebo. */
 const opening = [
-  { glyph: "M55 31V129M23 44L55 80L87 44", cut: 0, turn: 11 },
-  { glyph: "M34 129V32L79 61L34 88M36 87L80 129", cut: 1, turn: -16 },
-  { glyph: "M25 35L85 125M85 35L25 125", cut: 2, turn: 18 },
+  { glyph: runes.algiz.glyph, cut: 0, turn: 11 },
+  { glyph: runes.raido.glyph, cut: 1, turn: -16 },
+  { glyph: runes.gebo.glyph, cut: 2, turn: 18 },
 ];
 
 export function App() {
