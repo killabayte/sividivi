@@ -74,6 +74,7 @@ h1:focus { outline: none; }
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 56%; aspect-ratio: 1;
   border: 1px solid currentColor; border-radius: 50%; color: var(--muted); font: 500 26cqw/1 var(--sans);
 }
+.stone > b.reversed { transform: translate(-50%, -50%) rotate(180deg); }
 .stone > b:empty { display: none; }
 /* What stands in for a picture shows itself only when the picture is really late. */
 .late { animation: late 0s 1.5s backwards; }

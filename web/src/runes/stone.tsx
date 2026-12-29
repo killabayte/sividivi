@@ -7,15 +7,17 @@ import { face, tall, type Piece } from "./stones.ts";
  * holds its place when it is late: the rune as a letter, or `number` on the back. A numbered one can be touched, and the
  * oval `i` is where: a square would reach over the stones beside it.
  */
-export function Stone({ piece, rune, number, turn = 0 }: { piece: Piece; rune?: Rune; number?: number; turn?: number }) {
-  const what = `${piece} ${rune}`;
+export function Stone({ piece, rune, reversed = false, number, turn = 0 }: {
+  piece: Piece; rune?: Rune; reversed?: boolean; number?: number; turn?: number;
+}) {
+  const what = `${piece} ${rune} ${reversed}`;
   const photo = useRef<HTMLImageElement>(null);
   const cut = useRef<HTMLCanvasElement>(null);
   /** What is drawn now, and how wide it is for its height. */
   const [here, setHere] = useState<{ what: string; shape: number }>();
   useLayoutEffect(() => {
     let gone = false;
-    face(piece, rune).then((thing) => {
+    face(piece, rune && { rune, reversed }).then((thing) => {
       if (gone) return;
       if (thing instanceof HTMLImageElement) photo.current!.src = thing.src;
       else {
@@ -34,7 +36,7 @@ export function Stone({ piece, rune, number, turn = 0 }: { piece: Piece; rune?: 
     <span class="stone" style={{ "--turn": `${turn}deg`, "--tall": tall(piece) }} aria-hidden="true">
       {!rune || rune === "blank" ? <img key={what} ref={photo} alt="" draggable={false} /> : <canvas key={what} ref={cut} width="1" height="1" />}
       {here?.what !== what
-        ? <b class="late">{rune ? runes[rune] : number}</b>
+        ? <b class={reversed ? "late reversed" : "late"}>{rune ? runes[rune] : number}</b>
         : number && <i style={{ aspectRatio: here.shape }} />}
     </span>
   );

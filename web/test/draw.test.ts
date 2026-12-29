@@ -1,18 +1,24 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { below, newYear, shuffle, today } from "../src/runes/draw.ts";
-import { runes } from "../src/runes/runes.ts";
+import { below, cast, newYear, today } from "../src/runes/draw.ts";
+import { canReverse, ids } from "../src/runes/runes.ts";
 
-test("25,000 casts repeat no rune and put each one everywhere equally often", () => {
-  const ids = Object.keys(runes);
+test("25,000 casts repeat no rune, put each one everywhere equally often and turn half of them upside down", () => {
   const seen = ids.map(() => new Map(ids.map((id) => [id, 0])));
+  const reversed = new Map(ids.map((id) => [id, 0]));
   for (let i = 0; i < 25_000; i++) {
-    const bag = shuffle(ids);
-    assert.equal(new Set(bag).size, 25);
-    bag.forEach((id, place) => seen[place]!.set(id, seen[place]!.get(id)! + 1));
+    const bag = cast();
+    assert.equal(new Set(bag.map(({ rune }) => rune)).size, 25);
+    bag.forEach((stone, place) => {
+      seen[place]!.set(stone.rune, seen[place]!.get(stone.rune)! + 1);
+      reversed.set(stone.rune, reversed.get(stone.rune)! + Number(stone.reversed));
+    });
   }
   // 1,000 are expected. 20% off is more than six standard deviations: a fair draw fails here less than once in a million runs.
   for (const place of seen) for (const [id, times] of place) assert.ok(Math.abs(times - 1000) < 200, `${id}: ${times}`);
+  // Also more than six standard deviations. A rune that looks the same upside down is never called reversed.
+  assert.equal(ids.filter(canReverse).length, 15);
+  for (const [id, times] of reversed) assert.ok(canReverse(id) ? Math.abs(times - 12_500) < 500 : times === 0, `${id}: ${times}`);
 });
 
 test("numbers past the last full run are thrown away", () => {

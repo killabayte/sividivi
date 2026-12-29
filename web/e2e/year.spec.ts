@@ -52,7 +52,7 @@ test("four people draw with one phone over midnight, and the names leave it only
   await expect(page.locator(".claimed figcaption")).toHaveText(["Olena", "Marko", "Sofia"]);
   await button(page, "Rune 22").click();
   await button(page, "Finish").click();
-  await expect(page.locator(".print > img")).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+, Sofia: [\w ]+, Adam: [\w ]+$/);
+  await expect(page.locator(".print > img")).toHaveAttribute("alt", /^Olena: [\w, ]+; Marko: [\w, ]+; Sofia: [\w, ]+; Adam: [\w, ]+$/);
   await button(page, "Share the picture").click();
   // What is shared is the very file that the page shows.
   expect(await page.evaluate(() => {
@@ -63,9 +63,9 @@ test("four people draw with one phone over midnight, and the names leave it only
   const table = await kept(page);
   expect(table!.people.map(({ name }) => name)).toEqual(["Olena", "Marko", "Sofia", "Adam"]);
   expect(new Set(table!.people.map(({ rune }) => rune)).size).toBe(4);
-  // All 26 stones, all 24 carvings and the three things beside them are asked for, and nothing else speaks of a rune or a name.
+  // All 26 stones, all 39 carvings and the three things beside them are asked for, and nothing else speaks of a rune or a name.
   const art = asked.filter((request) => request.endsWith(".avif"));
-  expect(new Set(art).size).toBe(53);
+  expect(new Set(art).size).toBe(68);
   for (const { name, rune } of table!.people)
     expect(asked.filter((request) => request.includes(name) || (request.includes(rune) && !art.includes(request)))).toEqual([]);
 
@@ -141,7 +141,7 @@ test("two tabs never give one rune twice, and after the holidays there is no tab
   await page.bringToFront();
   await button(page, "Finish").click();
   const picture = page.locator(".print > img");
-  await expect(picture).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+$/);
+  await expect(picture).toHaveAttribute("alt", /^Olena: [\w, ]+; Marko: [\w, ]+$/);
   const runes = await picture.getAttribute("alt");
   await page.reload();
   await expect(picture).toHaveAttribute("alt", runes!);
@@ -183,12 +183,12 @@ test("a browser that keeps nothing still seats a company", async ({ page }) => {
     if (name === "Olena") await button(page, "Next person").click();
   }
   await button(page, "Finish").click();
-  await expect(page.locator(".print > img")).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+$/);
+  await expect(page.locator(".print > img")).toHaveAttribute("alt", /^Olena: [\w, ]+; Marko: [\w, ]+$/);
   // The rune of the day is another page. The company is still there after it.
   await page.getByRole("link", { name: "Rune of the day" }).click();
   await expect(button(page, "Rune of the day")).toBeVisible();
   await page.goBack();
-  await expect(page.locator(".print > img")).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+$/);
+  await expect(page.locator(".print > img")).toHaveAttribute("alt", /^Olena: [\w, ]+; Marko: [\w, ]+$/);
 });
 
 test("a table that is there before the page loads tells the host nothing either", async ({ browser, baseURL }) => {
@@ -197,7 +197,7 @@ test("a table that is there before the page loads tells the host nothing either"
       const orders: string[][] = [];
       for (const done of [false, true]) {
         const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
-        await context.addInitScript((table) => localStorage.setItem("sividivi:1:runes.year", table), JSON.stringify({ year: 2027, people: [{ name, rune: "raido", piece: "oak" }], done }));
+        await context.addInitScript((table) => localStorage.setItem("sividivi:1:runes.year", table), JSON.stringify({ year: 2027, people: [{ name, rune: "raido", reversed: true, piece: "oak" }], done }));
         const page = await context.newPage();
         // The order counts here: the letters of a name must not come before those that everybody asks for.
         const fonts: string[] = [];

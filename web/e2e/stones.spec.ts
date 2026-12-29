@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
-const nameOf = (address: string) => address.match(/assets\/([a-z]+)-[^/]*\.avif$/)?.[1];
+const nameOf = (address: string) => address.match(/assets\/([a-z]+(-reversed)?)-[^/]*\.avif$/)?.[1];
 /** Every stone and carving the page asks for, in this order and as often as it does. */
 function listen(page: Page) {
   const asked: string[] = [];
@@ -14,7 +14,7 @@ function listen(page: Page) {
 const remember = (page: Page, key: string, value: unknown) =>
   page.addInitScript(([key, value]) => localStorage.setItem(`sividivi:1:${key}`, value!), [key, JSON.stringify(value)]);
 const today = new Date(2026, 11, 31, 12);
-const mine = (rune: string, piece?: string) => ({ day: "2026-12-31", rune, piece });
+const mine = (rune: string, piece?: string, reversed?: boolean) => ({ day: "2026-12-31", rune, piece, reversed });
 const company = (people: object[], done = false) => ({ year: 2027, people, done });
 
 test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: "reduce" }));
@@ -22,7 +22,7 @@ test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: "reduce" }));
 test("a reading or a table that is already there asks for the stones in the same order as an empty one", async ({ browser, baseURL }) => {
   const traces = await Promise.all(
     [
-      ["runes.day", null], ["runes.day", mine("raido", "oak")], ["runes.day", mine("blank", "yew")],
+      ["runes.day", null], ["runes.day", mine("raido", "oak")], ["runes.day", mine("raido", "oak", true)], ["runes.day", mine("blank", "yew")],
       ["runes.year", company([{ name: "Ann", rune: "othala", piece: "antler" }])], ["runes.year", company([{ name: "Ann", rune: "blank", piece: "dove" }], true)],
     ].map(async ([key, value]) => {
       const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
@@ -37,13 +37,14 @@ test("a reading or a table that is already there asks for the stones in the same
       return asked;
     }),
   );
-  expect(traces[0]).toHaveLength(50);
+  expect(traces[0]).toHaveLength(65);
   for (const trace of traces) expect(trace).toEqual(traces[0]);
 });
 
 test("carvings that did not come are asked for together, whichever of them is on the page", async ({ browser, baseURL }) => {
+  // Both sides of two runes are missed at first.
   const traces = await Promise.all(
-    ["fehu", "raido", "algiz"].map(async (rune) => {
+    ([["fehu", false], ["raido", true], ["algiz", false]] as const).map(async ([rune, reversed]) => {
       const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
       const page = await context.newPage();
       const asked = listen(page), failed = new Set<string>();
@@ -54,9 +55,9 @@ test("carvings that did not come are asked for together, whichever of them is on
         return route.abort();
       });
       await page.clock.setFixedTime(today);
-      await remember(page, "runes.day", mine(rune, "slate"));
+      await remember(page, "runes.day", mine(rune, "slate", reversed));
       await page.goto("./");
-      await expect.poll(() => asked.length).toBe(52);
+      await expect.poll(() => asked.length).toBe(69);
       // The one that was missed takes its place in the reading, and nothing else is asked for.
       await expect(page.locator(".specimen b")).toHaveCount(0);
       await expect(page.locator(".specimen canvas")).toBeVisible();
@@ -65,7 +66,7 @@ test("carvings that did not come are asked for together, whichever of them is on
       return asked;
     }),
   );
-  expect(traces[0]!.slice(50).sort()).toEqual(["fehu", "raido"]);
+  expect(traces[0]!.slice(65).sort()).toEqual(["fehu", "fehu-reversed", "raido", "raido-reversed"]);
   for (const trace of traces) expect(trace).toEqual(traces[0]);
 });
 
@@ -101,7 +102,7 @@ test("a picture that hangs does not keep the others from being asked for again",
   const asked = listen(page);
   let missed = false;
   await page.route(/\/oak-[^/]*\.avif$/, () => {});
-  await page.route(/\/raido-[^/]*\.avif$/, (route) => {
+  await page.route(/\/raido-(?!reversed)[^/]*\.avif$/, (route) => {
     if (missed) return route.continue();
     missed = true;
     return route.abort();
@@ -116,13 +117,13 @@ test("a picture that hangs does not keep the others from being asked for again",
   });
   await remember(page, "runes.day", mine("raido", "slate"));
   await page.goto("./");
-  // Time stands still until the other 48 are here.
-  await expect.poll(() => page.evaluate(() => (window as unknown as { ready: { count: number } }).ready.count)).toBe(48);
+  // Time stands still until the other 63 are here.
+  await expect.poll(() => page.evaluate(() => (window as unknown as { ready: { count: number } }).ready.count)).toBe(63);
   await expect(page.locator(".specimen b")).toHaveText("ᚱ");
   await page.clock.runFor(33_000);
   await expect(page.locator(".specimen canvas")).toBeVisible();
   await expect(page.locator(".specimen b")).toHaveCount(0);
-  expect(asked.slice(50)).toEqual(["raido", "oak"]);
+  expect(asked.slice(65)).toEqual(["raido", "oak"]);
 });
 
 test("a table from before the stones keeps its company, and a damaged one is cleared", async ({ browser, baseURL }) => {
@@ -148,14 +149,16 @@ test("a table from before the stones keeps its company, and a damaged one is cle
     return people;
   };
   const ann = { name: "Ann", rune: "raido" }, bo = { name: "Bo", rune: "isa" }, cy = { name: "Cy", rune: "fehu" };
+  const up = { reversed: false }, down = { reversed: true };
   // The fifth find is the usual one of Raido, and Cy has it already.
-  const mixed = [ann, { ...bo, piece: "slate" }, { ...cy, piece: "basalt" }];
+  const mixed = [ann, { ...bo, ...down, piece: "slate" }, { ...cy, ...down, piece: "basalt" }];
   const [open, done, both, ...damaged] = await Promise.all([
     seen(company([ann, bo])), seen(company([ann, bo], true)), seen(company(mixed)),
     ...[[{ ...ann, rune: ["raido"] }], [{ ...ann, rune: "toString" }], [ann, { ...bo, rune: "raido" }], [{ ...ann, name: " " }], [{ ...ann, name: "A".repeat(17) }]].map((people) => seen(company(people))),
   ]);
-  for (const people of [open!, done!]) expect(people.slice(0, 2)).toEqual([{ ...ann, piece: "basalt" }, { ...bo, piece: "quartz" }]);
-  expect(both!.slice(0, 3)).toEqual([{ ...ann, piece: "chalk" }, { ...bo, piece: "slate" }, { ...cy, piece: "basalt" }]);
+  for (const people of [open!, done!]) expect(people.slice(0, 2)).toEqual([{ ...ann, ...up, piece: "basalt" }, { ...bo, ...up, piece: "quartz" }]);
+  // Isa looks the same upside down, so it is never reversed.
+  expect(both!.slice(0, 3)).toEqual([{ ...ann, ...up, piece: "chalk" }, { ...bo, ...up, piece: "slate" }, { ...cy, ...down, piece: "basalt" }]);
   for (const people of [open!, done!, both!]) expect(new Set(people.map(({ piece }) => piece)).size).toBe(people.length);
   for (const people of damaged) expect(people).toEqual([]);
 });

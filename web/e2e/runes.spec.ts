@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import en from "../src/runes/en.json" with { type: "json" };
 
 const button = (page: Page, name: string) => page.getByRole("button", { name });
 const stone = (page: Page, number: number) => page.getByRole("button", { name: `Rune ${number}`, exact: true });
@@ -31,6 +32,21 @@ test("the stone you touch is the stone you get", async ({ page }) => {
   }, bare);
   await expect.poll(changed).toBeGreaterThan(0.03);
   expect(await changed()).toBeLessThan(0.3);
+});
+
+test("a rune can fall upside down, and it stays so", async ({ page }) => {
+  // With nothing but ones the first stone keeps the first rune, and every stone that can lies upside down.
+  await page.addInitScript(() => (crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = Number(i % 4 === 0))), values)));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await button(page, "Cast the runes").click();
+  await stone(page, 1).click();
+  for (const again of [false, true]) {
+    if (again) await page.reload();
+    await expect(rune(page)).toHaveText("Fehu");
+    await expect(page.getByText("Rune of the day, reversed")).toBeVisible();
+    await expect(page.locator(".closing")).toHaveText(en.fehu.reversed.now);
+  }
 });
 
 test("the rune stays until midnight, a friend's draw never touches it", async ({ page }) => {

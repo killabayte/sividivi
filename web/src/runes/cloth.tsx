@@ -1,8 +1,11 @@
 import type { ComponentChildren } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import type { Rune } from "./runes.ts";
+import type { Side } from "./runes.ts";
 import { Stone } from "./stone.tsx";
 import { gathered, pieces, type Piece } from "./stones.ts";
+
+/** What a person has drawn: a rune, its side and the find it is on. */
+export type Drawn = Side & { piece: Piece };
 
 /** How a drawn stone lies. */
 export const tilt = -5;
@@ -56,8 +59,8 @@ const still = (element: Element) => Promise.allSettled(element.getAnimations({ s
  * what is given as children.
  */
 export function Cloth({ bag, stones = pieces, title, label, spread = false, children, onTouch, onTurned }: {
-  bag: Rune[]; stones?: Piece[]; title: ComponentChildren; label: string; spread?: boolean; children?: ComponentChildren;
-  onTouch: (rune: Rune, piece: Piece) => boolean; onTurned: (place: DOMRect | null) => void;
+  bag: Side[]; stones?: Piece[]; title: ComponentChildren; label: string; spread?: boolean; children?: ComponentChildren;
+  onTouch: (drawn: Drawn) => boolean; onTurned: (place: DOMRect | null) => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const casting = useRef<HTMLDivElement>(null);
@@ -94,7 +97,7 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
   }, [touched]);
 
   const touch = (index: number, button: HTMLElement) => {
-    if (!onTouch(bag[index]!, stones[index]!)) return;
+    if (!onTouch({ ...bag[index]!, piece: stones[index]! })) return;
     const [cloth, here] = [casting.current!, button].map((element) => element.getBoundingClientRect());
     button.style.setProperty("--dx", `${cloth!.x + cloth!.width / 2 - here!.x - here!.width / 2}px`);
     button.style.setProperty("--dy", `${cloth!.y + cloth!.height / 2 - here!.y - here!.height / 2}px`);
@@ -117,7 +120,7 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
             <span class="lift">
               <span class="flip">
                 <span class="face"><Stone piece={stones[i]!} number={i + 1} /></span>
-                {i === touched && <span class="face front"><Stone piece={stones[i]!} rune={bag[i]!} turn={tilt} /></span>}
+                {i === touched && <span class="face front"><Stone piece={stones[i]!} {...bag[i]!} turn={tilt} /></span>}
               </span>
             </span>
           </button>

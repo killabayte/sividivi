@@ -33,8 +33,19 @@ export const runes = {
 export type Rune = keyof typeof runes;
 export const ids = Object.keys(runes) as Rune[];
 export const isRune = (value: unknown): value is Rune => typeof value === "string" && Object.hasOwn(runes, value);
+/** These look different upside down. The other nine look the same, and the blank one has no top. */
+const twoWays: readonly Rune[] = [
+  "fehu", "uruz", "thurisaz", "ansuz", "raido", "kenaz", "wunjo", "perthro", "algiz", "tiwaz", "berkana", "ehwaz", "mannaz", "laguz", "othala",
+];
+export const canReverse = (rune: Rune) => twoWays.includes(rune);
+/** A rune as it lies on the cloth. */
+export type Side = { rune: Rune; reversed: boolean };
+
 /**
  * What a rune says in one language: its legend and three closings, one for each time the rune can stand for, then where
- * its name comes from. `source` is the saga which the legend retells, empty when the legend is our own.
+ * its name comes from. `source` is the saga which the legend retells, empty when the legend is our own. A reversed rune
+ * has the same legend and closings of its own.
  */
-export type Text = Record<"name" | "sign" | "legend" | "past" | "now" | "ahead" | "origin" | "source", string>;
+type Closings = Record<"past" | "now" | "ahead", string>;
+export type Text = Record<"name" | "sign" | "legend" | "origin" | "source", string> & Closings & { reversed?: Closings };
+export const closings = (text: Text, reversed: boolean): Closings => (reversed && text.reversed) || text;

@@ -1,3 +1,5 @@
+import { canReverse, ids, type Side } from "./runes.ts";
+
 const word = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 
 /** A whole number below `n`, each equally likely. Values after the last full run of `n` are thrown away. */
@@ -17,6 +19,9 @@ export function shuffle<T>(things: readonly T[]): T[] {
   }
   return bag;
 }
+
+/** All runes in a new order, each as it fell. */
+export const cast = (): Side[] => shuffle(ids).map((rune) => ({ rune, reversed: canReverse(rune) && below(2) === 1 }));
 
 /** The calendar day of the device, for example 2026-12-31. */
 export function today(now = new Date()): string {

@@ -1,4 +1,4 @@
-import { ids, type Rune } from "./runes.ts";
+import { canReverse, ids, type Rune, type Side } from "./runes.ts";
 
 /**
  * The 25 finds of the pouch and Odin's stone. A carving is a layer of its own and goes on any of them, so the back of a
@@ -45,8 +45,12 @@ export const usual = (rune: Rune): Piece => pieces[ids.indexOf(rune)]!;
 
 const addresses = import.meta.glob<string>("../art/stones/*.avif", { eager: true, query: "?url", import: "default" });
 
+/** The light falls from the same side on a reversed rune, so its carving is another picture. */
+const groove = ({ rune, reversed }: Side) => (reversed ? `${rune}-reversed` : rune);
+const grooves = ids.flatMap((rune) => (rune === "blank" ? [] : canReverse(rune) ? [rune, `${rune}-reversed`] : [rune]));
+
 /** Every picture in one order, those of the first page before the others. */
-const names = [...new Set(["driftwood", "granite", "quartz", "algiz", "raido", "ansuz", ...pieces, "odin", ...ids.filter((rune) => rune !== "blank")])];
+const names = [...new Set(["driftwood", "granite", "quartz", "algiz", "raido", "ansuz", ...pieces, "odin", ...grooves])];
 const arrive = new Map<string, (picture: HTMLImageElement) => void>();
 /** Each waits until its picture is here. Nothing asks for a single one: that would tell the host a rune. */
 const pictures = new Map(names.map((name) => [name, new Promise<HTMLImageElement>((here) => arrive.set(name, here))]));
@@ -76,7 +80,7 @@ async function bring(name: string, patience: number) {
 /** Asks for all of them, whatever is drawn, and then again for all that did not come, each time with more patience. */
 export async function gather() {
   for (let round = 1; arrive.size; round *= 2) {
-    await Promise.allSettled([...arrive.keys()].map((name) => bring(name, round * 30_000)));
+    await Promise.allSettled([...arrive.keys()].map((name) => bring(name, Math.min(round * 30_000, 900_000))));
     if (arrive.size) await new Promise((again) => setTimeout(again, Math.min(round * 2000, 60_000)));
   }
 }
@@ -97,8 +101,8 @@ function read(img: HTMLImageElement): Pixels {
  * Cuts a groove into a find, in place. The map of a groove holds its light in red, its depth in green and its dust in
  * blue. The stone keeps its own grain and colour, and one wall of the cut catches the light.
  */
-function carve({ w, h, p }: Pixels, groove: Pixels, [dx, dy, height, stretch, angle, dust, wood]: Seat) {
-  const { w: W, h: H, p: map } = groove;
+function carve({ w, h, p }: Pixels, cut: Pixels, [dx, dy, height, stretch, angle, dust, wood]: Seat) {
+  const { w: W, h: H, p: map } = cut;
   const X = w / 2 + 600 * dx, Y = h / 2 + 600 * dy, scale = 400 / (height * 600);
   const cos = Math.cos((angle * Math.PI) / 180), sin = Math.sin((angle * Math.PI) / 180);
   const mean = [0, 0, 0];
@@ -147,15 +151,15 @@ function carve({ w, h, p }: Pixels, groove: Pixels, [dx, dy, height, stretch, an
 
 const faces = new Map<string, Promise<HTMLCanvasElement>>();
 /** A find with its rune, or its back without one. The blank rune is a stone of its own. */
-export function face(piece: Piece, rune?: Rune): Promise<HTMLCanvasElement | HTMLImageElement> {
-  if (!rune) return picture(piece);
-  if (rune === "blank") return picture("odin");
-  const key = `${piece} ${rune}`;
+export function face(piece: Piece, side?: Side): Promise<HTMLCanvasElement | HTMLImageElement> {
+  if (!side) return picture(piece);
+  if (side.rune === "blank") return picture("odin");
+  const key = `${piece} ${groove(side)}`;
   let one = faces.get(key);
   if (!one) {
-    one = Promise.all([picture(piece), picture(rune)]).then(([back, groove]) => {
+    one = Promise.all([picture(piece), picture(groove(side))]).then(([back, cut]) => {
       const pixels = read(back);
-      carve(pixels, read(groove), finds[piece].seat);
+      carve(pixels, read(cut), finds[piece].seat);
       const canvas = document.createElement("canvas");
       canvas.width = pixels.w;
       canvas.height = pixels.h;

@@ -3,17 +3,17 @@ import mandarin from "../art/mandarin.avif";
 import mark from "../art/mark.svg";
 import oats from "../art/oats.avif";
 import pouch from "../art/pouch.avif";
-import type { Rune } from "./runes.ts";
-import { face, tall, type Piece } from "./stones.ts";
+import type { Drawn } from "./cloth.tsx";
+import { face, tall } from "./stones.ts";
 
 /** The words of one rune for the picture, and the find it is on. */
-export type Card = {
+export type Card = Drawn & {
   kind: string; name: string; sign: string; legend: string; closing: string;
-  rune: Rune; piece: Piece; date: string; address: string;
+  date: string; address: string;
 };
 
 /** A guest of the New Year table. */
-export type Person = { name: string; rune: Rune; piece: Piece; essence: string };
+export type Person = Drawn & { name: string; essence: string };
 
 type Brush = CanvasRenderingContext2D;
 type Stops = [number, string][];
@@ -141,10 +141,10 @@ const file = (c: Brush) =>
 // Both pictures are drawn on the device. Nothing leaves it before the person chooses where to.
 
 /** One rune, its legend and what it says about now. */
-export async function day({ kind, name, sign, legend, closing, rune, piece, date, address }: Card): Promise<Blob> {
+export async function day({ kind, name, sign, legend, closing, date, address, ...drawn }: Card): Promise<Blob> {
   const words = [kind, name, sign, legend, closing, date, address].join(" ");
   const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => letters(face, words));
-  const [{ threads, sun, stalks, still }, carved] = await Promise.all([objects(pouch), face(piece, rune), ...faces]);
+  const [{ threads, sun, stalks, still }, carved] = await Promise.all([objects(pouch), face(drawn.piece, drawn), ...faces]);
   const c = linen(threads);
   lay(c, still, 12, 236, 640, 4, 180);
   lay(c, stalks, 965, 300, 460, -3, 45);
@@ -216,7 +216,7 @@ function guestName(c: Brush, name: string, width: number, size: number): string[
 export async function year({ title, people, address }: { title: string; people: Person[]; address: string }): Promise<Blob> {
   const names = people.map((person) => person.name).join(" ");
   const [{ threads, sun, stalks, still }, carved] = await Promise.all([
-    objects(mandarin), Promise.all(people.map(({ piece, rune }) => face(piece, rune))), letters(font(80, serif, 600), title + names), letters(font(49, sans, 600), address + people.map((person) => person.essence).join(" ")),
+    objects(mandarin), Promise.all(people.map((person) => face(person.piece, person))), letters(font(80, serif, 600), title + names), letters(font(49, sans, 600), address + people.map((person) => person.essence).join(" ")),
   ]);
   const plan = plans[people.length]!;
   const c = linen(threads);

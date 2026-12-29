@@ -7,7 +7,12 @@
     "now": "So it is with you now: plenty comes to the gate by itself, and stays.",
     "ahead": "Perhaps plenty is already looking for the way to your house, and will come from where no one expects it.",
     "origin": "Fehu means ‘cattle’. In those days cows were money: you were as rich as the herd in your yard.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "Once something precious left your gate too, out into the fog, after a voice that was not yours.",
+      "now": "With you now, plenty is like those cows: head raised, listening to the voice out at sea, not yet sure it will stay.",
+      "ahead": "Perhaps the barn will grow crowded, and the house will be no warmer for it."
+    }
   },
   "uruz": {
     "name": "Uruz",
@@ -17,7 +22,12 @@
     "now": "A strength is rising in your life too, one that can’t be held back, and the boulder has already shifted.",
     "ahead": "Perhaps you too will soon feel such strength in yourself that the old chain snaps on its own.",
     "origin": "Uruz means ‘aurochs’, the wild ox. Caesar wrote that it was a little smaller than an elephant, strong and fast, and could not be tamed even as a calf.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "You had a strength once that dragged the boulder all the way up the mountain, when it only had to break the chain.",
+      "now": "Your wild bull is dozing beside the boulder, and everyone thinks it is the chain that holds it.",
+      "ahead": "Perhaps that strength will wake before it has decided where to run, and the furrow will cross someone’s field."
+    }
   },
   "thurisaz": {
     "name": "Thurisaz",
@@ -27,7 +37,12 @@
     "now": "A wall of thorns stands before you too: there is no way through without a scratch, but the branches are already stirring.",
     "ahead": "Perhaps a giant will rise up ahead of you, and he will be the one who parts the branches.",
     "origin": "Thurisaz means ‘thurs’, an evil giant. In England the same rune was called ‘thorn’: you can’t take hold of it without getting hurt.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "You too were once in such a hurry to cross the pass that only your torn cloak told you about the thorns.",
+      "now": "Somewhere on your road thorns are already growing, but for now they look like an ordinary bush.",
+      "ahead": "Perhaps a thorn will prove longer than it looked from afar, and that day the giant will be asleep."
+    }
   },
   "ansuz": {
     "name": "Ansuz",
@@ -37,7 +52,12 @@
     "now": "So it is with you now: the right words are coming by themselves, as if someone above had whispered them.",
     "ahead": "Perhaps a message is already on its way to you, one you will remember to the last word.",
     "origin": "Ansuz means ‘god’, and above all that god is Odin. People believed that the gift of poetry had come to them from him.",
-    "source": "Based on The Tale of Thorleif, the Earl’s Poet"
+    "source": "Based on The Tale of Thorleif, the Earl’s Poet",
+    "reversed": {
+      "past": "An important word was once said to you too, but only the beginning stayed with you.",
+      "now": "Right now only the first line comes to you too, and the mound is silent.",
+      "ahead": "Perhaps a message will come, but all you will see is the back of whoever brought it."
+    }
   },
   "raido": {
     "name": "Raido",
@@ -47,7 +67,12 @@
     "now": "So it is with you now: the road is calling, and no fence will hold you.",
     "ahead": "Perhaps a road will soon open for you too, to a place that today everyone calls out of reach.",
     "origin": "Raido means ‘riding’, on horseback. Distances were measured in days on the road, and it was a rider who brought news from far-off lands.",
-    "source": "Based on The Saga of Ingi Bardsson"
+    "source": "Based on The Saga of Ingi Bardsson",
+    "reversed": {
+      "past": "You had a road too that made a great circle and came back to the same gate.",
+      "now": "Your horse is already shod, but the gate is locked, and the fence is higher today than it looked.",
+      "ahead": "Perhaps it will take you many days to reach the next valley, and once again the smith won’t believe it."
+    }
   },
   "kenaz": {
     "name": "Kenaz",
@@ -57,7 +82,12 @@
     "now": "So it is with you now: a flame has been brought close, and out of the smooth wood comes what was there all along.",
     "ahead": "Perhaps one torch will soon be enough for everyone to see what your hands can do.",
     "origin": "The name Kenaz is disputed. In the Old English rune poem it is a torch, known to everyone by its pale, bright flame.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "Once the torch was taken away from you too, before you had seen all there was to see.",
+      "now": "Your board is lying in the sun right now, and all that anyone sees is smooth wood.",
+      "ahead": "Perhaps the torch will go out halfway, and one face on the board will stay in the dark."
+    }
   },
   "gebo": {
     "name": "Gebo",
@@ -77,7 +107,12 @@
     "now": "So it is with you now: this is a time of joy, the music is playing, and your own people are near.",
     "ahead": "Perhaps a joy will soon come to you too, so great that the strings won’t have time to cool before morning.",
     "origin": "Wunjo means ‘joy’. In the Old English rune poem it is known to those who have little sorrow and a strong house.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "Once joy played all night right beside you, and you slept through it, like that fiddler.",
+      "now": "Beyond the wall they are already dancing, but your case is still closed, and the strings in it are cold.",
+      "ahead": "Perhaps your music will be late, and strike up only when the guests have gone home."
+    }
   },
   "hagalaz": {
     "name": "Hagalaz",
@@ -137,7 +172,12 @@
     "now": "So it is with you now: this is a time of mystery, and the dice are thrown but still rolling.",
     "ahead": "Perhaps fate has kept a number for you too, one that no dice can show.",
     "origin": "No one knows for certain what the name Perthro means. One guess is a cup from which dice were thrown.",
-    "source": "Based on Saint Olaf’s Saga in Heimskringla"
+    "source": "Based on Saint Olaf’s Saga in Heimskringla",
+    "reversed": {
+      "past": "Your dice once rolled under the table too, and to this day no one knows what they showed.",
+      "now": "Fate is holding your dice in its fist right now, and pretending that its hand is empty.",
+      "ahead": "Perhaps the throws will come out equal again and again, and there will still be no answer."
+    }
   },
   "algiz": {
     "name": "Algiz",
@@ -147,7 +187,12 @@
     "now": "So it is with you now: a divine protector has sat down, unseen, at the oars beside you.",
     "ahead": "Perhaps a great journey lies ahead of you, and a divine protector has already taken up an oar.",
     "origin": "Algiz is linked with the elk, and the sign looks like its antlers. On an old Swedish amulet it is carved three times in a row.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "Your boat too once ran smoothly in the middle of a storm, and you thought the wind had simply dropped.",
+      "now": "The oar over your door is wet right now, and everyone in the house thinks the roof is leaking.",
+      "ahead": "Perhaps the weather will be so calm that they take the oar down and forget why it hung there."
+    }
   },
   "sowilo": {
     "name": "Sowilo",
@@ -167,7 +212,12 @@
     "now": "This is a time of honour in your life too: one word, once given, is stronger than any chain.",
     "ahead": "Perhaps justice will soon be on your side, thin as a ribbon and stronger than iron.",
     "origin": "Tiwaz bears the name of the god Tyr. In an old poem a valkyrie teaches a hero: carve victory runes on your sword and name Tyr twice.",
-    "source": "Based on the Prose Edda"
+    "source": "Based on the Prose Edda",
+    "reversed": {
+      "past": "You too were there once when everyone laughed, and just one person paid for the word they had all given.",
+      "now": "A promise has been made near you, and now everyone is looking at one another to see who will hold out a hand for it.",
+      "ahead": "Perhaps justice will come, but late, and it will hold out its left hand to you."
+    }
   },
   "berkana": {
     "name": "Berkana",
@@ -177,7 +227,12 @@
     "now": "Something new is taking root in your life too, and its roots are already growing strong.",
     "ahead": "Perhaps something will soon turn green that everyone had given up on.",
     "origin": "Berkana means ‘birch’. It is one of the first trees to turn green, and in Sweden people still decorate the house with its young branches.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "With you too, something living once lay too long under the roof, among dry boards.",
+      "now": "Your birch is standing winter-quiet right now: all that is alive in it has gone down to the roots.",
+      "ahead": "Perhaps the first leaves will peep out, change their minds and come a little later."
+    }
   },
   "ehwaz": {
     "name": "Ehwaz",
@@ -187,7 +242,12 @@
     "now": "There is a true ally in your life too, one who would know you behind any face.",
     "ahead": "Perhaps someone will soon come up to you too who knows you from the first step and won’t back away.",
     "origin": "Ehwaz means ‘horse’. Tacitus writes that the Germanic peoples kept white horses and learned the will of the gods from their neighing.",
-    "source": "Based on The Saga of the Volsungs"
+    "source": "Based on The Saga of the Volsungs",
+    "reversed": {
+      "past": "Once a horse would not take a step for you either: it was waiting for another rider.",
+      "now": "You and your ally are out of step right now: one is already at the flames, the other is still saddling the horse.",
+      "ahead": "Perhaps the horse will stop just short of the fire, and coaxing it will take longer than the whole ride."
+    }
   },
   "mannaz": {
     "name": "Mannaz",
@@ -197,7 +257,12 @@
     "now": "So it is with you now: this is a time of people, and those who seemed wooden are coming alive beside you.",
     "ahead": "Perhaps a door will soon open for you, and the people behind it already think of you as one of their own.",
     "origin": "Mannaz means ‘human being’. The Icelandic rune poem says it simply: man is the joy of man.",
-    "source": "The beginning is from Hávamál, the rest is our own invention"
+    "source": "The beginning is from Hávamál, the rest is our own invention",
+    "reversed": {
+      "past": "You too once sat at someone else’s fire, among people, and felt a little wooden.",
+      "now": "You are among people now like that couple in the village: all is well, only you don’t remember where you came from.",
+      "ahead": "Perhaps they will open the door and sit you by the fire, but no one will guess whose cloak is on the nail."
+    }
   },
   "laguz": {
     "name": "Laguz",
@@ -207,7 +272,12 @@
     "now": "So it is with you now: this is a time of deep water, all smooth on top, but your instinct already feels the current.",
     "ahead": "Perhaps the deep will soon answer you too, and your instinct will know that answer before your eyes do.",
     "origin": "Laguz means ‘water’, ‘lake’. In the North water was a road: it took you where no path could.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "Your rope ran out once too, and you took that for the bottom.",
+      "now": "On top all is smooth with you now, but the rope is pulling away from where your instinct points.",
+      "ahead": "Perhaps the knot will be so beautiful that you take it for an answer."
+    }
   },
   "ingwaz": {
     "name": "Ingwaz",
@@ -237,7 +307,12 @@
     "now": "This is a time of home and roots in your life too: the old house remembers you even under a new roof.",
     "ahead": "Perhaps a handful of earth from home will soon lie under your threshold too, and the house will become truly yours.",
     "origin": "Othala means ‘ancestral land’: it was received from fathers and passed on to children.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "past": "Someone in your family too was once silent for a long while, and what they did not say has stayed under the threshold.",
+      "now": "You too are stepping over a floorboard that creaked in someone else’s house, and stopped creaking long ago.",
+      "ahead": "Perhaps the handful of earth under the threshold will prove heavier than the whole new house."
+    }
   },
   "blank": {
     "name": "The blank rune",
