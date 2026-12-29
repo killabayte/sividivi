@@ -1,0 +1,119 @@
+/* Objects on a table in daylight. One lamp, up on the left. A theme changes the values here and nothing below them. */
+:root {
+  color-scheme: light;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --sans: "Golos Text Variable", system-ui, sans-serif;
+
+  /* Print and cloth */
+  --ink: #29241e;
+  --muted: #574e43;
+  --accent: #88331d;
+  --hair: #76644b57;
+  --basecloth: #eeeae0;
+  --fiber: .32;
+  --nav: #eee9dd;
+  --lift: #fff9e8;
+  --light:
+    radial-gradient(ellipse at 9% 0%, #fffef9da, transparent 75%),
+    radial-gradient(ellipse at 94% 22%, #fcfbf5a1, transparent 59%),
+    linear-gradient(115deg, #ddd6c9, #f8f6f0 36%, #eeebe1 77%, #dcd5c7);
+  --folds:
+    linear-gradient(122deg, transparent 8%, #a18b6713 11%, #63503814 12.5%, #fffdf71c 14.5%, transparent 21%),
+    linear-gradient(158deg, transparent 66%, #4f321005 72%, #4527080b 74%, #fffded18 75.5%, transparent 79%),
+    linear-gradient(100deg, transparent 81%, #38220008 86%, #fffdf51c 88%, #22150207 92%, transparent 98%);
+
+  /* Wood. The colours of the board itself are baked into the pictures, see scripts/textures.ts. */
+  --edge-light: #b67a46;
+  --edge-mid: #9c6037;
+  --edge-dark: #794624;
+  --base: #60371d;
+  --cut-deep: #2a170e;
+  --cut-side: #804523;
+  --cut: #392015;
+  --cut-light: #ffe4ab;
+  --shade: 68, 42, 18;
+
+  --side: clamp(18px, 6.15vw, 36px);
+  --mast-h: 74px;
+  --nav-h: 84px;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--basecloth); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 400 16px/1.4 var(--sans); }
+#app {
+  position: relative; isolation: isolate;
+  min-height: 100vh; min-height: 100svh;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  display: flex; flex-direction: column;
+}
+h1, p { margin: 0; }
+h1, .brand { font: 400 1em/1.15 var(--serif); letter-spacing: -.03em; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.icon { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2.65; stroke-linejoin: round; }
+
+/* Cloth. Only the small tile of the weave repeats. */
+.linen, .linen::before, .linen::after { position: absolute; inset: 0; pointer-events: none; }
+.linen { z-index: -3; overflow: hidden; background: var(--light); }
+.linen::before { content: ""; background: var(--folds); }
+.linen::after { content: ""; background: url(art/flax.svg) repeat; background-size: 144px; opacity: var(--fiber); }
+
+/* A slip turns, its shadow keeps falling to the lower right. */
+.masters { position: absolute; pointer-events: none; }
+.slip {
+  position: relative; display: block; width: 100%; aspect-ratio: 112/170;
+  transform: rotate(var(--turn)); isolation: isolate; container-type: inline-size;
+}
+.slip > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slip::before {
+  content: ""; position: absolute; inset: 5% 4% 2%; border-radius: 15% / 10%;
+  background: rgba(var(--shade), .72);
+  --dx: calc(.46 * cos(var(--turn)) + .89 * sin(var(--turn)));
+  --dy: calc(.89 * cos(var(--turn)) - .46 * sin(var(--turn)));
+  box-shadow:
+    calc(2cqw * var(--dx)) calc(2cqw * var(--dy)) 3cqw 1cqw rgba(var(--shade), .54),
+    calc(6cqw * var(--dx)) calc(6cqw * var(--dy)) 8cqw 0 rgba(var(--shade), .37),
+    calc(12cqw * var(--dx)) calc(12cqw * var(--dy)) 18cqw 0 rgba(var(--shade), .24);
+}
+
+.masthead { flex: none; display: flex; align-items: center; height: var(--mast-h); padding: 0 var(--side); }
+.brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 28px; }
+.brand .icon { width: 33px; height: 33px; color: var(--accent); }
+
+/* The table: a still life and what it says */
+.table { flex: 1; display: grid; grid-template-rows: minmax(300px, 1fr) auto; }
+.still { position: relative; overflow: hidden; }
+.arrangement {
+  position: absolute; top: 50%; left: 0; aspect-ratio: 740/600;
+  width: min(115vw, max(304px, (100svh - 330px) * 1.27), 596px); transform: translate(-12%, -50%);
+}
+.pouch { position: absolute; inset: 0 auto auto 0; width: 54.595%; aspect-ratio: 404/568; background: url(art/pouch.svg) left top / contain no-repeat; }
+.hero-piece { position: absolute; transform: translate(-50%, -50%); }
+.hero-piece:nth-of-type(2) { width: 19.865%; left: 63.784%; top: 26.5%; }
+.hero-piece:nth-of-type(3) { width: 20.406%; left: 46.622%; top: 62%; }
+.hero-piece:nth-of-type(4) { width: 19.595%; left: 75.541%; top: 68.5%; }
+.oats { position: absolute; top: 10px; right: 0; width: min(24vw, 151px); aspect-ratio: 3/5; background: url(art/oats.svg) 100% 50% / contain no-repeat; }
+.welcome { padding: 8px var(--side) clamp(44px, 9svh, 84px); }
+.welcome h1 { font-size: clamp(38px, 11.6vw, 54px); }
+.welcome p { margin-top: 12px; max-width: 21em; font: 400 20px/1.42 var(--serif); color: var(--muted); text-wrap: pretty; }
+
+nav {
+  position: sticky; bottom: 0; z-index: 4; height: var(--nav-h);
+  display: flex; border-top: 1px solid var(--hair); background: var(--nav); box-shadow: inset 0 1px var(--lift);
+}
+nav a { flex: 1; display: grid; place-items: center; color: var(--muted); }
+nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0 3px var(--accent); }
+
+@media (min-width: 900px) {
+  :root { --side: clamp(44px, 6.1vw, 130px); --mast-h: clamp(86px, 11.55svh, 126px); }
+  .brand { font-size: 34px; gap: 12px; }
+  .brand .icon { width: 40px; height: 40px; }
+  .table { grid-template: minmax(420px, 1fr) / 54.5% 1fr; align-items: center; }
+  .still { height: 100%; overflow: visible; }
+  .arrangement { width: min(59vw, max(614px, (100svh - 202px) * 1.24), 1080px); transform: translate(-2%, -53%); }
+  .oats { position: fixed; top: auto; bottom: 4svh; width: min(10vw, 170px); }
+  .welcome { padding: 0 var(--side) 8svh 3vw; }
+  .welcome h1 { font-size: clamp(52px, 5vw, 76px); }
+  .welcome p { margin-top: 18px; font-size: 24px; }
+}

@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { languages, pick } from "../src/language.ts";
+import { load, save } from "../src/store.ts";
+import { tabOf } from "../src/tabs.ts";
+
+test("no word is empty in any language", () => {
+  for (const [language, words] of Object.entries(languages))
+    for (const [key, word] of Object.entries(words)) assert.ok(word.trim(), `${language}: ${key}`);
+});
+
+test("the language follows the reader", () => {
+  assert.equal(pick(["ru-RU", "en"]), "ru");
+  assert.equal(pick(["ja", "RU"]), "ru");
+  assert.equal(pick([]), "ru");
+});
+
+test("an unknown address and a tab that is not ready open the runes", () => {
+  for (const hash of ["", "#", "#/runes", "#/changes", "#/nonsense/1"]) assert.equal(tabOf(hash), "runes");
+});
+
+test("the store survives damaged values and a browser that refuses storage", () => {
+  const isText = (value: unknown): value is string => typeof value === "string";
+  const kept = new Map<string, string>();
+  const storage = { getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => void kept.set(key, value) };
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get: () => storage });
+  assert.equal(load("theme", "linen", isText), "linen");
+  assert.equal(save("theme", "frost"), true);
+  assert.deepEqual([...kept.keys()], ["sividivi:1:theme"]);
+  assert.equal(load("theme", "linen", isText), "frost");
+  kept.set("sividivi:1:theme", "{");
+  assert.equal(load("theme", "linen", isText), "linen");
+  kept.set("sividivi:1:theme", "7");
+  assert.equal(load("theme", "linen", isText), "linen");
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get: () => { throw new Error("refused"); } });
+  assert.equal(load("theme", "linen", isText), "linen");
+  assert.equal(save("theme", "frost"), false);
+});

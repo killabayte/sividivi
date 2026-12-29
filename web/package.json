@@ -1,0 +1,27 @@
+{
+  "name": "sividivi-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "build": "vite build",
+    "e2e": "playwright test",
+    "textures": "node scripts/textures.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "6.0.0",
+    "@fontsource-variable/source-serif-4": "6.0.2",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

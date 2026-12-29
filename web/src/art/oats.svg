@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 500"><defs><linearGradient id="husks" x2=".95" y2=".23">
+<stop stop-color="#6b4c29"/><stop offset=".14" stop-color="#a67944"/><stop offset=".32" stop-color="#d6b87d"/><stop offset=".52" stop-color="#f6e5ad"/><stop offset=".75" stop-color="#d8b779"/><stop offset=".94" stop-color="#8d632f"/><stop offset="1" stop-color="#78542c"/></linearGradient>
+<linearGradient id="straw" x2=".15" y2="1"><stop stop-color="#64502f"/><stop offset=".3" stop-color="#c5a36d"/><stop offset=".63" stop-color="#ab8946"/><stop offset="1" stop-color="#735427"/></linearGradient>
+<g id="oat">
+<path d="M1 0Q-14 16 -8 52Q1 44 3 26Q8 10 1 0" fill="url(#husks)"/>
+<path d="M2 3Q13 19 4 43Q0 37 -2 23Q-6 7 2 3" fill="url(#husks)"/>
+<path d="M0 1Q-7 32 -8 51M1 4Q6 23 5 41M-4 12Q-10 42 -14 69M4 13Q10 35 6 55" stroke="#ffe6aa" stroke-width=".76" fill="none"/>
+<path d="M-5 24Q-9 47 -15 67M0 4Q4 19 0 34M4 11Q12 22 9 44M-6 14Q-9 20 -13 40" fill="none" stroke="#6c4a21" stroke-width=".6"/>
+<path d="M-1 0L1 -3L3 3L-2 6Z" fill="#79582b"/>
+</g><g id="sprig"><path d="M313 496Q238 358 168 228Q98 111 71 50" stroke="url(#straw)" fill="none" stroke-width="3" opacity="1" />
+<path d="M313 496Q238 358 168 228Q98 111 71 50" stroke="#f1dfaa" fill="none" stroke-width="0.99" opacity="0.74" transform="translate(-.6 .1)"/>
+<path d="M313 488Q228 353 196 280Q160 195 125 152" stroke="url(#straw)" fill="none" stroke-width="2.2" opacity="1" />
+<path d="M313 488Q228 353 196 280Q160 195 125 152" stroke="#f1dfaa" fill="none" stroke-width="0.7260000000000001" opacity="0.74" transform="translate(-.6 .1)"/>
+<path d="M287 451Q241 337 56 332Q170 345 287 451Z" fill="url(#husks)"/><path d="M287 451Q201 352 67 334" stroke="#ffecb4" fill="none" stroke-width="1" opacity="1" />
+<path d="M304 476Q252 371 291 187Q276 351 304 476Z" fill="url(#husks)"/><path d="M294 423Q272 288 291 188" stroke="#f7dfa7" fill="none" stroke-width="0.85" opacity="1" />
+<path d="M178 248Q59 126 37 184" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M178 248Q59 126 37 184" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(37 184) rotate(30) scale(1.08)"/>
+<path d="M140 184Q33 81 30 124" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M140 184Q33 81 30 124" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<path d="M140 184Q86.5 81 31.5 73.03" stroke="url(#straw)" fill="none" stroke-width="0.67" opacity="1" />
+<use xlink:href="#oat" transform="translate(30 124) rotate(23) scale(0.85)"/>
+<path d="M109 134Q54 30 47 63" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M109 134Q54 30 47 63" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<path d="M109 134Q81.5 30 50.5 23.35" stroke="url(#straw)" fill="none" stroke-width="0.67" opacity="1" />
+<use xlink:href="#oat" transform="translate(47 63) rotate(29) scale(0.92)"/>
+<path d="M90 107Q59 17 72 29" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M90 107Q59 17 72 29" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(72 29) rotate(9) scale(0.78)"/>
+<path d="M125 151Q110 18 123 53" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M125 151Q110 18 123 53" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(123 53) rotate(-21) scale(0.8)"/>
+<path d="M148 195Q152 53 191 113" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M148 195Q152 53 191 113" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(191 113) rotate(-32) scale(1)"/>
+<path d="M222 329Q181 223 105 234" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M222 329Q181 223 105 234" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(105 234) rotate(41) scale(1.11)"/>
+<path d="M240 365Q301 245 257 220" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M240 365Q301 245 257 220" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(257 220) rotate(-16) scale(0.92)"/>
+<path d="M169 232Q240 129 212 98" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M169 232Q240 129 212 98" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(212 98) rotate(-2) scale(0.83)"/>
+<path d="M110 134Q63 90 74 130" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M110 134Q63 90 74 130" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<path d="M110 134Q86.5 90 68.5 85.48" stroke="url(#straw)" fill="none" stroke-width="0.67" opacity="1" />
+<use xlink:href="#oat" transform="translate(74 130) rotate(14) scale(0.94)"/>
+<path d="M166 227Q111 135 102 171" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M166 227Q111 135 102 171" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(102 171) rotate(29) scale(0.88)"/>
+<path d="M184 263Q145 193 98 203" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M184 263Q145 193 98 203" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(98 203) rotate(21) scale(0.85)"/>
+<path d="M194 278Q114 200 73 262" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M194 278Q114 200 73 262" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(73 262) rotate(12) scale(1)"/>
+<path d="M194 278Q130 237 131 271" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M194 278Q130 237 131 271" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(131 271) rotate(20) scale(0.96)"/>
+<path d="M220 330Q225 199 251 181" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M220 330Q225 199 251 181" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(251 181) rotate(-32) scale(0.88)"/>
+<path d="M223 332Q209 231 173 212" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M223 332Q209 231 173 212" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(173 212) rotate(11) scale(0.83)"/>
+<path d="M178 249Q210 198 200 161" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M178 249Q210 198 200 161" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(200 161) rotate(22) scale(0.89)"/>
+<path d="M265 415Q214 279 155 308" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M265 415Q214 279 155 308" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(155 308) rotate(22) scale(1)"/>
+<path d="M247 373Q184 260 168 288" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M247 373Q184 260 168 288" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(168 288) rotate(6) scale(0.83)"/>
+<path d="M245 373Q236 262 270 275" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M245 373Q236 262 270 275" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<path d="M245 373Q240.5 262 253 253.68" stroke="url(#straw)" fill="none" stroke-width="0.67" opacity="1" />
+<use xlink:href="#oat" transform="translate(270 275) rotate(-10) scale(0.8)"/>
+<path d="M286 441Q318 350 278 319" stroke="url(#straw)" fill="none" stroke-width="1.35" opacity="1" />
+<path d="M286 441Q318 350 278 319" stroke="#f1dfaa" fill="none" stroke-width="0.44550000000000006" opacity="0.74" transform="translate(-.6 .1)"/>
+<use xlink:href="#oat" transform="translate(278 319) rotate(-10) scale(1.04)"/>
+</g></defs><use xlink:href="#sprig" transform="translate(5.25 9.75)" opacity=".048"/><use xlink:href="#sprig" transform="translate(4.6 8.4)" opacity=".048"/><use xlink:href="#sprig" transform="translate(3.95 7.05)" opacity=".048"/><use xlink:href="#sprig" transform="translate(3.3 5.7)" opacity=".048"/><use xlink:href="#sprig" transform="translate(2.65 4.35)" opacity=".048"/><use xlink:href="#sprig"/></svg>

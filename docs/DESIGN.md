@@ -137,5 +137,5 @@ Three advisers (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon) proposed indepen
 | Meaning of two runes | If I do / If I do not, with the rule that no side is recommended | Astra: it hands a decision over to chance. Her version: What I gain / What it costs |
 | LCD-75 as a theme | Stays, judged again when it is drawn | Neon: three instruments are too cold for a holiday |
 | Great Images in the Book of Changes | Later | Neon: they are the clearest pictures in the book |
-| Languages of the first release | The owner decides | Fable: Russian and Ukrainian together on day one. Astra and Neon: Russian first |
-| Name | Zagadai (working title), the owner decides | Neon: Znak |
+| Languages of the first release | Russian first, Ukrainian and English next | Fable: Russian and Ukrainian together on day one. Astra and Neon: Russian first |
+| Name | SiviDivi, the owner's own idea: Sivilla and divination | The council had proposed Zagadai, Znak and Kolo |

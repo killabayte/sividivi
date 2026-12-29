@@ -1,10 +1,10 @@
-# Zagadai
+# SiviDivi
 
 Three old ways of asking a question, laid out as real objects on one table: **runes**, **biorhythms** and the **Book of Changes**. A free website for fun and rest.
 
-> «Загадай» is what people say at midnight on New Year's Eve: make a wish. The name is a working title.
+> **Sivi** from Sivilla, the Sibyl who foretold in the ancient world, and **Divi** from divination. The site is called «Прорицания» in Russian.
 
-**Status: designed, not built yet.** The runes come first, then the biorhythms, then the Book of Changes.
+**Status: the table is set, the first draw comes for New Year.** The runes come first, then the biorhythms, then the Book of Changes. The site: <https://killabayte.github.io/sividivi/>.
 
 - **Close to the sources.** Yarrow stalks are counted the way Zhu Xi describes it, scattered lots follow Tacitus, and what is a modern custom is labelled as one.
 - **Easy for the person.** One gesture, one well-written text. All the counting stays under the hood.
@@ -15,7 +15,19 @@ It is a game with old signs. It gives you a good question, not your future.
 | Document | What is in it |
 | --- | --- |
 | [System design](docs/DESIGN.md) | The three oracles, the look, accounts, architecture, order of work |
-| [Milestones](https://github.com/killabayte/zagadai/milestones) | What comes when |
-| [Issues](https://github.com/killabayte/zagadai/issues) | One issue, one pull request |
+| [Milestones](https://github.com/killabayte/sividivi/milestones) | What comes when |
+| [Issues](https://github.com/killabayte/sividivi/issues) | One issue, one pull request |
 
-License: [Apache 2.0](LICENSE).
+## Try it on your computer
+
+You need Node.js 24 (`nvm install` reads the version from `.nvmrc`) and Chrome for the browser test and the textures.
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+`npm run check`, `npm test`, `npm run build` and then `npm run e2e` are the checks of every pull request. `npm run textures` bakes the drawn wood of [`art`](art) into the pictures in `web/src/art`.
+
+License: [Apache 2.0](LICENSE). The fonts Source Serif 4 and Golos Text are under the SIL Open Font License.
