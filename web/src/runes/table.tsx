@@ -34,8 +34,8 @@ type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text
 /** The rune of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
 export function Runes({ day, look, about, words, tag, texts }: Saying & { look: () => void; about: boolean }) {
   const [kept, setKept] = useState(recall);
-  const [cloth, setCloth] = useState<{ friend: boolean; bag: Rune[] }>();
-  const [guest, setGuest] = useState<Drawn>();
+  // What the stones on the cloth hold, while they lie there.
+  const [bag, setBag] = useState<Rune[]>();
   // Where the stone lay when it was turned, so that the reading can take it over from there. Null without motion.
   const [from, setFrom] = useState<DOMRect | null>();
   const mine = kept?.day === day ? kept : undefined;
@@ -46,31 +46,25 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     return () => removeEventListener("storage", follow);
   }, []);
 
-  // About lies over the table, so a friend finds the rune again that nothing else remembers. It does not fly in twice,
-  // and a stone that was turning when About came has turned.
+  // A stone that was turning when About came has turned, and it does not fly in afterwards.
   useLayoutEffect(() => {
     if (!about) return;
     setFrom(undefined);
-    if (cloth && (cloth.friend ? guest : mine)) setCloth(undefined);
-  }, [about, cloth, guest, mine]);
+    if (mine) setBag(undefined);
+  }, [about, mine]);
 
-  const cast = (friend: boolean) => setCloth({ friend, bag: shuffle(ids) });
   /** Says whether the touched stone may turn. */
   const touch = (rune: Rune, piece: Piece): boolean => {
     if (today() !== day) {
       look();
       return false;
     }
-    if (cloth!.friend) {
-      setGuest({ rune, piece });
-      return true;
-    }
     // Another tab may have drawn since. The oracle answers once.
     const before = recall();
     if (before?.day === day) {
       setKept(before);
       setFrom(null);
-      setCloth(undefined);
+      setBag(undefined);
       return false;
     }
     const drawn = { day, rune, piece };
@@ -80,31 +74,20 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
   };
 
   if (about) return <About words={words} />;
-  if (cloth)
+  if (bag)
     return (
       <Cloth
-        bag={cloth.bag}
-        title={cloth.friend ? words.friendTouch : words.touch}
+        bag={bag}
+        title={words.touch}
         label={words.runeLabel}
         onTouch={touch}
         onTurned={(place) => {
           setFrom(place);
-          setCloth(undefined);
+          setBag(undefined);
         }}
       />
     );
-  if (guest)
-    return (
-      <Reading key="guest" title={words.friend} drawn={guest} text={texts[guest.rune]} from={from} {...{ day, words, tag }}>
-        <button class="secondary" onClick={() => { setFrom(null); setGuest(undefined); }}>{words.back}</button>
-      </Reading>
-    );
-  if (mine)
-    return (
-      <Reading key="mine" title={words.day} until={words.until} drawn={mine} text={texts[mine.rune]} from={from} {...{ day, words, tag }}>
-        <button class="secondary" onClick={() => cast(true)}>{words.pass}</button>
-      </Reading>
-    );
+  if (mine) return <Reading drawn={mine} text={texts[mine.rune]} {...{ from, day, words, tag }} />;
   return (
     <main class="table">
       <Still />
@@ -112,7 +95,7 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
         <h1 tabIndex={-1}>{words.title}</h1>
         <p>{words.opening}</p>
         <div class="choices">
-          <button class="primary" onClick={() => cast(false)}>{words.cast}</button>
+          <button class="primary" onClick={() => setBag(shuffle(ids))}>{words.cast}</button>
           <a class="quiet" href="#/about">{words.about}</a>
         </div>
       </section>
@@ -120,9 +103,8 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
   );
 }
 
-function Reading({ title, until, drawn: { rune, piece }, text, day, words, tag, from, children }: {
-  title: string; until?: string; drawn: Drawn; text: Text; day: string; words: Words; tag: string;
-  from?: DOMRect | null; children: preact.ComponentChildren;
+function Reading({ drawn: { rune, piece }, text, day, words, tag, from }: {
+  drawn: Drawn; text: Text; day: string; words: Words; tag: string; from?: DOMRect | null;
 }) {
   const { heading, specimen, fresh } = useArrival(from);
   // Nothing moves any more when the picture is drawn, so it cannot hold up a motion.
@@ -134,7 +116,7 @@ function Reading({ title, until, drawn: { rune, piece }, text, day, words, tag, 
   return (
     <main class={fresh ? "reading fresh" : "reading"}>
       <div class="reading-head">
-        <p class="kind" id="kind">{title}</p>
+        <p class="kind" id="kind">{words.day}</p>
         <div class="specimen" ref={specimen}><Stone piece={piece} rune={rune} turn={tilt} /></div>
         <h1 ref={heading} tabIndex={-1} aria-describedby="kind">{text.name}</h1>
         <p class="sign">{text.sign}</p>
@@ -145,9 +127,9 @@ function Reading({ title, until, drawn: { rune, piece }, text, day, words, tag, 
         <Origin text={text} words={words} />
       </article>
       <div class="actions">
-        <Share picture={picture} words={words}>{children}</Share>
+        <Share picture={picture} words={words} />
         <div class="foot">
-          {until && <p class="until">{until}</p>}
+          <p class="until">{words.until}</p>
           <a class="quiet" href="#/about">{words.about}</a>
         </div>
       </div>

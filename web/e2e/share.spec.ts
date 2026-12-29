@@ -3,9 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name });
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
-/** The two buttons that every language has: cast or share first, the friend second. */
+/** The button that every language has: cast or share. */
 const first = (page: Page) => page.locator(".primary");
-const second = (page: Page) => page.locator(".secondary");
 /** With nothing but zeros the shuffle moves every rune one place back: stone 8 holds the ninth rune, Hagalaz. */
 const known = (page: Page) => page.addInitScript(() => (crypto.getRandomValues = (values) => values));
 
@@ -53,7 +52,7 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
 });
 
-test("a phone gets one JPEG of the right rune in its share menu, a friend's too", async ({ page }) => {
+test("a phone gets one JPEG of the right rune in its share menu", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await known(page);
   await menu(page);
@@ -62,15 +61,11 @@ test("a phone gets one JPEG of the right rune in its share menu, a friend's too"
   await draw(page, 8);
   await button(page, "Share the picture").click();
   await expect.poll(() => shared(page)).toHaveLength(1);
-  await button(page, "Let a friend draw").click();
-  await draw(page, 1);
-  await button(page, "Share the picture").click();
-  await expect.poll(() => shared(page)).toHaveLength(2);
-  const all = await shared(page);
+  const [picture] = await shared(page);
   // The name of the file says no rune: it stays in the list of downloads.
-  expect(all).toMatchObject(Array(2).fill({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] }));
-  expect(all.map(({ texts }) => ["Hagalaz", "Uruz"].filter((rune) => texts.includes(rune)))).toEqual([["Hagalaz"], ["Uruz"]]);
-  for (const { address } of all) expect(await sizeOf(page, address)).toEqual([1080, 1350]);
+  expect(picture).toMatchObject({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] });
+  expect(picture!.texts).toContain("Hagalaz");
+  expect(await sizeOf(page, picture!.address)).toEqual([1080, 1350]);
 });
 
 test("a closed menu is an answer, a refused one offers to save", async ({ page }) => {
@@ -138,10 +133,10 @@ test("a picture that did not come out can be tried again, and one in the old lan
   await expect(first(page)).toBeEnabled();
 });
 
-test("the host cannot tell the rune, the friend's rune or the language from what the page asks for", async ({ browser, baseURL }) => {
+test("the host cannot tell the rune or the language from what the page asks for", async ({ browser, baseURL }) => {
   const files = readdirSync("dist/assets").map((name) => `${baseURL}assets/${name}`);
   const traces = await Promise.all(
-    ([["en", 8, 1], ["uk", 3, 20], ["cis", 24, 13]] as const).map(async ([language, mine, friend]) => {
+    ([["en", 8], ["uk", 3], ["cis", 24]] as const).map(async ([language, mine]) => {
       const context = await browser.newContext({ baseURL, locale: "en-US", reducedMotion: "reduce" });
       const page = await context.newPage();
       // Each once: how often a file is asked for again depends on when the browser tidies its memory.
@@ -168,10 +163,6 @@ test("the host cannot tell the rune, the friend's rune or the language from what
       await first(page).click();
       await expect.poll(() => shared(page)).toHaveLength(1);
       await step();
-      await second(page).click();
-      await draw(page, friend);
-      await first(page).click();
-      await expect.poll(() => shared(page)).toHaveLength(2);
       await page.locator('a[href="#/about"]').click();
       await expect(page.locator(".about")).toBeVisible();
       await page.getByRole("combobox").selectOption("uk");
@@ -185,7 +176,7 @@ test("the host cannot tell the rune, the friend's rune or the language from what
   expect(traces[2]).toEqual(traces[0]);
 });
 
-test("About opens from everywhere, and a friend finds the rune again", async ({ page }) => {
+test("About opens from everywhere, and the way back leads to the rune", async ({ page }) => {
   await known(page);
   await menu(page);
   await page.goto("./");
@@ -198,25 +189,21 @@ test("About opens from everywhere, and a friend finds the rune again", async ({ 
   await page.getByRole("link", { name: "Back to the table" }).click();
   await first(page).click();
   await draw(page, 8);
-  await button(page, "Let a friend draw").click();
-  await draw(page, 1);
-  await expect(heading(page)).toHaveAccessibleDescription("Your friend’s rune");
+  await expect(heading(page)).toHaveAccessibleDescription("Rune of the day");
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const back of [() => page.goBack(), () => page.getByRole("link", { name: "Back to the table" }).click()]) {
     await page.getByRole("link", { name: "About" }).click();
     await expect(heading(page)).toHaveText("About SiviDivi");
     await back();
-    await expect(heading(page)).toHaveText("Uruz");
+    await expect(heading(page)).toHaveText("Hagalaz");
     await expect(page.locator(".fresh")).toHaveCount(0);
   }
   await button(page, "Share the picture").click();
-  await expect.poll(async () => (await shared(page)).map(({ texts }) => texts.includes("Uruz"))).toEqual([true]);
-  await button(page, "Back to my rune").click();
-  await expect(heading(page)).toHaveText("Hagalaz");
+  await expect.poll(async () => (await shared(page)).map(({ texts }) => texts.includes("Hagalaz"))).toEqual([true]);
 });
 
-test("a stone that was turning when About came has turned, for the owner and for a friend", async ({ page }) => {
+test("a stone that was turning when About came has turned", async ({ page }) => {
   await known(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   // About is the page before the table, so the way back leads there from an open cloth.
@@ -235,10 +222,5 @@ test("a stone that was turning when About came has turned, for the owner and for
   await page.goForward();
   await expect(page.locator(".cast")).toHaveCount(25);
   await interrupted(8);
-  await reads(page, "Hagalaz");
-  await second(page).click();
-  await interrupted(1);
-  await reads(page, "Uruz");
-  await button(page, "Back to my rune").click();
   await reads(page, "Hagalaz");
 });
