@@ -133,7 +133,8 @@ test("the host cannot tell the rune, the friend's rune or the language from what
     ([["en", 8, 1], ["uk", 3, 20], ["cis", 24, 13]] as const).map(async ([language, mine, friend]) => {
       const context = await browser.newContext({ baseURL, locale: "en-US", reducedMotion: "reduce" });
       const page = await context.newPage();
-      const asked: string[] = [];
+      // Each once: how often a file is asked for again depends on when the browser tidies its memory.
+      const asked = new Set<string>();
       // Each step on its own: a person may leave after the first one.
       const steps: string[][] = [];
       const step = async () => {
@@ -143,7 +144,7 @@ test("the host cannot tell the rune, the friend's rune or the language from what
       page.on("request", (request) => {
         if (/^(data|blob):/.test(request.url())) return;
         expect([baseURL, ...files]).toContain(request.url());
-        asked.push([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
+        asked.add([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
       });
       await known(page);
       await menu(page);
