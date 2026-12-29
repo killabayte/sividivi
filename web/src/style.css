@@ -209,8 +209,10 @@ h1:focus { outline: none; }
 .sign { margin-top: 2px; color: var(--accent); font-weight: 600; }
 article { width: 100%; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hair); font: 400 18px/1.4 var(--serif); text-wrap: pretty; }
 article p + p { margin-top: 8px; }
-article h2 { margin-top: 17px; color: var(--accent); font: 600 16px/1.35 var(--sans); }
-.thought { margin-top: 3px; color: var(--accent); font-style: italic; font-size: 20px; line-height: 1.28; text-wrap: balance; }
+article .closing { margin-top: 13px; color: var(--accent); font-style: italic; font-size: 20px; line-height: 1.28; text-wrap: balance; }
+details { margin-top: 14px; }
+summary { min-height: 44px; padding-top: 11px; color: var(--muted); font: 500 15px/1.4 var(--sans); cursor: pointer; }
+details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 .actions { width: 100%; margin-top: 18px; }
 .pair { display: grid; gap: 10px; }
 .share svg { width: 21px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -227,7 +229,6 @@ article h2 { margin-top: 17px; color: var(--accent); font: 600 16px/1.35 var(--s
 .portrait .specimen { width: clamp(96px, min(33vw, 18svh), 162px); margin: 17px auto 26px; }
 .portrait .fruit { left: -12%; top: 4%; width: 39%; }
 .portrait .oats { width: 25%; inset: auto -1% 0 auto; }
-.person article { text-align: center; text-wrap: balance; }
 .print {
   width: min(100%, max(230px, (100svh - 270px) * .79), 488px); padding: 6px; background: #fffdf6;
   box-shadow: 0 1px 2px #3b25194a, 2px 6px 9px #3b251929, 7px 15px 26px #3b251917;
@@ -275,8 +276,8 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .reading:not(.person) h1 { grid-area: 2 / 2; margin-top: 3px; font-size: 36px; }
   .reading:not(.person) .sign { grid-area: 3 / 2; align-self: start; }
   article { margin-top: 9px; padding-top: 11px; font-size: 17px; line-height: 1.33; }
-  article h2 { margin-top: 10px; }
-  .thought { font-size: 19px; line-height: 1.22; }
+  article .closing { margin-top: 10px; font-size: 19px; line-height: 1.22; }
+  details { margin-top: 6px; }
   .actions { margin-top: 14px; }
   .pair { gap: 9px; }
   .foot { margin-top: 0; }
@@ -343,7 +344,7 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .front .slip { --turn: -5deg !important; }
   .reading { width: min(654px, 65vw); }
   article { font-size: 20px; }
-  .thought { font-size: 23px; }
+  article .closing { font-size: 23px; }
   .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .pair > * { padding-inline: 12px; font-size: 17px; }
   .pair > :only-child { grid-column: 1 / -1; max-width: 320px; justify-self: center; }
