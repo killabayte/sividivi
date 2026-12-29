@@ -1,4 +1,3 @@
-import type { ComponentChildren } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Rune } from "./runes.ts";
 import { Stone } from "./stone.tsx";
@@ -25,38 +24,12 @@ const scattered = places.map(([x, y, turn, wideX, wideY, wideTurn]) => ({
   "--fx": `${(183 - x) * 0.6}px`, "--fy": `${(217 - y) * 0.6}px`,
 }));
 
-const tilts = [-24, 12, -65, 24, -9, 8, -21, 43, -14, 17, -36, -5, -14, -61, 12, 33, -24, 11, -54, 17, -17, 10, -16, 26, -8];
-
-/** Even rows of at most `across`: the width of each place, and how far it is from the middle of the cloth, from -0.5 to 0.5. */
-export function seats(total: number, across: number) {
-  const count = Math.ceil(total / across);
-  const all: { width: string; x: number; y: number }[] = [];
-  for (let row = 0; row < count; row++) {
-    const inRow = Math.round(((row + 1) * total) / count) - all.length;
-    for (let i = 0; i < inRow; i++) all.push({ width: `${99.9 / inRow}%`, x: (i + 0.5) / inRow - 0.5, y: (row + 0.5) / count - 0.5 });
-  }
-  return all;
-}
-
-/** The stones that are left, in rows, each a little off its place. */
-function rows(total: number) {
-  const wide = seats(total, 8);
-  return seats(total, 5).map(({ width, x, y }, i) => ({
-    "--seat": width, "--wide-seat": wide[i]!.width, "--a": `${tilts[i]}deg`, "--wide-a": `${tilts[i]}deg`,
-    "--off-x": `${[0, -3, 1, 2, -1, 3, 0][i % 7]}px`, "--off-y": `${[3, -4, 2, -3, 4, -2, 1][i % 7]}px`,
-    "--fx": `${x * -220}px`, "--fy": `${y * -260}px`,
-  }));
-}
-
 /** When everything inside lies still, also when the motion was cut short or there is none. */
 const still = (element: Element) => Promise.allSettled(element.getAnimations({ subtree: true }).map((motion) => motion.finished));
 
-/**
- * The stones face down, `bag` holds the rune of each. One touch turns one of them. With `spread` they lie in rows below
- * what is given as children.
- */
-export function Cloth({ bag, stones = pieces, title, label, spread = false, children, onTouch, onTurned }: {
-  bag: Rune[]; stones?: Piece[]; title: ComponentChildren; label: string; spread?: boolean; children?: ComponentChildren;
+/** The stones face down, `bag` holds the rune of each. One touch turns one of them. */
+export function Cloth({ bag, title, label, onTouch, onTurned }: {
+  bag: Rune[]; title: string; label: string;
   onTouch: (rune: Rune, piece: Piece) => boolean; onTurned: (place: DOMRect | null) => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -94,7 +67,7 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
   }, [touched]);
 
   const touch = (index: number, button: HTMLElement) => {
-    if (!onTouch(bag[index]!, stones[index]!)) return;
+    if (!onTouch(bag[index]!, pieces[index]!)) return;
     const [cloth, here] = [casting.current!, button].map((element) => element.getBoundingClientRect());
     button.style.setProperty("--dx", `${cloth!.x + cloth!.width / 2 - here!.x - here!.width / 2}px`);
     button.style.setProperty("--dy", `${cloth!.y + cloth!.height / 2 - here!.y - here!.height / 2}px`);
@@ -103,10 +76,9 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
 
   return (
     <main class={`scatter${touched === undefined ? "" : " turned"}`}>
-      {children}
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
-      <div class={`${spread ? "spread" : "casting"}${state === "landed" ? "" : ` ${state}`}`} ref={casting}>
-        {(spread ? rows(bag.length) : scattered).map((style, i) => (
+      <div class={`casting${state === "landed" ? "" : ` ${state}`}`} ref={casting}>
+        {scattered.map((style, i) => (
           <button
             class={i === touched ? "cast picked" : "cast"}
             aria-label={`${label} ${i + 1}`}
@@ -116,8 +88,8 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
           >
             <span class="lift">
               <span class="flip">
-                <span class="face"><Stone piece={stones[i]!} number={i + 1} /></span>
-                {i === touched && <span class="face front"><Stone piece={stones[i]!} rune={bag[i]!} turn={tilt} /></span>}
+                <span class="face"><Stone piece={pieces[i]!} number={i + 1} /></span>
+                {i === touched && <span class="face front"><Stone piece={pieces[i]!} rune={bag[i]!} turn={tilt} /></span>}
               </span>
             </span>
           </button>

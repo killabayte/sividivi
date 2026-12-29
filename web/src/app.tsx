@@ -2,13 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import mark from "./art/mark.svg";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
 import cis from "./runes/cis.json" with { type: "json" };
-import { newYear } from "./runes/draw.ts";
 import en from "./runes/en.json" with { type: "json" };
 import type { Rune, Text } from "./runes/runes.ts";
 import { Runes } from "./runes/table.tsx";
 import { useToday } from "./runes/today.ts";
 import uk from "./runes/uk.json" with { type: "json" };
-import { Year } from "./runes/year.tsx";
 import { load, save } from "./store.ts";
 import { ready, tabOf } from "./tabs.ts";
 
@@ -19,13 +17,12 @@ export function App() {
   const tab = tabOf(hash);
   const [language, setLanguage] = useState<Language>(() => load("language", pick(navigator.languages), isLanguage));
   const [day, look] = useToday();
-  const season = newYear(day);
-  const page = hash === "#/about" ? "about" : hash === "#/year" && season ? "year" : "runes";
+  const page = hash === "#/about" ? "about" : "runes";
   const { tag, words } = languages[language];
 
   useLayoutEffect(() => {
     document.documentElement.lang = tag;
-    document.title = page === "about" ? words.aboutTitle : `SiviDivi · ${page === "year" ? words.table : words.title}`;
+    document.title = page === "about" ? words.aboutTitle : `SiviDivi · ${words.title}`;
   }, [language, page]);
   useEffect(() => {
     const follow = () => setHash(location.hash);
@@ -68,9 +65,7 @@ export function App() {
           </select>
         </label>
       </header>
-      {page === "year"
-        ? <Year key={season} year={season!} words={words} tag={tag} texts={runeTexts[language]} />
-        : <Runes key={day} about={page === "about"} season={season !== undefined} texts={runeTexts[language]} {...{ day, look, words, tag }} />}
+      <Runes key={day} about={page === "about"} texts={runeTexts[language]} {...{ day, look, words, tag }} />
       {ready.length > 1 && (
         <nav aria-label={words.tabs}>
           {ready.map(({ id, word }) => <a href={`#/${id}`} aria-current={id === tab ? "page" : undefined}>{words[word]}</a>)}

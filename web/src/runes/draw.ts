@@ -22,9 +22,3 @@ export function shuffle<T>(things: readonly T[]): T[] {
 export function today(now = new Date()): string {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
 }
-
-/** The year which the New Year table is about, from 31 December to 14 January. Outside of these days there is no table. */
-export function newYear(day: string): number | undefined {
-  const year = Number(day.slice(0, 4)), date = day.slice(5);
-  return date === "12-31" ? year + 1 : date <= "01-14" ? year : undefined;
-}

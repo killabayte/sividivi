@@ -5,7 +5,6 @@ const stone = (page: Page, number: number) => page.getByRole("button", { name: `
 const rune = (page: Page) => page.getByRole("heading", { level: 1 });
 const kept = (page: Page) => page.evaluate(() => localStorage.getItem("sividivi:1:runes.day"));
 
-// An ordinary day: from 31 December to 14 January the table looks different.
 test.beforeEach(({ page }) => page.clock.setFixedTime(new Date(2026, 10, 15, 12)));
 
 test("the stone you touch is the stone you get", async ({ page }) => {

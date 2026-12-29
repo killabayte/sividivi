@@ -7,31 +7,27 @@ function listen(page: Page) {
   const asked: string[] = [];
   page.on("request", (request) => {
     const name = nameOf(request.url());
-    if (name && !["pouch", "oats", "mandarin"].includes(name)) asked.push(name);
+    if (name && !["pouch", "oats"].includes(name)) asked.push(name);
   });
   return asked;
 }
-const remember = (page: Page, key: string, value: unknown) =>
-  page.addInitScript(([key, value]) => localStorage.setItem(`sividivi:1:${key}`, value!), [key, JSON.stringify(value)]);
+const remember = (page: Page, value: unknown) =>
+  page.addInitScript((value) => localStorage.setItem("sividivi:1:runes.day", value), JSON.stringify(value));
 const today = new Date(2026, 11, 31, 12);
 const mine = (rune: string, piece?: string) => ({ day: "2026-12-31", rune, piece });
-const company = (people: object[], done = false) => ({ year: 2027, people, done });
 
 test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: "reduce" }));
 
-test("a reading or a table that is already there asks for the stones in the same order as an empty one", async ({ browser, baseURL }) => {
+test("a reading that is already there asks for the stones in the same order as an empty table", async ({ browser, baseURL }) => {
   const traces = await Promise.all(
-    [
-      ["runes.day", null], ["runes.day", mine("raido", "oak")], ["runes.day", mine("blank", "yew")],
-      ["runes.year", company([{ name: "Ann", rune: "othala", piece: "antler" }])], ["runes.year", company([{ name: "Ann", rune: "blank", piece: "dove" }], true)],
-    ].map(async ([key, value]) => {
+    [null, mine("raido", "oak"), mine("blank", "yew")].map(async (value) => {
       const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
       const page = await context.newPage();
       const asked = listen(page);
       await page.clock.setFixedTime(today);
-      await remember(page, key as string, value);
-      await page.goto(key === "runes.year" ? "./#/year" : "./");
-      await expect(page.locator(".stone > :first-child, .print > img").first()).toBeVisible();
+      await remember(page, value);
+      await page.goto("./");
+      await expect(page.locator(".stone > :first-child").first()).toBeVisible();
       await page.waitForLoadState("networkidle");
       await context.close();
       return asked;
@@ -54,7 +50,7 @@ test("carvings that did not come are asked for together, whichever of them is on
         return route.abort();
       });
       await page.clock.setFixedTime(today);
-      await remember(page, "runes.day", mine(rune, "slate"));
+      await remember(page, mine(rune, "slate"));
       await page.goto("./");
       await expect.poll(() => asked.length).toBe(52);
       // The one that was missed takes its place in the reading, and nothing else is asked for.
@@ -74,8 +70,7 @@ test("a stone that does not come leaves its number, a carving its letter, and no
   // With nothing but zeros the shuffle moves every rune one place back: stone 2 holds the third rune, Thurisaz.
   await page.addInitScript(() => (crypto.getRandomValues = (values) => values));
   // These two never answer.
-  await page.route(/\/(oak|raido)-[^/]*\.avif$/, () => {});
-  await remember(page, "runes.year", company([{ name: "Ann", rune: "raido", piece: "slate" }, { name: "Bo", rune: "isa", piece: "yew" }]));
+  await page.route(/\/(oak|thurisaz)-[^/]*\.avif$/, () => {});
   await page.goto("./");
   await page.locator(".primary").click();
   await page.clock.runFor(7000);
@@ -84,16 +79,10 @@ test("a stone that does not come leaves its number, a carving its letter, and no
   await page.getByRole("button", { name: "Rune 2", exact: true }).click();
   await expect(heading(page)).toBeVisible();
   await expect(page.locator(".specimen b")).toHaveText("ᚦ");
-
-  await page.goto("./#/year");
-  await expect(heading(page)).toHaveText("Bo");
-  await page.getByRole("button", { name: "Finish" }).click();
-  // The names of the runes are there while the picture waits, and also when it has given up.
-  await expect(page.locator(".print figcaption")).toHaveText(["AnnRaido", "BoIsa"]);
+  // The picture to share does not wait for ever either.
+  await expect(page.locator(".fresh")).toHaveCount(0);
   await page.clock.runFor(16_000);
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
-  await expect(page.locator(".claimed figcaption")).toHaveText(["AnnRaido", "BoIsa"]);
-  await expect(page.locator(".claimed b")).toHaveText(["ᚱ"]);
 });
 
 test("a picture that hangs does not keep the others from being asked for again", async ({ page }) => {
@@ -114,7 +103,7 @@ test("a picture that hangs does not keep the others from being asked for again",
       ready.count += Number(this.src.startsWith("blob:"));
     };
   });
-  await remember(page, "runes.day", mine("raido", "slate"));
+  await remember(page, mine("raido", "slate"));
   await page.goto("./");
   // Time stands still until the other 48 are here.
   await expect.poll(() => page.evaluate(() => (window as unknown as { ready: { count: number } }).ready.count)).toBe(48);
@@ -125,39 +114,22 @@ test("a picture that hangs does not keep the others from being asked for again",
   expect(asked.slice(50)).toEqual(["raido", "oak"]);
 });
 
-test("a table from before the stones keeps its company, and a damaged one is cleared", async ({ browser, baseURL }) => {
-  const seen = async (table: object) => {
+test("a rune from before the stones lies on its usual one", async ({ browser, baseURL }) => {
+  const [before, usual, other] = await Promise.all([undefined, "basalt", "slate"].map(async (piece) => {
     const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.clock.setFixedTime(today);
-    await remember(page, "runes.year", table);
-    await page.goto("./#/year");
-    await expect(heading(page)).toBeVisible();
-    const text = await heading(page).innerText();
-    let people: { name: string; rune: string; piece: string }[] = [];
-    if (text !== "New Year’s table") {
-      // The next guest writes the table down as it is now.
-      await page.getByRole("button", { name: "Next person" }).click();
-      await page.getByLabel("Your name").fill("Zoe");
-      await page.getByLabel("Your name").press("Enter");
-      await page.locator(".cast:enabled").first().click();
-      await expect(heading(page)).toHaveText("Zoe");
-      people = await page.evaluate(() => JSON.parse(localStorage.getItem("sividivi:1:runes.year")!).people);
-    }
+    await remember(page, mine("raido", piece));
+    await page.goto("./");
+    const drawn = () => page.locator(".specimen canvas").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+    // An empty canvas has no more than a few hundred signs.
+    await expect.poll(async () => (await drawn()).length).toBeGreaterThan(10_000);
+    const picture = await drawn();
     await context.close();
-    return people;
-  };
-  const ann = { name: "Ann", rune: "raido" }, bo = { name: "Bo", rune: "isa" }, cy = { name: "Cy", rune: "fehu" };
-  // The fifth find is the usual one of Raido, and Cy has it already.
-  const mixed = [ann, { ...bo, piece: "slate" }, { ...cy, piece: "basalt" }];
-  const [open, done, both, ...damaged] = await Promise.all([
-    seen(company([ann, bo])), seen(company([ann, bo], true)), seen(company(mixed)),
-    ...[[{ ...ann, rune: ["raido"] }], [{ ...ann, rune: "toString" }], [ann, { ...bo, rune: "raido" }], [{ ...ann, name: " " }], [{ ...ann, name: "A".repeat(17) }]].map((people) => seen(company(people))),
-  ]);
-  for (const people of [open!, done!]) expect(people.slice(0, 2)).toEqual([{ ...ann, piece: "basalt" }, { ...bo, piece: "quartz" }]);
-  expect(both!.slice(0, 3)).toEqual([{ ...ann, piece: "chalk" }, { ...bo, piece: "slate" }, { ...cy, piece: "basalt" }]);
-  for (const people of [open!, done!, both!]) expect(new Set(people.map(({ piece }) => piece)).size).toBe(people.length);
-  for (const people of damaged) expect(people).toEqual([]);
+    return picture;
+  }));
+  expect(before === usual).toBe(true);
+  expect(before === other).toBe(false);
 });
 
 test("a touch at the edge of a stone takes this stone and not the one beside it", async ({ browser, baseURL }) => {
