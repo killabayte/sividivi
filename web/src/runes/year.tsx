@@ -5,25 +5,35 @@ import { Cloth, seats, tilt, useArrival } from "./cloth.tsx";
 import { shuffle } from "./draw.ts";
 import { Origin } from "./origin.tsx";
 import { year as draw } from "./picture.ts";
-import { ids, runes, type Rune, type Text } from "./runes.ts";
+import { ids, isRune, type Rune, type Text } from "./runes.ts";
 import { address, Share, usePicture } from "./share.tsx";
 import { Still } from "./still.tsx";
 import { Stone } from "./stone.tsx";
-import { isPiece, pieces, type Piece } from "./stones.ts";
+import { isPiece, pieces, usual, type Piece } from "./stones.ts";
 
 const most = 12;
+const longest = 16;
 
 type Guest = { name: string; rune: Rune; piece: Piece };
 /** `done` when the company has asked for its picture. */
 type Table = { year: number; people: Guest[]; done: boolean };
-const isTable = (value: unknown): value is Table => {
-  const { year, people, done } = (value ?? {}) as Partial<Table>;
+type Saved = Omit<Table, "people"> & { people: (Omit<Guest, "piece"> & { piece?: unknown })[] };
+const isTable = (value: unknown): value is Saved => {
+  const { year, people, done } = (value ?? {}) as Partial<Saved>;
   return (
     typeof year === "number" && typeof done === "boolean" && Array.isArray(people) && people.length <= most &&
-    people.every((guest) => typeof guest?.name === "string" && Object.hasOwn(runes, guest.rune) && isPiece(guest.piece)) &&
-    new Set(people.flatMap(({ rune, piece }) => [rune, piece])).size === 2 * people.length
+    people.every((guest) => isRune(guest?.rune) && typeof guest.name === "string" && guest.name.trim() && guest.name.length <= longest) &&
+    new Set(people.map(({ rune }) => rune)).size === people.length
   );
 };
+/** Whoever has no find of their own gets a free one: a table that was kept before the runes lay on finds has none. */
+function seated(people: Saved["people"]): Guest[] {
+  const own = people.map(({ piece }, i) => isPiece(piece) && people.findIndex((guest) => guest.piece === piece) === i ? piece : undefined);
+  return people.map(({ name, rune }, i) => {
+    own[i] ??= [usual(rune), ...pieces].find((piece) => !own.includes(piece))!;
+    return { name, rune, piece: own[i] };
+  });
+}
 
 type Saying = { year: number; words: Words; tag: string; texts: Record<Rune, Text> };
 
@@ -32,8 +42,8 @@ export function Year({ year, words, tag, texts }: Saying) {
   const empty: Table = { year, people: [], done: false };
   /** The table as every tab knows it. That of another year is over. */
   const recall = (): Table => {
-    const kept = load("runes.year", empty, isTable);
-    return kept.year === year ? kept : empty;
+    const kept = load<Saved>("runes.year", empty, isTable);
+    return kept.year === year ? { ...kept, people: seated(kept.people) } : empty;
   };
   const [table, setTable] = useState(() => {
     // Before any name is on the page. A space is in every file of a font, so all the alphabets come at once, and the
@@ -90,7 +100,7 @@ export function Year({ year, words, tag, texts }: Saying) {
         bag={guest.bag.filter((rune) => free(rune, table))}
         stones={pieces.filter((piece) => free(piece, table))}
         title={<><span class="whose">{guest.name}</span> {words.touch}</>}
-        label={words.slip}
+        label={words.runeLabel}
         onTouch={(rune, piece) => {
           // Another tab may have taken one of them just now. Then the stones that are left fall anew.
           const now = recall();
@@ -129,7 +139,7 @@ export function Year({ year, words, tag, texts }: Saying) {
             }}
           >
             <label for="guest">{words.guest}</label>
-            <input id="guest" name="guest" type="text" maxLength={16} required pattern=".*\S.*" autocapitalize="words" enterkeyhint="next" spellcheck={false} />
+            <input id="guest" name="guest" type="text" maxLength={longest} required pattern=".*\S.*" autocapitalize="words" enterkeyhint="next" spellcheck={false} />
             <button class="primary">{words.touch}</button>
             {last ? <button type="button" class="quiet" onClick={finish}>{words.finish}</button> : <a class="quiet" href="#/">{words.day}</a>}
           </form>
@@ -158,7 +168,8 @@ export function Year({ year, words, tag, texts }: Saying) {
   );
 }
 
-function Claimed({ people, texts }: { people: Guest[]; texts: Record<Rune, Text> }) {
+/** Everybody with a stone. `named` puts the name of the rune below the name of the person. */
+function Claimed({ people, texts, named }: { people: Guest[]; texts: Record<Rune, Text>; named?: boolean }) {
   if (!people.length) return null;
   const places = seats(people.length, 5);
   return (
@@ -166,7 +177,7 @@ function Claimed({ people, texts }: { people: Guest[]; texts: Record<Rune, Text>
       {people.map(({ name, ...drawn }, i) => (
         <figure aria-label={`${name}: ${texts[drawn.rune].name}`} style={people.length > 4 ? { "--place": places[i]!.width } : undefined}>
           <Stone {...drawn} turn={[-7, 5, -2, 8][i % 4]!} />
-          <figcaption>{name}</figcaption>
+          <figcaption>{name}{named && <span class="sign">{texts[drawn.rune].name}</span>}</figcaption>
         </figure>
       ))}
     </div>
@@ -223,8 +234,14 @@ function End({ title, year, people, words, tag, texts, onNext, onClear }: Saying
     <main class="reading end">
       <h1 class="unseen" tabIndex={-1}>{title}</h1>
       {file === null
-        ? <Claimed people={people} texts={texts} />
-        : <div class="print">{shown && <img src={shown} alt={people.map(({ name, rune }) => `${name}: ${texts[rune].name}`).join(", ")} />}</div>}
+        ? <Claimed named people={people} texts={texts} />
+        : (
+          <div class="print">
+            {shown
+              ? <img src={shown} alt={people.map(({ name, rune }) => `${name}: ${texts[rune].name}`).join(", ")} />
+              : <div class="late"><Claimed named people={people} texts={texts} /></div>}
+          </div>
+        )}
       <div class="actions">
         <Share picture={picture} words={words}>
           {people.length < most && <button class="secondary" onClick={onNext}>{words.next}</button>}

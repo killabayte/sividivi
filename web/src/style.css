@@ -57,11 +57,9 @@ h1:focus { outline: none; }
 
 /* A find of the pouch in a square as tall as the tallest of them. It turns, its shadow keeps falling to the lower right. */
 .stone { display: block; width: 100%; aspect-ratio: 1; container-type: inline-size; position: relative; }
-.stone > * {
+.stone > img, .stone > canvas {
   position: absolute; left: 50%; top: 50%; height: calc(var(--tall) * 102%); width: auto; max-width: none;
   transform: translate(-50%, -50%) rotate(var(--turn)); -webkit-user-select: none; user-select: none;
-}
-.stone > img {
   --dx: calc(.6 * cos(var(--turn)) + .8 * sin(var(--turn)));
   --dy: calc(.8 * cos(var(--turn)) - .6 * sin(var(--turn)));
   filter:
@@ -69,7 +67,14 @@ h1:focus { outline: none; }
     drop-shadow(calc(4cqw * var(--dx)) calc(4cqw * var(--dy)) 3cqw rgba(var(--shade), .3))
     drop-shadow(calc(8cqw * var(--dx)) calc(8cqw * var(--dy)) 7cqw rgba(var(--shade), .2));
 }
-.stone > canvas { pointer-events: none; }
+.stone > b {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 56%; aspect-ratio: 1;
+  border: 1px solid currentColor; border-radius: 50%; color: var(--muted); font: 500 26cqw/1 var(--sans);
+}
+.stone > b:empty { display: none; }
+/* What stands in for a picture shows itself only when the picture is really late. */
+.late { animation: late .3s 1.5s backwards; }
+@keyframes late { from { opacity: 0; } }
 
 .masthead { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--mast-h); padding: 0 var(--side); }
 .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 28px; }
@@ -158,6 +163,9 @@ h1:focus { outline: none; }
 /* The button is a square for a finger, the stone in it is bigger. */
 .casting .lift { width: 167.7%; }
 .coming .cast { visibility: hidden; }
+/* A touch takes the stone that is seen there: its square is bigger and lies over the neighbours. */
+.lift { pointer-events: none; }
+.lift img { pointer-events: auto; }
 .lift, .flip, .face { display: block; }
 .flip { position: relative; transform-style: preserve-3d; }
 .face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
@@ -231,11 +239,14 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 .portrait .fruit { left: -5%; top: 6%; width: 25%; }
 .portrait .oats { width: 25%; inset: auto -1% 0 auto; }
 .print {
-  width: min(100%, max(230px, (100svh - 270px) * .79), 488px); padding: 6px; background: #fffdf6;
+  position: relative; width: min(100%, max(230px, (100svh - 270px) * .79), 488px); padding: 6px; background: #fffdf6;
   box-shadow: 0 1px 2px #3b25194a, 2px 6px 9px #3b251929, 7px 15px 26px #3b251917;
 }
 .print::before { content: ""; float: left; padding-top: 125%; }
 .print img { display: block; width: 100%; }
+.print > .late { position: absolute; inset: 6px; display: grid; place-content: center; }
+.print .claimed { width: 100%; }
+.claimed .sign { display: block; font-size: .92em; }
 
 /* A short page to read at the same table */
 .about { flex: 1; width: min(100% - 2 * var(--side), 550px); display: flex; flex-direction: column; margin-inline: auto; padding: 18px 0 32px; }

@@ -5,7 +5,6 @@ import cis from "./runes/cis.json" with { type: "json" };
 import { newYear } from "./runes/draw.ts";
 import en from "./runes/en.json" with { type: "json" };
 import type { Rune, Text } from "./runes/runes.ts";
-import { gather } from "./runes/stones.ts";
 import { Runes } from "./runes/table.tsx";
 import { useToday } from "./runes/today.ts";
 import uk from "./runes/uk.json" with { type: "json" };
@@ -28,7 +27,6 @@ export function App() {
     document.documentElement.lang = tag;
     document.title = page === "about" ? words.aboutTitle : `SiviDivi · ${page === "year" ? words.table : words.title}`;
   }, [language, page]);
-  useEffect(() => void gather(), []);
   useEffect(() => {
     const follow = () => setHash(location.hash);
     addEventListener("hashchange", follow);

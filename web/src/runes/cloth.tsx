@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Rune } from "./runes.ts";
 import { Stone } from "./stone.tsx";
-import { gather, pieces, type Piece } from "./stones.ts";
+import { gathered, pieces, type Piece } from "./stones.ts";
 
 /** How a drawn stone lies. */
 export const tilt = -5;
@@ -69,7 +69,7 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
     const late = setTimeout(() => setState("falling"), 6000);
-    gather().then(() => {
+    gathered.then(() => {
       clearTimeout(late);
       setState((now) => (now === "coming" ? "falling" : now));
     });
@@ -86,7 +86,7 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
     const flip = casting.current!.querySelector(".picked .flip")!;
     const turned = (place: DOMRect | null) => gone || onTurned(place);
     const turn = flip.getAnimations()[0];
-    if (turn) turn.finished.then(() => turned(flip.querySelector(".front img")!.getBoundingClientRect()), () => turned(null));
+    if (turn) turn.finished.then(() => turned(flip.querySelector(".front .stone > :first-child")!.getBoundingClientRect()), () => turned(null));
     else turned(null);
     return () => {
       gone = true;
@@ -116,7 +116,7 @@ export function Cloth({ bag, stones = pieces, title, label, spread = false, chil
           >
             <span class="lift">
               <span class="flip">
-                <span class="face"><Stone piece={stones[i]!} /></span>
+                <span class="face"><Stone piece={stones[i]!} number={i + 1} /></span>
                 {i === touched && <span class="face front"><Stone piece={stones[i]!} rune={bag[i]!} turn={tilt} /></span>}
               </span>
             </span>
@@ -139,10 +139,10 @@ export function useArrival(from: DOMRect | null | undefined) {
     still(specimen.current!.closest("main")!).then(() => setFresh(false));
     if (from === null) return;
     const { style } = specimen.current!;
-    const to = specimen.current!.querySelector("img")!.getBoundingClientRect();
+    const to = specimen.current!.querySelector(".stone > :first-child")!.getBoundingClientRect();
     style.setProperty("--across", `${from.x + from.width / 2 - to.x - to.width / 2}px`);
     style.setProperty("--down", `${from.y + from.height / 2 - to.y - to.height / 2}px`);
-    style.setProperty("--from", `${from.width / to.width}`);
+    style.setProperty("--from", `${from.height / (to.height || from.height)}`);
   }, []);
   return { heading, specimen, fresh };
 }

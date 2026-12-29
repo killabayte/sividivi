@@ -44,25 +44,33 @@ export const tall = (piece: Piece) => finds[piece].tall;
 export const usual = (rune: Rune): Piece => pieces[ids.indexOf(rune)]!;
 
 const addresses = import.meta.glob<string>("../art/stones/*.avif", { eager: true, query: "?url", import: "default" });
-const place = (name: string) => addresses[`../art/stones/${name}.avif`]!;
-/** The picture of a find. The blank rune shows itself only when it is turned: then Odin's stone lies there. */
-export const find = (piece: Piece, rune?: Rune) => place(rune === "blank" ? "odin" : piece);
 
-const pictures = new Map<string, Promise<HTMLImageElement>>();
-function picture(name: string) {
-  let one = pictures.get(name);
-  if (!one) {
-    const img = new Image();
-    img.src = place(name);
-    pictures.set(name, (one = img.decode().then(() => img)));
-    // What did not come can be asked for again.
-    one.catch(() => pictures.delete(name));
-  }
-  return one;
+/** Every picture in one order, those of the first page before the others. */
+const names = [...new Set(["driftwood", "granite", "quartz", "algiz", "raido", "ansuz", ...pieces, "odin", ...ids.filter((rune) => rune !== "blank")])];
+const arrive = new Map<string, (picture: HTMLImageElement) => void>();
+/** Each waits until its picture is here. Nothing asks for a single one: that would tell the host a rune. */
+const pictures = new Map(names.map((name) => [name, new Promise<HTMLImageElement>((here) => arrive.set(name, here))]));
+const picture = (name: string) => pictures.get(name)!;
+
+async function bring(name: string) {
+  const answer = await fetch(addresses[`../art/stones/${name}.avif`]!);
+  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+  const img = new Image();
+  img.src = URL.createObjectURL(await answer.blob());
+  await img.decode();
+  arrive.get(name)!(img);
+  arrive.delete(name);
 }
 
-/** Fetches everything, whatever is drawn later: what the page asks for must not tell the host a rune. */
-export const gather = () => Promise.allSettled([...pieces, "odin", ...ids.filter((rune) => rune !== "blank")].map(picture));
+/** Asks for all of them, whatever is drawn, and then again for all that did not come. */
+export async function gather() {
+  for (let pause = 2000; arrive.size; pause = Math.min(pause * 2, 60_000)) {
+    await Promise.allSettled([...arrive.keys()].map(bring));
+    if (arrive.size) await new Promise((again) => setTimeout(again, pause));
+  }
+}
+/** When all of them are here. */
+export const gathered = Promise.all(pictures.values());
 
 type Pixels = { w: number; h: number; p: Uint8ClampedArray };
 
@@ -126,9 +134,10 @@ function carve({ w, h, p }: Pixels, groove: Pixels, [dx, dy, height, stretch, an
     }
 }
 
-const faces = new Map<string, Promise<HTMLCanvasElement | HTMLImageElement>>();
-/** A find with its rune. */
-export function face(piece: Piece, rune: Rune) {
+const faces = new Map<string, Promise<HTMLCanvasElement>>();
+/** A find with its rune, or its back without one. The blank rune is a stone of its own. */
+export function face(piece: Piece, rune?: Rune): Promise<HTMLCanvasElement | HTMLImageElement> {
+  if (!rune) return picture(piece);
   if (rune === "blank") return picture("odin");
   const key = `${piece} ${rune}`;
   let one = faces.get(key);
@@ -144,6 +153,8 @@ export function face(piece: Piece, rune: Rune) {
     });
     faces.set(key, one);
     one.catch(() => faces.delete(key));
+    // Two full tables. Each takes more than a megabyte of memory.
+    if (faces.size > 24) faces.delete(faces.keys().next().value!);
   }
   return one;
 }

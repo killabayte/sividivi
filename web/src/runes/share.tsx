@@ -21,7 +21,7 @@ type Picture = { file: File | null | undefined; again: () => void };
 
 /**
  * Draws a picture anew whenever `what`, a short name of everything on it, changes. Without `what` it waits.
- * `file` is undefined until this very picture is there, and null when it did not come out.
+ * `file` is undefined until this very picture is there, and null when it did not come out or took too long.
  */
 export function usePicture(name: string, what: string | undefined, draw: () => Promise<Blob>): Picture {
   const [attempt, setAttempt] = useState(0);
@@ -30,7 +30,8 @@ export function usePicture(name: string, what: string | undefined, draw: () => P
   useEffect(() => {
     if (!id) return;
     let gone = false;
-    draw().then((blob) => new File([blob], name, { type: blob.type })).catch(() => null).then((file) => gone || setMade({ id, file }));
+    const late = new Promise<never>((_, refuse) => setTimeout(refuse, 15_000));
+    Promise.race([draw(), late]).then((blob) => new File([blob], name, { type: blob.type })).catch(() => null).then((file) => gone || setMade({ id, file }));
     return () => {
       gone = true;
     };

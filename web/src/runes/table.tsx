@@ -5,7 +5,7 @@ import { load, save } from "../store.ts";
 import { Cloth, tilt, useArrival } from "./cloth.tsx";
 import { shuffle, today } from "./draw.ts";
 import { day as draw } from "./picture.ts";
-import { ids, runes, type Rune, type Text } from "./runes.ts";
+import { ids, isRune, type Rune, type Text } from "./runes.ts";
 import { address, Share, usePicture } from "./share.tsx";
 import { Origin } from "./origin.tsx";
 import { Still } from "./still.tsx";
@@ -16,7 +16,7 @@ type Drawn = { rune: Rune; piece: Piece };
 type Kept = Drawn & { day: string };
 const isKept = (value: unknown): value is Omit<Kept, "piece"> & { piece?: unknown } => {
   const { day, rune } = (value ?? {}) as Partial<Kept>;
-  return typeof day === "string" && typeof rune === "string" && Object.hasOwn(runes, rune);
+  return typeof day === "string" && isRune(rune);
 };
 /** The last rune, also when its day is over: only the next draw writes over it, so no tab can erase the rune of another. */
 const recall = (): Kept | null => {
@@ -85,7 +85,7 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
       <Cloth
         bag={cloth.bag}
         title={cloth.friend ? words.friendTouch : words.touch}
-        label={words.slip}
+        label={words.runeLabel}
         onTouch={touch}
         onTurned={(place) => {
           setFrom(place);
@@ -128,7 +128,7 @@ function Reading({ title, until, drawn: { rune, piece }, text, day, words, tag, 
 }) {
   const { heading, specimen, fresh } = useArrival(from);
   // Nothing moves any more when the picture is drawn, so it cannot hold up a motion.
-  const picture = usePicture(`SiviDivi-${rune}.jpg`, fresh ? undefined : `${day} ${rune} ${tag}`, () =>
+  const picture = usePicture(`SiviDivi-${day}.jpg`, fresh ? undefined : `${day} ${rune} ${piece} ${tag}`, () =>
     draw({
       kind: words.day, name: text.name, sign: text.sign, legend: text.legend, closing: text.now,
       rune, piece, date: written(day, tag), address,
