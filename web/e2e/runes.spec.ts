@@ -32,7 +32,7 @@ test("the stone you touch is the stone you get", async ({ page }) => {
   expect(await changed()).toBeLessThan(0.3);
 });
 
-test("the rune stays until midnight, a friend's draw never touches it", async ({ page }) => {
+test("the rune stays until midnight", async ({ page }) => {
   await page.clock.install({ time: new Date(2026, 10, 30, 22) });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
@@ -43,19 +43,9 @@ test("the rune stays until midnight, a friend's draw never touches it", async ({
   const before = await kept(page);
   await page.reload();
   await expect(rune(page)).toHaveText(mine);
-  await expect(page.getByRole("button")).toHaveText([/the picture$/, "Let a friend draw"]);
+  await expect(page.getByRole("button")).toHaveText(/the picture$/);
 
-  await button(page, "Let a friend draw").click();
-  await stone(page, 4).click();
-  await expect(page.getByText("Your friend’s rune")).toBeVisible();
-  expect(await kept(page)).toBe(before);
-  await button(page, "Back to my rune").click();
-  await expect(rune(page)).toHaveText(mine);
-
-  // Midnight comes while a friend is reading. Only the next draw writes over the old rune.
-  await button(page, "Let a friend draw").click();
-  await stone(page, 5).click();
-  await expect(page.getByText("Your friend’s rune")).toBeVisible();
+  // Midnight comes while the person is reading. Only the next draw writes over the old rune.
   await page.clock.fastForward("02:00:00");
   await expect(button(page, "Cast the runes")).toBeVisible();
   expect(await kept(page)).toBe(before);
@@ -125,8 +115,6 @@ test("calm asked for in the middle of the turn still leads to the reading", asyn
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.getByText("Rune of the day")).toBeVisible();
   await expect(rune(page)).toBeFocused();
-  await button(page, "Let a friend draw").click();
-  await expect(stone(page, 1)).toBeEnabled();
 });
 
 test("stones that have landed and a reading that has come never move again", async ({ page }) => {
@@ -141,7 +129,7 @@ test("stones that have landed and a reading that has come never move again", asy
   await stone(page, 10).click();
   await expect(page.getByText("Rune of the day")).toBeVisible();
   await expect(page.locator(".fresh")).toHaveCount(0);
-  await button(page, "Let a friend draw").focus();
+  await page.getByRole("link", { name: "About" }).focus();
   await rune(page).focus();
   expect(await moving()).toBe(0);
 });

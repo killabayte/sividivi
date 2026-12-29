@@ -1,4 +1,3 @@
-import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Words } from "../language.ts";
 
@@ -39,8 +38,8 @@ export function usePicture(name: string, what: string | undefined, draw: () => P
   return { file: made && made.id === id ? made.file : undefined, again: () => setAttempt(attempt + 1) };
 }
 
-/** The picture is ready before its button is: a phone opens the menu only straight after a touch. Other buttons are children. */
-export function Share({ picture: { file, again }, words, children }: { picture: Picture; words: Words; children: ComponentChildren }) {
+/** The picture is ready before its button is: a phone opens the menu only straight after a touch. */
+export function Share({ picture: { file, again }, words }: { picture: Picture; words: Words }) {
   const [refused, setRefused] = useState(false);
   const open = useRef(false);
   const menu = !refused && hasMenu(file ?? sample);
@@ -54,19 +53,16 @@ export function Share({ picture: { file, again }, words, children }: { picture: 
   };
   return (
     <>
-      <div class="pair">
-        {file === null ? (
-          <button class="primary" onClick={again}>{words.retry}</button>
-        ) : (
-          <button class="primary share" disabled={!file} onClick={() => (menu ? send : keep)(file!)}>
-            <svg viewBox="0 0 22 24" aria-hidden="true">
-              <path d={menu ? "M11 15V2m-5 5 5-5 5 5M6 10H3v11h16V10h-3" : "M11 2v13m-5-5 5 5 5-5M3 16v5h16v-5"} />
-            </svg>
-            {menu ? words.share : words.save}
-          </button>
-        )}
-        {children}
-      </div>
+      {file === null ? (
+        <button class="primary" onClick={again}>{words.retry}</button>
+      ) : (
+        <button class="primary share" disabled={!file} onClick={() => (menu ? send : keep)(file!)}>
+          <svg viewBox="0 0 22 24" aria-hidden="true">
+            <path d={menu ? "M11 15V2m-5 5 5-5 5 5M6 10H3v11h16V10h-3" : "M11 2v13m-5-5 5 5 5-5M3 16v5h16v-5"} />
+          </svg>
+          {menu ? words.share : words.save}
+        </button>
+      )}
       <p class="trouble" role="status">{file === null ? words.unmade : refused ? words.refused : ""}</p>
     </>
   );
