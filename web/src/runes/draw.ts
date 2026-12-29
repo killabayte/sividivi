@@ -1,0 +1,24 @@
+const word = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
+
+/** A whole number below `n`, each equally likely. Values after the last full run of `n` are thrown away. */
+export function below(n: number, random = word): number {
+  const end = 2 ** 32 - (2 ** 32 % n);
+  let value = random();
+  while (value >= end) value = random();
+  return value % n;
+}
+
+/** Fisher-Yates. The order is fixed once, when the slips fall. */
+export function shuffle<T>(things: readonly T[]): T[] {
+  const bag = [...things];
+  for (let i = bag.length - 1; i > 0; i--) {
+    const j = below(i + 1);
+    [bag[i], bag[j]] = [bag[j]!, bag[i]!];
+  }
+  return bag;
+}
+
+/** The calendar day of the device, for example 2026-12-31. */
+export function today(now = new Date()): string {
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
+}

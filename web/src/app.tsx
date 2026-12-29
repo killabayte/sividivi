@@ -1,30 +1,41 @@
-import { useEffect, useLayoutEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
-import { Masters, Slip } from "./slip.tsx";
+import cis from "./runes/cis.json" with { type: "json" };
+import en from "./runes/en.json" with { type: "json" };
+import type { Rune, Text } from "./runes/runes.ts";
+import { Runes } from "./runes/table.tsx";
+import uk from "./runes/uk.json" with { type: "json" };
+import { Masters } from "./slip.tsx";
 import { load, save } from "./store.ts";
 import { ready, tabOf } from "./tabs.ts";
 
-/** The slips in front of the pouch: Algiz, Raido and Gebo. */
-const opening = [
-  { glyph: "M55 31V129M23 44L55 80L87 44", cut: 0, turn: 11 },
-  { glyph: "M34 129V32L79 61L34 88M36 87L80 129", cut: 1, turn: -16 },
-  { glyph: "M25 35L85 125M85 35L25 125", cut: 2, turn: 18 },
-];
+const runeTexts: Record<Language, Record<Rune, Text>> = { en, uk, cis };
 
 export function App() {
-  const [tab, setTab] = useState(() => tabOf(location.hash));
+  const [hash, setHash] = useState(location.hash);
+  const tab = tabOf(hash);
+  const about = hash === "#/about";
   const [language, setLanguage] = useState<Language>(() => load("language", pick(navigator.languages), isLanguage));
   const { tag, words } = languages[language];
 
   useLayoutEffect(() => {
     document.documentElement.lang = tag;
-    document.title = `SiviDivi · ${words.title}`;
-  }, [language]);
+    document.title = about ? words.aboutTitle : `SiviDivi · ${words.title}`;
+  }, [language, about]);
   useEffect(() => {
-    const follow = () => setTab(tabOf(location.hash));
+    const follow = () => setHash(location.hash);
     addEventListener("hashchange", follow);
     return () => removeEventListener("hashchange", follow);
   }, []);
+
+  // Another page starts at its heading.
+  const shown = useRef(about);
+  useLayoutEffect(() => {
+    if (shown.current === about) return;
+    shown.current = about;
+    scrollTo(0, 0);
+    document.querySelector<HTMLElement>("main h1")!.focus({ preventScroll: true });
+  }, [about]);
 
   return (
     <>
@@ -55,19 +66,7 @@ export function App() {
           </select>
         </label>
       </header>
-      <main class="table">
-        <div class="still" aria-hidden="true">
-          <div class="arrangement">
-            <div class="pouch" />
-            {opening.map((slip) => <div class="hero-piece"><Slip {...slip} /></div>)}
-          </div>
-          <div class="oats" />
-        </div>
-        <section class="welcome">
-          <h1>{words.title}</h1>
-          <p>{words.opening}</p>
-        </section>
-      </main>
+      <Runes about={about} words={words} tag={tag} texts={runeTexts[language]} />
       {ready.length > 1 && (
         <nav aria-label={words.tabs}>
           {ready.map(({ id, word }) => <a href={`#/${id}`} aria-current={id === tab ? "page" : undefined}>{words[word]}</a>)}

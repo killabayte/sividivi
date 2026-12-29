@@ -2,9 +2,9 @@
 
 Three old ways of asking a question, laid out as real objects on one table: **runes**, **biorhythms** and the **Book of Changes**. A free website for fun and rest.
 
-> **Sivi** from Sivilla, the Sibyl who foretold in the ancient world, and **Divi** from divination. The page is titled Divination, Віщування or Прорицания, after the chosen language.
+> **Sivi** from Sivilla, the Sibyl who foretold in the ancient world, and **Divi** from divination. Depending on the selected language, the page is titled Divination, Віщування or Прорицания.
 
-**Status: the table is set, the first draw comes for New Year.** The runes come first, then the biorhythms, then the Book of Changes. The site: <https://killabayte.github.io/sividivi/>.
+**Status: the rune of the day is open, with a picture for the family chat.** The runes come first, then the biorhythms, then the Book of Changes. The site: <https://killabayte.github.io/sividivi/>.
 
 - **Close to the sources.** Yarrow stalks are counted the way Zhu Xi describes it, scattered lots follow Tacitus, and what is a modern custom is labelled as one.
 - **Easy for the person.** One gesture, one well-written text. All the counting stays under the hood.
