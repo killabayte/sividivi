@@ -7,6 +7,8 @@ import uk from "../src/runes/uk.json" with { type: "json" };
 import { tabs } from "../src/tabs.ts";
 
 const texts: Record<string, Record<Rune, Text>> = { en, uk, cis };
+/** They retell an old story or borrow its beginning. The others are our own, and the site says so. */
+const borrowed: string[] = ["ansuz", "raido", "perthro", "sowilo", "tiwaz", "ehwaz", "mannaz"];
 const longest = { name: 14, sign: 36, legend: 530, past: 125, now: 125, ahead: 125, origin: 155, source: 62 };
 
 test("the 24 runes stand in the order of the Elder Futhark, the blank one is the last", () => {
@@ -26,8 +28,7 @@ test("every rune has complete texts of a readable length in every language of th
       for (const [field, limit] of Object.entries(longest) as [keyof Text, number][]) {
         const where = `${language}: ${rune}.${field}`;
         assert.ok(words[field].length <= limit, where);
-        // Whose legend it is, every language says alike.
-        if (field === "source") assert.equal(!words.source, !cis[rune as Rune].source, where);
+        if (field === "source") assert.equal(Boolean(words.source.trim()), borrowed.includes(rune), where);
         else assert.ok(words[field].trim(), where);
       }
     }

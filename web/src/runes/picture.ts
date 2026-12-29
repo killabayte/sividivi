@@ -211,9 +211,9 @@ export async function day({ kind, name, sign, legend, closing, glyph, cut, date,
     c.font = font(size, serif, "italic");
     last = wrap(c, closing, width);
     height = (tale.length + last.length) * size * 1.21 + 24;
-    if (height <= 640) break;
+    if (height <= 640 || size === 36) break;
     size -= 1;
-  } while (size > 36);
+  } while (true);
   const top = 1218 - height;
   const board = Math.min(344, (top - 330) / 1.55);
   const center = (top - 48) / 2;

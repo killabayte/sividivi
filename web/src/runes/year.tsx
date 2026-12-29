@@ -4,6 +4,7 @@ import { Slip } from "../slip.tsx";
 import { load, save } from "../store.ts";
 import { Cloth, seats, tilt, useArrival } from "./cloth.tsx";
 import { shuffle } from "./draw.ts";
+import { Origin } from "./origin.tsx";
 import { year as draw } from "./picture.ts";
 import { ids, runes, type Rune, type Text } from "./runes.ts";
 import { address, Share, usePicture } from "./share.tsx";
@@ -137,7 +138,7 @@ export function Year({ year, words, tag, texts }: Saying) {
 
   if (step === "person")
     return (
-      <Person key={people.length} guest={last!} kind={fill(words.yearRune)} text={texts[last!.rune]} from={from}>
+      <Person key={people.length} guest={last!} kind={fill(words.yearRune)} text={texts[last!.rune]} words={words} from={from}>
         {people.length < most && <button class="primary" onClick={next}>{words.next}</button>}
         <button class={people.length < most ? "secondary" : "primary"} onClick={finish}>{words.finish}</button>
       </Person>
@@ -171,8 +172,8 @@ function Claimed({ people, texts }: { people: Guest[]; texts: Record<Rune, Text>
   );
 }
 
-function Person({ guest, kind, text, from, children }: {
-  guest: Guest; kind: string; text: Text; from?: DOMRect | null; children: preact.ComponentChildren;
+function Person({ guest, kind, text, words, from, children }: {
+  guest: Guest; kind: string; text: Text; words: Words; from?: DOMRect | null; children: preact.ComponentChildren;
 }) {
   const { heading, specimen, fresh } = useArrival(from);
   return (
@@ -191,6 +192,7 @@ function Person({ guest, kind, text, from, children }: {
       <article>
         <p>{text.legend}</p>
         <p class="closing">{text.ahead}</p>
+        <Origin text={text} words={words} />
       </article>
       <div class="actions pair">{children}</div>
     </main>

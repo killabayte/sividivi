@@ -32,6 +32,10 @@ test("four people draw with one phone over midnight, and the names leave it only
   await page.goto("./");
   await page.getByRole("link", { name: "New Year’s table" }).click();
   await turn(page, "Olena");
+  await expect(page.locator("details p").first()).toBeHidden();
+  await page.getByText("Name and use").click();
+  await expect(page.locator("details p")).toHaveCount(2);
+  for (const text of await page.locator("details p").all()) await expect(text).toBeVisible();
   await button(page, "Next person").click();
   await turn(page, "Marko");
   await page.clock.fastForward("00:20:00");

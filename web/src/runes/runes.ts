@@ -1,7 +1,7 @@
 type Sign = { sign: string; glyph: string };
 
 /**
- * The 24 runes of the Elder Futhark in their old order, and the blank one, which is known only since 1982. `sign` is the
+ * The 24 runes of the Elder Futhark in their old order, and the blank one, popularised by a book of 1982. `sign` is the
  * character of Unicode, `glyph` our own strokes on a slip of 110 by 160. The words are in the files beside.
  */
 export const runes = {
