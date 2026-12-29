@@ -32,7 +32,7 @@ const written = (day: string, tag: string) =>
 type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text> };
 
 /** The rune of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
-export function Runes({ day, look, season, about, words, tag, texts }: Saying & { look: () => void; season: boolean; about: boolean }) {
+export function Runes({ day, look, about, words, tag, texts }: Saying & { look: () => void; about: boolean }) {
   const [kept, setKept] = useState(recall);
   const [cloth, setCloth] = useState<{ friend: boolean; bag: Rune[] }>();
   const [guest, setGuest] = useState<Drawn>();
@@ -103,18 +103,16 @@ export function Runes({ day, look, season, about, words, tag, texts }: Saying & 
     return (
       <Reading key="mine" title={words.day} until={words.until} drawn={mine} text={texts[mine.rune]} from={from} {...{ day, words, tag }}>
         <button class="secondary" onClick={() => cast(true)}>{words.pass}</button>
-        {season && <a class="secondary" href="#/year">{words.table}</a>}
       </Reading>
     );
   return (
-    <main class={season ? "table season" : "table"}>
-      <Still season={season} />
+    <main class="table">
+      <Still />
       <section class="welcome">
         <h1 tabIndex={-1}>{words.title}</h1>
         <p>{words.opening}</p>
         <div class="choices">
-          <button class="primary" onClick={() => cast(false)}>{season ? words.day : words.cast}</button>
-          {season && <a class="secondary" href="#/year">{words.table}</a>}
+          <button class="primary" onClick={() => cast(false)}>{words.cast}</button>
           <a class="quiet" href="#/about">{words.about}</a>
         </div>
       </section>

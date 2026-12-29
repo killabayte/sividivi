@@ -7,16 +7,15 @@ const opening = [
   { rune: "ansuz", piece: "quartz", turn: 8 },
 ] as const;
 
-/** The still life of the first page. The holidays bring a mandarin, and before a draw the finds lie face down. */
-export function Still({ season, backs }: { season: boolean; backs?: boolean }) {
+/** The still life of the first page. */
+export function Still() {
   return (
     <div class="still" aria-hidden="true">
       <div class="arrangement">
         <div class="pouch" />
-        {opening.map(({ rune, ...find }) => <div class="hero-piece"><Stone {...find} rune={backs ? undefined : rune} /></div>)}
+        {opening.map((find) => <div class="hero-piece"><Stone {...find} /></div>)}
       </div>
       <div class="oats" />
-      {season && <div class="fruit" />}
     </div>
   );
 }

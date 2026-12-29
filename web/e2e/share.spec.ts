@@ -50,7 +50,6 @@ async function draw(page: Page, stone: number) {
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  // An ordinary day: from 31 December to 14 January the table looks different.
   await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
 });
 

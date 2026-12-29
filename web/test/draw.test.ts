@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { below, newYear, shuffle, today } from "../src/runes/draw.ts";
+import { below, shuffle, today } from "../src/runes/draw.ts";
 import { runes } from "../src/runes/runes.ts";
 
 test("25,000 casts repeat no rune and put each one everywhere equally often", () => {
@@ -24,9 +24,4 @@ test("numbers past the last full run are thrown away", () => {
 test("the day changes at midnight of the device", () => {
   assert.equal(today(new Date(2026, 11, 31, 23, 59, 59)), "2026-12-31");
   assert.equal(today(new Date(2027, 0, 1)), "2027-01-01");
-});
-
-test("the New Year table stands from 31 December to 14 January, midnight between the years included", () => {
-  for (const day of ["2026-12-31", "2027-01-01", "2027-01-14"]) assert.equal(newYear(day), 2027, day);
-  for (const day of ["2026-12-30", "2027-01-15", "2027-06-01"]) assert.equal(newYear(day), undefined, day);
 });

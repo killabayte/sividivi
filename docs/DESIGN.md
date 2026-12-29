@@ -12,7 +12,7 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 2. **The oracle answers once.** There is no "again" button after a reading. Hexagram 4 says that the first question is answered and the repeated one is not, and Tacitus reports that after a "no" the lots were not asked about the same matter again that day. From a reading the person can open each rune in the library, share the reading, or pass the phone to a friend.
 3. **Honest and still magical.** One sentence in About says that this is a game with old signs. Each custom is marked "from the sources" or "modern custom". Our own sentences to the person hint and never instruct: what may come is always a "perhaps", and nobody is advised about health, death or money. Quotations and translations of the sources stand apart from them, name their source and keep the language of the original, also when it speaks of wealth, illness or lawsuits.
 4. **Play first.** Everything works without an account. An account is free and carries saved readings and settings to other devices.
-5. **Private by construction.** The host receives the ordinary requests for the site. Readings, settings and birth dates of guests stay in the browser. After sign-in, settings and the readings which the person saves or imports go to our server. Birth dates, friends' draws and names at the New Year table are never part of an account. Sharing makes a picture on the device and hands it to the place the person chooses. There is no field for the question: it stays in the head. No analytics, no third-party requests, no AI service.
+5. **Private by construction.** The host receives the ordinary requests for the site. Readings, settings and birth dates of guests stay in the browser. After sign-in, settings and the readings which the person saves or imports go to our server. Birth dates and friends' draws are never part of an account. Sharing makes a picture on the device and hands it to the place the person chooses. There is no field for the question: it stays in the head. No analytics, no third-party requests, no AI service.
 
 ## 2. Runes
 
@@ -23,7 +23,6 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 | Rune of the day | What is now. It stays the same until local midnight | Modern custom |
 | Three runes | What was / What is / What may come | Scattered lots and three picks are in Tacitus, *Germania* 10. He does not call the marks runes. The positions are modern |
 | Two runes | What is / What may come | Our own |
-| The New Year table | From 31 December to 14 January. The phone goes round, everybody types a name and touches one stone, no rune repeats. The end is one picture with everybody's rune of the year | Our own |
 
 **The draw.** 25 finds from a shore, 19 stones, five pieces of wood and one of antler, fall face down on the cloth, and no two are alike. The person touches one, two or three, each turns over. The browser shuffles once when they fall (`crypto.getRandomValues`, Fisher-Yates with rejection sampling). The stone you touch is the stone you get, and it stays the same stone after the turn. The carving is a layer of its own that goes on any find, so no back gives a rune away. Only the blank rune changes its stone: it turns into Odin's, a dark pebble with a hole, after the Stone of Odin that stood at Stenness in Orkney until 1814. Themes and animation never change a draw.
 
@@ -110,7 +109,7 @@ One issue, one pull request each. The issues hold the details.
 
 | Milestone | Issues | What a person can do after it |
 | --- | --- | --- |
-| **1. New Year: runes for everybody** (31 December 2026) | shell and publishing; rune drawings and daily texts; rune of the day and a friend's turn; sharing and a short About; the New Year table | Open a public address on a phone, draw, and send the picture to the family chat |
+| **1. New Year: runes for everybody** (31 December 2026) | shell and publishing; rune drawings and daily texts; rune of the day and a friend's turn; sharing and a short About | Open a public address on a phone, draw, and send the picture to the family chat |
 | **2. Runes complete** | own domain; library; three runes; two runes; themes Hearth, Frost and Grove with sound; further languages | Ask a question, read about every rune, choose a theme |
 | **3. Biorhythms** (14 January 2027, Old New Year) | engine, chart and Plotter; the cat; round days and a friend; Phosphor, LCD-75 and sound | Drag the paper through their life and send the cat |
 | **4. Accounts** | server, registration and sessions; recovery, export and deletion; readings on every device; production server and backup | Sign in for free and find the saved readings on another device |
