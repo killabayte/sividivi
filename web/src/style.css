@@ -110,6 +110,52 @@ h1:focus { outline: none; }
   top: 10px; right: -5px; width: min(26vw, 164px); aspect-ratio: 466/700; background-image: url(art/oats.avif); transform: rotate(-3deg);
   filter: drop-shadow(2px 3px 1.5px rgba(var(--shade), .28));
 }
+
+/* New Year's Eve at home. The daylight is gone, a candle stands on the right and warms the cloth around it. */
+.candlelight, .eve {
+  --u: min(1px, 100vw / 390);
+  --glow: #fff0bde0, #ffe0a0c4 70px, #fdcb7c96 112px, #f3b9695c 185px, #e5b1702b 290px, transparent 420px;
+}
+/* The cloth is darker now, so the lighter inks are darker too. */
+#app:has(> .candlelight) { --muted: #494036; --accent: #7a2b17; }
+.candlelight {
+  --flame: calc(100% - 29 * var(--u)) calc(var(--mast-h) + 77 * var(--u));
+  background:
+    radial-gradient(circle at var(--flame), var(--glow)),
+    radial-gradient(130% 330px at 50% calc(var(--mast-h) + 150px), #c0905540, transparent),
+    linear-gradient(#d6ab6f24, #d6ab6f24),
+    var(--light);
+}
+.eve { position: absolute; inset: 0; pointer-events: none; }
+.eve i { position: absolute; background: center / contain no-repeat var(--art); }
+.eve .candle {
+  --art: url(art/new-year/candle.avif); aspect-ratio: 622/640;
+  filter: drop-shadow(1px 2px 2px rgba(var(--shade), .4)) drop-shadow(4px 6px 7px rgba(var(--shade), .2));
+}
+.eve .mandarin {
+  --art: url(art/new-year/mandarin.avif); aspect-ratio: 520/423;
+  filter: drop-shadow(1px 2px 2px rgba(var(--shade), .45)) drop-shadow(5px 7px 8px rgba(var(--shade), .35));
+}
+.eve .spruce {
+  --art: url(art/new-year/spruce.avif); aspect-ratio: 760/753;
+  filter: drop-shadow(1px 1px 1px rgba(var(--shade), .3)) drop-shadow(4px 5px 4px rgba(var(--shade), .28));
+}
+/* The candle takes the place of the oats. */
+.oats:has(+ .eve) { display: none; }
+.still .candle { right: calc(-38 * var(--u)); top: calc(8 * var(--u)); width: calc(134 * var(--u)); }
+.still .mandarin { left: calc(-42 * var(--u)); bottom: calc(20 * var(--u)); width: calc(134 * var(--u)); }
+.still .spruce { left: calc(-32 * var(--u)); bottom: calc(-20 * var(--u)); width: calc(164 * var(--u)); transform: rotate(-120deg); }
+/* The reading may stand lower on the page, so the glow goes with its candle. */
+#app:has(> .reading) .candlelight { --flame: -999px 0; }
+.reading-head { position: relative; }
+.reading .eve { z-index: -1; }
+.reading .eve::before {
+  content: ""; position: absolute; width: 840px; height: 840px; transform: translate(50%, -50%); background: radial-gradient(circle, var(--glow));
+  right: calc(29 * var(--u) - var(--side)); top: calc(77 * var(--u));
+}
+.reading .candle { right: calc(-38 * var(--u) - var(--side)); top: calc(8 * var(--u)); width: calc(134 * var(--u)); }
+.reading .mandarin { left: calc(-46 * var(--u) - var(--side)); top: calc(76 * var(--u)); width: calc(142 * var(--u)); }
+.reading .spruce { left: calc(-62 * var(--u) - var(--side)); top: calc(74 * var(--u)); width: calc(162 * var(--u)); transform: rotate(-104deg); }
 .welcome { padding: 8px var(--side) clamp(20px, 7svh, 72px); }
 .welcome h1 { font-size: clamp(38px, 11.6vw, 54px); }
 .welcome p { margin-top: 10px; max-width: 21em; font: 400 20px/1.42 var(--serif); color: var(--muted); text-wrap: pretty; }
@@ -228,6 +274,7 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .reading .kind { grid-area: 1 / 2; align-self: end; }
   .reading h1 { grid-area: 2 / 2; margin-top: 3px; font-size: 36px; }
   .reading .sign { grid-area: 3 / 2; align-self: start; }
+  .reading .eve > i { display: none; }
   article { margin-top: 9px; padding-top: 11px; font-size: 17px; line-height: 1.33; }
   article .closing { margin-top: 10px; font-size: 19px; line-height: 1.22; }
   details { margin-top: 6px; }
@@ -237,6 +284,18 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .about section { margin-top: 15px; }
   .about p { font-size: 17px; line-height: 1.37; }
   .about h2 { font-size: 16px; }
+}
+
+/* On a low screen the stones need the cloth for themselves. */
+@media (max-height: 600px), (min-width: 600px) and (max-width: 899px) and (max-height: 899px) {
+  .still .mandarin, .still .spruce { display: none; }
+}
+
+/* A tablet has more cloth for the candle. */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 900px) {
+  .candlelight, .eve { --u: 1.4px; }
+  .reading .mandarin { top: 58px; }
+  .reading .spruce { top: 50px; }
 }
 
 /* A tall tablet: the still life grows with the cloth. */
@@ -254,6 +313,15 @@ nav [aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0
   .arrangement { width: min(59vw, max(614px, (100svh - 202px) * 1.24), 1080px); transform: translate(-2%, -53%); }
   .oats { position: fixed; top: auto; bottom: 4svh; width: min(10vw, 170px); }
   .welcome { padding: 0 var(--side) 8svh 3vw; }
+  .eve, .candlelight { --candle: min(190px, 21svh); }
+  #app:has(> .table) .candlelight { --flame: calc(54.5% - 60px + var(--candle) * .08) calc(var(--mast-h) - 40px + var(--candle) / 2); }
+  .still .candle { right: calc(60px - var(--candle) * .58); top: -40px; width: var(--candle); }
+  .still .mandarin { left: 10px; bottom: 34px; width: min(196px, 22svh); }
+  .still .spruce { left: 46px; bottom: -26px; width: min(246px, 27.5svh); }
+  .reading .candle { right: -207px; top: 10px; width: 190px; }
+  .reading .eve::before { right: -112px; top: 108px; }
+  .reading .mandarin { left: -198px; top: 72px; width: 190px; }
+  .reading .spruce { left: -196px; top: 62px; width: 224px; }
   .welcome h1 { font-size: clamp(52px, 5vw, 76px); }
   .welcome p { margin-top: 18px; font-size: 24px; }
   .choices { max-width: 460px; margin-top: 34px; }

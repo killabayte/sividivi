@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { About } from "../about.tsx";
 import type { Words } from "../language.ts";
 import { load, save } from "../store.ts";
+import { Candle } from "./candle.tsx";
 import { Cloth, tilt, useArrival } from "./cloth.tsx";
 import { shuffle, today } from "./draw.ts";
 import { day as draw } from "./picture.ts";
@@ -90,7 +91,7 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
   if (mine) return <Reading drawn={mine} text={texts[mine.rune]} {...{ from, day, words, tag }} />;
   return (
     <main class="table">
-      <Still />
+      <Still day={day} />
       <section class="welcome">
         <h1 tabIndex={-1}>{words.title}</h1>
         <p>{words.opening}</p>
@@ -120,6 +121,7 @@ function Reading({ drawn: { rune, piece }, text, day, words, tag, from }: {
         <div class="specimen" ref={specimen}><Stone piece={piece} rune={rune} turn={tilt} /></div>
         <h1 ref={heading} tabIndex={-1} aria-describedby="kind">{text.name}</h1>
         <p class="sign">{text.sign}</p>
+        <Candle day={day} />
       </div>
       <article>
         <p>{text.legend}</p>
