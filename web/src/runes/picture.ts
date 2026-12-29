@@ -7,7 +7,7 @@ import { cuts, scratches, splinters } from "../slip.tsx";
 
 /** The words of one rune for the picture, and the strokes and the cut of its slip. */
 export type Card = {
-  kind: string; name: string; sign: string; line: string; question: string;
+  kind: string; name: string; sign: string; legend: string; closing: string;
   glyph: string; cut: number; date: string; address: string;
 };
 
@@ -192,9 +192,9 @@ const file = (c: Brush) =>
 
 // Both pictures are drawn on the device. Nothing leaves it before the person chooses where to.
 
-/** One rune and what it says about the day. */
-export async function day({ kind, name, sign, line, question, glyph, cut, date, address }: Card): Promise<Blob> {
-  const words = [kind, name, sign, line, question, date, address].join(" ");
+/** One rune, its legend and what it says about now. */
+export async function day({ kind, name, sign, legend, closing, glyph, cut, date, address }: Card): Promise<Blob> {
+  const words = [kind, name, sign, legend, closing, date, address].join(" ");
   const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => letters(face, words));
   const [{ threads, knot, stalks, still, wood }] = await Promise.all([objects(pouch), ...faces]);
   const c = linen(threads);
@@ -202,33 +202,33 @@ export async function day({ kind, name, sign, line, question, glyph, cut, date, 
   c.drawImage(stalks, 814, 65, 285, 475);
   label(c, kind, mid, 95, font(46, sans, 500), muted, 530);
 
-  // Let a longer reading borrow space from the wood before reducing the type.
+  // A longer legend takes its space from the slip before the type gets smaller.
   const width = 938;
-  let size = 61, body: string[], thought: string[], height: number;
+  let size = 50, tale: string[], last: string[], height: number;
   do {
     c.font = font(size);
-    body = wrap(c, line, width);
+    tale = wrap(c, legend, width);
     c.font = font(size, serif, "italic");
-    thought = wrap(c, question, width);
-    height = (body.length + thought.length) * size * 1.19 + 27;
-    if (height <= 486) break;
+    last = wrap(c, closing, width);
+    height = (tale.length + last.length) * size * 1.21 + 24;
+    if (height <= 640) break;
     size -= 1;
-  } while (size > 38);
-  const top = 1208 - height;
-  const board = Math.min(344, (top - 371) / 1.55);
-  const center = (top - 68) / 2;
+  } while (size > 36);
+  const top = 1218 - height;
+  const board = Math.min(344, (top - 330) / 1.55);
+  const center = (top - 48) / 2;
   slip(c, wood, { glyph, cut }, mid, center, board, -6);
-  label(c, name, mid, top - 102, font(112, serif, 500), ink, 900);
-  label(c, sign, mid, top - 35, font(46, sans, 600), accent, 932);
+  label(c, name, mid, top - 92, font(100, serif, 500), ink, 900);
+  label(c, sign, mid, top - 31, font(44, sans, 600), accent, 932);
   let y = top + size * 0.85;
-  for (const row of body) {
+  for (const row of tale) {
     label(c, row, mid, y, font(size), ink, width);
-    y += size * 1.19;
+    y += size * 1.21;
   }
-  y += 27;
-  for (const row of thought) {
+  y += 24;
+  for (const row of last) {
     label(c, row, mid, y, font(size, serif, "italic"), accent, width);
-    y += size * 1.19;
+    y += size * 1.21;
   }
   footer(c, knot, address, date);
   return file(c);

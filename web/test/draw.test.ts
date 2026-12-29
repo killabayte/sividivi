@@ -3,12 +3,12 @@ import { test } from "node:test";
 import { below, newYear, shuffle, today } from "../src/runes/draw.ts";
 import { runes } from "../src/runes/runes.ts";
 
-test("24,000 casts repeat no rune and put each one everywhere equally often", () => {
+test("25,000 casts repeat no rune and put each one everywhere equally often", () => {
   const ids = Object.keys(runes);
   const seen = ids.map(() => new Map(ids.map((id) => [id, 0])));
-  for (let i = 0; i < 24_000; i++) {
+  for (let i = 0; i < 25_000; i++) {
     const bag = shuffle(ids);
-    assert.equal(new Set(bag).size, 24);
+    assert.equal(new Set(bag).size, 25);
     bag.forEach((id, place) => seen[place]!.set(id, seen[place]!.get(id)! + 1));
   }
   // 1,000 are expected. 20% off is more than six standard deviations: a fair draw fails here less than once in a million runs.

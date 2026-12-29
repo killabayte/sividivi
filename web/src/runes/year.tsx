@@ -188,7 +188,10 @@ function Person({ guest, kind, text, from, children }: {
         <h2 id="rune">{text.name}</h2>
         <p class="sign">{text.sign}</p>
       </div>
-      <article><p>{text.essence}</p></article>
+      <article>
+        <p>{text.legend}</p>
+        <p class="closing">{text.ahead}</p>
+      </article>
       <div class="actions pair">{children}</div>
     </main>
   );

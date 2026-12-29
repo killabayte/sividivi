@@ -8,6 +8,7 @@ import { shuffle, today } from "./draw.ts";
 import { day as draw } from "./picture.ts";
 import { ids, runes, type Rune, type Text } from "./runes.ts";
 import { address, Share, usePicture } from "./share.tsx";
+import { Origin } from "./origin.tsx";
 import { Still } from "./still.tsx";
 
 type Kept = { day: string; rune: Rune };
@@ -124,7 +125,7 @@ function Reading({ title, until, rune, text, day, words, tag, from, children }: 
   // Nothing moves any more when the picture is drawn, so it cannot hold up a motion.
   const picture = usePicture(`SiviDivi-${rune}.jpg`, fresh ? undefined : `${day} ${rune} ${tag}`, () =>
     draw({
-      kind: words.day, name: text.name, sign: text.sign, line: text.day, question: text.question,
+      kind: words.day, name: text.name, sign: text.sign, legend: text.legend, closing: text.now,
       glyph: runes[rune].glyph, cut: ids.indexOf(rune), date: written(day, tag), address,
     }));
   return (
@@ -136,10 +137,9 @@ function Reading({ title, until, rune, text, day, words, tag, from, children }: 
         <p class="sign">{text.sign}</p>
       </div>
       <article>
-        <p>{text.essence}</p>
-        <p>{text.day}</p>
-        <h2>{words.question}</h2>
-        <p class="thought">{text.question}</p>
+        <p>{text.legend}</p>
+        <p class="closing">{text.now}</p>
+        <Origin text={text} words={words} />
       </article>
       <div class="actions">
         <Share picture={picture} words={words}>{children}</Share>

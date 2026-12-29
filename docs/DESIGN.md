@@ -10,38 +10,28 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 
 1. **One gesture, one answer.** A reading takes about thirty seconds. The rest is for the curious.
 2. **The oracle answers once.** There is no "again" button after a reading. Hexagram 4 says that the first question is answered and the repeated one is not, and Tacitus reports that after a "no" the lots were not asked about the same matter again that day. From a reading the person can open each rune in the library, share the reading, or pass the phone to a friend.
-3. **Honest and still magical.** One sentence in About says that this is a game with old signs. Each custom is marked "from the sources" or "modern custom". Our interpretations, questions, bridges and plain-words explanations never say "you will" and never predict or advise on health, death or money. Quotations and translations of the sources stand apart from them, name their source and keep the language of the original, also when it speaks of wealth, illness or lawsuits.
+3. **Honest and still magical.** One sentence in About says that this is a game with old signs. Each custom is marked "from the sources" or "modern custom". Our own sentences to the person hint and never instruct: what may come is always a "perhaps", and nobody is advised about health, death or money. Quotations and translations of the sources stand apart from them, name their source and keep the language of the original, also when it speaks of wealth, illness or lawsuits.
 4. **Play first.** Everything works without an account. An account is free and carries saved readings and settings to other devices.
 5. **Private by construction.** The host receives the ordinary requests for the site. Readings, settings and birth dates of guests stay in the browser. After sign-in, settings and the readings which the person saves or imports go to our server. Birth dates, friends' draws and names at the New Year table are never part of an account. Sharing makes a picture on the device and hands it to the place the person chooses. There is no field for the question: it stays in the head. No analytics, no third-party requests, no AI service.
 
 ## 2. Runes
 
-24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us. No blank rune (made popular by a book in 1982) and no reversed meanings (modern). Each text carries a light and a shadow side. Uncertain names and meanings, for example Perthro, are marked as uncertain.
+24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. No reversed meanings (modern). Uncertain names and meanings, for example Perthro, are marked as uncertain.
 
 | Mode | Positions | Label |
 | --- | --- | --- |
-| Rune of the day | What deserves attention today. It stays the same until local midnight | Modern custom |
-| Three runes: a question | Root / Now / The way on | Scattered lots and three picks are in Tacitus, *Germania* 10. He does not call the marks runes. The positions are modern |
-| Two runes: a choice | If I do / If I do not. Each side says what that path is like, never which one to take | Our own |
+| Rune of the day | What is now. It stays the same until local midnight | Modern custom |
+| Three runes | What was / What is / What may come | Scattered lots and three picks are in Tacitus, *Germania* 10. He does not call the marks runes. The positions are modern |
+| Two runes | What is / What may come | Our own |
 | The New Year table | From 31 December to 14 January. The phone goes round, everybody types a name and touches one slip, no rune repeats. The end is one picture with everybody's rune of the year | Our own |
 
-**The draw.** 24 wooden slips fall face down on the cloth. The person touches one, two or three, each turns over. The browser shuffles once when the slips fall (`crypto.getRandomValues`, Fisher-Yates with rejection sampling). The slip you touch is the slip you get. Themes and animation never change a draw.
+**The draw.** 25 wooden slips fall face down on the cloth. The person touches one, two or three, each turns over. The browser shuffles once when the slips fall (`crypto.getRandomValues`, Fisher-Yates with rejection sampling). The slip you touch is the slip you get. Themes and animation never change a draw.
 
 **A friend's turn** starts a separate draw which is not stored and never touches the owner's rune of the day.
 
-**The reading without AI.** Every rune has a text for each position, a line of a rune poem in the original with our rendering and its source (later evidence for the names and images of related runes, not instructions for divination and no proof of our spreads), one question to take along, and one of five motifs:
+**The reading.** The texts are written in advance, no AI service answers the person. Every rune has one legend of about seventy words, always about somebody else: it is strange, it takes a turn and it does not explain itself. Some legends retell a saga or the Edda, the others are ours. Then one sentence turns to the person, and only here the reading says "you". There are three such sentences for each rune, for what was, what is and what may come, and the place of the rune in the draw chooses one. The sense of the rune is in the legend and in the sentence, so no reading needs an explanation, a question or advice. Behind "Name and use" stand the meaning of the name, one fact about the old use of the rune, and the source of the legend or the words that it is our own.
 
-| Motif | Runes |
-| --- | --- |
-| Hold | Fehu, Gebo, Wunjo, Perthro, Mannaz, Othala |
-| Road | Raido, Ehwaz, Laguz, Tiwaz |
-| Weather | Thurisaz, Hagalaz, Naudiz, Isa, Algiz |
-| Growth | Uruz, Jera, Eihwaz, Berkana, Ingwaz |
-| Light | Ansuz, Kenaz, Sowilo, Dagaz |
-
-25 written bridges, one for each ordered pair of motifs, join neighbouring positions into one text. A bridge has fewer than twenty words and names both motifs in plain words. Weather to Road: "Weather is not something you answer. A road is."
-
-**The library.** All 24 runes can be opened and read. A note "Why three" may tell about the Norns and says that no source ties them to this draw.
+**The library.** All 25 runes can be opened and read. A note "Why three" may tell about the Norns and says that no source ties them to this draw.
 
 ## 3. Biorhythms
 
@@ -121,7 +111,7 @@ One issue, one pull request each. The issues hold the details.
 | Milestone | Issues | What a person can do after it |
 | --- | --- | --- |
 | **1. New Year: runes for everybody** (31 December 2026) | shell and publishing; rune drawings and daily texts; rune of the day and a friend's turn; sharing and a short About; the New Year table | Open a public address on a phone, draw, and send the picture to the family chat |
-| **2. Runes complete** | own domain; library, poems and position texts; three runes; two runes; themes Hearth, Frost and Grove with sound; further languages | Ask a question, read about every rune, choose a theme |
+| **2. Runes complete** | own domain; library; three runes; two runes; themes Hearth, Frost and Grove with sound; further languages | Ask a question, read about every rune, choose a theme |
 | **3. Biorhythms** (14 January 2027, Old New Year) | engine, chart and Plotter; the cat; round days and a friend; Phosphor, LCD-75 and sound | Drag the paper through their life and send the cat |
 | **4. Accounts** | server, registration and sessions; recovery, export and deletion; readings on every device; production server and backup | Sign in for free and find the saved readings on another device |
 | **5. Book of Changes** (6 February 2027, Chinese New Year) | engine; glossary and hexagrams 1 to 8; the other 56 in four parts; coins and Ink; library, saving and sharing; stalks; two more themes; more languages | Consult the book the way Zhu Xi describes it |
@@ -134,7 +124,9 @@ Three advisers (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon) proposed indepen
 
 | Question | Decision | Against |
 | --- | --- | --- |
-| Meaning of two runes | If I do / If I do not, with the rule that no side is recommended | Astra: it hands a decision over to chance. Her version: What I gain / What it costs |
+| Meaning of two runes | The owner: what is and what may come, no advice | The council had proposed If I do / If I do not |
+| Texts of the runes | The owner: a legend about somebody else and one sentence to the person | The council had proposed interpretations with a question to take along |
+| The blank rune | The owner: it belongs to the set | The council had left it out as modern |
 | LCD-75 as a theme | Stays, judged again when it is drawn | Neon: three instruments are too cold for a holiday |
 | Great Images in the Book of Changes | Later | Neon: they are the clearest pictures in the book |
 | Languages of the first release | The owner: three from the start, in the order English, Ukrainian, СНГ | Fable: two languages on day one. Astra and Neon: one language first |

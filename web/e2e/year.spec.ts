@@ -44,11 +44,11 @@ test("four people draw with one phone over midnight, and the names leave it only
   await button(page, "Next person").click();
   await page.getByLabel("Your name").fill("Adam");
   await button(page, "Choose a rune").click();
-  await expect(page.locator(".cast")).toHaveCount(21);
+  await expect(page.locator(".cast")).toHaveCount(22);
   await expect(page.locator(".claimed figcaption")).toHaveText(["Olena", "Marko", "Sofia"]);
-  await button(page, "Rune 21").click();
+  await button(page, "Rune 22").click();
   await button(page, "Finish").click();
-  await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: \w+, Marko: \w+, Sofia: \w+, Adam: \w+$/);
+  await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+, Sofia: [\w ]+, Adam: [\w ]+$/);
   await button(page, "Share the picture").click();
   // What is shared is the very file that the page shows.
   expect(await page.evaluate(() => {
@@ -123,7 +123,7 @@ test("two tabs never give one rune twice, and after the holidays there is no tab
   // Marko keeps the turn, with the slips that are left.
   await other.bringToFront();
   await expect(other.locator(".claimed figcaption")).toHaveText(["Olena"]);
-  await expect(other.locator(".cast")).toHaveCount(23);
+  await expect(other.locator(".cast")).toHaveCount(24);
   await other.getByRole("button", { name: "Rune 5", exact: true }).click();
   await expect(heading(other)).toHaveText("Marko");
   const { people } = (await kept(other))!;
@@ -133,7 +133,7 @@ test("two tabs never give one rune twice, and after the holidays there is no tab
   await page.bringToFront();
   await button(page, "Finish").click();
   const picture = page.locator(".print img");
-  await expect(picture).toHaveAttribute("alt", /^Olena: \w+, Marko: \w+$/);
+  await expect(picture).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+$/);
   const runes = await picture.getAttribute("alt");
   await page.reload();
   await expect(picture).toHaveAttribute("alt", runes!);
@@ -175,12 +175,12 @@ test("a browser that keeps nothing still seats a company", async ({ page }) => {
     if (name === "Olena") await button(page, "Next person").click();
   }
   await button(page, "Finish").click();
-  await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: \w+, Marko: \w+$/);
+  await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+$/);
   // The rune of the day is another page. The company is still there after it.
   await page.getByRole("link", { name: "Rune of the day" }).click();
   await expect(button(page, "Rune of the day")).toBeVisible();
   await page.goBack();
-  await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: \w+, Marko: \w+$/);
+  await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: [\w ]+, Marko: [\w ]+$/);
 });
 
 test("a table that is there before the page loads tells the host nothing either", async ({ browser, baseURL }) => {

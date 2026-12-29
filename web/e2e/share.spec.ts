@@ -226,7 +226,7 @@ test("a slip that was turning when About came has turned, for the owner and for 
   // An untouched cloth waits for its choice.
   await page.goBack();
   await page.goForward();
-  await expect(page.locator(".cast")).toHaveCount(24);
+  await expect(page.locator(".cast")).toHaveCount(25);
   await interrupted(8);
   await reads(page, "Hagalaz");
   await second(page).click();

@@ -1,170 +1,252 @@
 {
   "fehu": {
     "name": "Fehu",
-    "sign": "Cattle, wealth",
-    "essence": "Wealth on four legs. You can count it, give it away or watch it wander off. In one poem wealth brings comfort. In another it sets a family quarrelling.",
-    "day": "Look at what you already have plenty of. Share some, even if it is only bread or good news.",
-    "question": "What do you have that is a pleasure to share?"
+    "sign": "Wealth, plenty",
+    "legend": "On the poorest farm by the fjord lived a widow called Gudrun. One day a grey cow came to her gate out of the fog, dripping wet, with seaweed on its horns. Gudrun let it into the barn. Ten years later her grey herd was the largest on the coast. And on foggy evenings a voice out at sea called the cows by names Gudrun had never given them. The cows raised their heads, listened, and stayed with her.",
+    "past": "So it was with you: one day real wealth came into your life, and it stayed.",
+    "now": "So it is with you now: plenty comes to the gate by itself, and stays.",
+    "ahead": "Perhaps plenty is already looking for the way to your house, and will come from where no one expects it.",
+    "origin": "Fehu means ‘cattle’. In those days cows were money: you were as rich as the herd in your yard.",
+    "source": ""
   },
   "uruz": {
     "name": "Uruz",
-    "sign": "Aurochs, strength",
-    "essence": "The aurochs, a wild ox with great horns. Strength like this cannot be bought or borrowed, only recognised and given a direction. Left idle, it breaks fences.",
-    "day": "A day for one big thing. Put your shoulder to it and let the small ones wait at the gate.",
-    "question": "What is worth your strength right now?"
+    "sign": "Wild strength",
+    "legend": "Hunters caught a wild bull, an aurochs, and brought it to the village. It would not eat, and it let no one near. They chained it to a boulder that twenty men could not move. In the morning there was no bull and no boulder. A deep furrow ran across the field, through the stream and up the slope, to the top of the mountain. There stood the boulder, the broken chain beside it. Even forty men could not bring it down again.",
+    "past": "Once a wild strength rose in you too, and it moved what everyone thought would never move.",
+    "now": "A strength is rising in your life too, one that can’t be held back, and the boulder has already shifted.",
+    "ahead": "Perhaps you too will soon feel such strength in yourself that the old chain snaps on its own.",
+    "origin": "Uruz means ‘aurochs’, the wild ox. Caesar wrote that it was a little smaller than an elephant, strong and fast, and could not be tamed even as a calf.",
+    "source": ""
   },
   "thurisaz": {
     "name": "Thurisaz",
-    "sign": "Giant, thorn",
-    "essence": "A giant in the northern poems, a sharp thorn in the English one. It guards and it wounds with the same point. Nobody argues with a thorn: you walk around it or put gloves on.",
-    "day": "Something is prickly today. Before you grab it, find your gloves: a pause, a joke or a second opinion.",
-    "question": "Where would it help to stop before you get scratched?"
+    "sign": "Giant, thorn, dangerous barrier",
+    "legend": "A wall of thorns had closed the mountain pass. People said a giant had grown it, and no one got through without a scratch. Gunnhild went all the same: her daughter was waiting on the other side. The thorns tore her cloak, and the longest one left a deep scratch on her palm. Then a huge head rose above them. The giant looked at her hand and silently parted the branches with two fingers. The scratch never faded. And whenever Gunnhild raised that palm, the thorns drew apart by themselves.",
+    "past": "You too carry a scratch from a barrier you once got through, and the thorns have known you ever since.",
+    "now": "A wall of thorns stands before you too: there is no way through without a scratch, but the branches are already stirring.",
+    "ahead": "Perhaps a giant will rise up ahead of you, and he will be the one who parts the branches.",
+    "origin": "Thurisaz means ‘thurs’, an evil giant. In England the same rune was called ‘thorn’: you can’t take hold of it without getting hurt.",
+    "source": ""
   },
   "ansuz": {
     "name": "Ansuz",
-    "sign": "God, word",
-    "essence": "Odin in the Icelandic poem, a mouth in the English one. Words make peace, teach and comfort. They’re also remarkably good at spreading gossip.",
-    "day": "A day for the conversation you’ve been putting off. Say it simply, then let the other person finish.",
-    "question": "Which words have been waiting for their moment?"
+    "sign": "Message, word, inspiration",
+    "legend": "Every night the shepherd Hallbjörn slept on the burial mound of a great poet. He wanted to make a song about him, but only the beginning came: ‘Here lies a poet.’ One night he dreamed that the mound opened. A tall man came out, touched his tongue, spoke some verses and went back in. Hallbjörn opened his eyes just in time to see the man’s back. He remembered the verses to the last word, and before long he was a great poet himself.",
+    "past": "Someone once said an important word to you too, and it guides you to this day.",
+    "now": "So it is with you now: the right words are coming by themselves, as if someone above had whispered them.",
+    "ahead": "Perhaps a message is already on its way to you, one you will remember to the last word.",
+    "origin": "Ansuz means ‘god’, and above all that god is Odin. People believed that the gift of poetry had come to them from him.",
+    "source": "Based on The Tale of Thorleif, the Earl’s Poet"
   },
   "raido": {
     "name": "Raido",
-    "sign": "Riding, road",
-    "essence": "The Old English rune poem pokes fun at armchair riders. A long road feels quite different from the saddle.",
-    "day": "Think of somewhere you’ve been meaning to go. Start by finding your other shoe.",
-    "question": "Where could you get to if you didn’t hurry?"
+    "sign": "Path, road, movement",
+    "legend": "In the winter of 1208 a rider came to a smith in the south of Norway to have his horse shod. ‘Where did you sleep last night?’ asked the smith. The stranger told him, and the smith did not believe it: that valley was many days away. The shoes came out huge, the biggest he had ever made, yet they fitted the horse. ‘Have you heard of Odin?’ asked the stranger, already in the saddle. ‘Now you have seen him.’ The horse leapt a fence twice the height of a man. The gate was still locked.",
+    "past": "So it was with you: a road once opened where there had been nothing but locked gates.",
+    "now": "So it is with you now: the road is calling, and no fence will hold you.",
+    "ahead": "Perhaps a road will soon open for you too, to a place that today everyone calls out of reach.",
+    "origin": "Raido means ‘riding’, on horseback. Distances were measured in days on the road, and it was a rider who brought news from far-off lands.",
+    "source": "Based on The Saga of Ingi Bardsson"
   },
   "kenaz": {
     "name": "Kenaz",
-    "sign": "Torch",
-    "essence": "A torch in the English poem, a painful sore in the northern ones. Fire held in the hand: it lights the way for whoever carries it and burns whoever stops paying attention.",
-    "day": "Shine a light into one dark corner: a drawer, a letter, an old riddle.",
-    "question": "What can you see now that there is more light?"
+    "sign": "Torch, light, craft",
+    "legend": "For three winters Thord the woodcarver worked at night, by the light of one torch, and showed his board to no one. When it was carried out into the sun, there was nothing on it, just smooth wood. People laughed. That evening someone held a torch to the board. The whole village appeared on it: yards, boats, faces, every wrinkle. The torch was taken away, and it all vanished. Only in one carved window a light burned on for a long time. It was Thord’s window.",
+    "past": "A fire was once lit in your life too, and it showed you what daylight had not.",
+    "now": "So it is with you now: a flame has been brought close, and out of the smooth wood comes what was there all along.",
+    "ahead": "Perhaps one torch will soon be enough for everyone to see what your hands can do.",
+    "origin": "The name Kenaz is disputed. In the Old English rune poem it is a torch, known to everyone by its pale, bright flame.",
+    "source": ""
   },
   "gebo": {
     "name": "Gebo",
-    "sign": "Gift",
-    "essence": "A gift that ties two people together. An old northern verse says that a gift always looks for a return. So give lightly, and only what you can let go.",
-    "day": "Give something small for no reason. And if somebody gives you something, just say thank you.",
-    "question": "Whose gift do you still remember?"
+    "sign": "Gift for gift, bond",
+    "legend": "Every autumn Bjarni left a jug of milk on a flat stone in the mountains, as his father had done. In the morning the jug was empty, and beside it lay mittens: a pair for him, a pair for his wife. Who knitted them, the family never asked. In the tenth year there were three pairs, and the third was tiny. In spring a daughter was born to Bjarni. That autumn he took two jugs to the stone, one big, one very small. In the morning both were empty.",
+    "past": "Someone once answered your gift with a gift too, and that bond has held to this day.",
+    "now": "So it is with you now: this is a time of gifts, and an answer to yours is already being made.",
+    "ahead": "Perhaps a gift will soon be waiting on your stone too, and it will turn out to be just your size.",
+    "origin": "Gebo means ‘gift’. A present bound two people for a long time, and the old poem Hávamál says that a gift looks for a return.",
+    "source": ""
   },
   "wunjo": {
     "name": "Wunjo",
-    "sign": "Joy",
-    "essence": "The joy of someone who knows little trouble and has a roof overhead. It is quiet, it lives at home, and it fades when you boast about it.",
-    "day": "If you spot a bit of joy the size of a coin, pick it up. That’s what pockets are for.",
-    "question": "What has made you glad lately?"
+    "sign": "Joy, harmony",
+    "legend": "At a wedding in a mountain valley the old fiddler played until midnight. Then he put his fiddle in its case, laid his head on it and fell asleep. But the music did not stop. The guests laughed and danced together until dawn, even those who had not spoken to each other for years. In the morning the whole valley was humming a new tune, as if it had always known it. They woke the fiddler and opened the case. The strings were still hot.",
+    "past": "There was a joy in your life too that played all by itself, and you still remember its tune.",
+    "now": "So it is with you now: this is a time of joy, the music is playing, and your own people are near.",
+    "ahead": "Perhaps a joy will soon come to you too, so great that the strings won’t have time to cool before morning.",
+    "origin": "Wunjo means ‘joy’. In the Old English rune poem it is known to those who have little sorrow and a strong house.",
+    "source": ""
   },
   "hagalaz": {
     "name": "Hagalaz",
-    "sign": "Hail",
-    "essence": "Hail, the whitest of grains. It drops from the sky, drums on the roof, and then it melts and turns into water.",
-    "day": "If hail has hit your plans, don’t mend everything at once. Let it melt and see what’s still standing.",
-    "question": "What stays when the bad weather passes?"
+    "sign": "Hail, sudden change",
+    "legend": "No one could understand why Björn was building a ship with thirty oars on the shore of a tiny lake. Between the lake and the sea stood a ridge of black rock. On the shortest night of the year, hail came crashing down on the rocks. Until morning it struck the same spot, over and over. Salt water burst in through the gap, and the very first tide lifted Björn’s ship.",
+    "past": "A sudden change has already opened a way for you where there was none before.",
+    "now": "This is a time of great change, and what has been holding you back is already cracking.",
+    "ahead": "A sudden change may, with a single blow, sweep away the barrier that stands in your path.",
+    "origin": "Hagalaz means ‘hail’. Old poems about the runes called it the whitest and the coldest of grains.",
+    "source": ""
   },
   "naudiz": {
     "name": "Naudiz",
-    "sign": "Need",
-    "essence": "Need presses on the chest, says the English poem, yet it helps those who listen to it in time. It takes away the extra and teaches you to make fire with two dry sticks.",
-    "day": "Set the wish list aside for a minute. You may already have what you need.",
-    "question": "What could you easily do without?"
+    "sign": "Need that teaches",
+    "legend": "One winter snow buried the farm to the roof, and Asgerd was left alone. The fire went out, and the flint was lost. Need made her rub wood on wood, though she had never seen it done. The first day nothing came of it, nor the second. On the third her palms were raw and bleeding, and smoke rose from under them. In spring they dug her out, and the fire was burning. She never needed a flint again. Asgerd had only to rub her hands, and smoke rose from her palms.",
+    "past": "Need once taught you something too, and now your hands know it by themselves.",
+    "now": "This is a time of need in your life too: no fire to be seen yet, but there is already smoke under your palms.",
+    "ahead": "Perhaps need lies ahead, but it will teach you what no one else could have shown you.",
+    "origin": "Naudiz means ‘need’. In times of great trouble every hearth in the village was put out and a new fire was made, slowly, by rubbing wood on wood.",
+    "source": ""
   },
   "isa": {
     "name": "Isa",
-    "sign": "Ice",
-    "essence": "Frost lays a floor across the river. It gleams like glass and sparkles like a jewel. Beautiful work. Very slippery.",
-    "day": "There’s room for a pause between ‘Could you?’ and ‘Of course.’",
-    "question": "Where would it help simply to stand still?"
+    "sign": "Ice, stillness",
+    "legend": "The waterfall at Foss farm roared day and night. In November it froze in an instant, and everything went quiet. People came out to look. The ice was smooth and clear, and in it, right at the top, hung a salmon, caught in mid-leap. All winter people came from distant farms and stood before it without a word. In April the ice broke. And the salmon finished its leap and went on up the river.",
+    "past": "There was a time in your life too that stood still as ice, and then the leap was finished after all.",
+    "now": "This is a time of ice in your life too: everything has stopped in mid-leap, but the leap has not been called off.",
+    "ahead": "Perhaps a pause lies ahead, smooth and quiet as ice, where what you have begun simply waits for spring.",
+    "origin": "Isa means ‘ice’. The Norwegian rune poem calls it a broad bridge, and says that a blind man must be led across.",
+    "source": ""
   },
   "jera": {
     "name": "Jera",
-    "sign": "Year, harvest",
-    "essence": "A good year, when the earth gives its fruit to rich and poor alike. It cannot be hurried: what is sown in spring is cut in autumn.",
-    "day": "Before you sow anything new, take another look at what you left to ripen.",
-    "question": "What is ripe, and what still needs time?"
+    "sign": "Year, harvest, all in good time",
+    "legend": "One spring morning Hakon sowed his field and set off to walk around it. At the first corner snow was still melting. At the second the rye was up to his knees. At the third it stood ripe, and he walked through it, parting the ears. At the fourth the first snow was falling. He was back at the gate, he thought, within the hour. His wife said he had been gone a year. In his hand was a sickle, and the barn was full to the roof.",
+    "past": "You too once walked your circle to the end, and that year’s harvest feeds you to this day.",
+    "now": "So it is with you now: the circle has closed, it is harvest time, and the barn is no longer empty.",
+    "ahead": "Perhaps there is only one corner of the field between you and your harvest, and the rye there is already ripe.",
+    "origin": "Jera means ‘year’. In the North one word served for both year and harvest: a good year was a year that fed you.",
+    "source": ""
   },
   "eihwaz": {
     "name": "Eihwaz",
-    "sign": "Yew",
-    "essence": "The yew, a tree with rough bark, firm in the earth, a keeper of fire. It is green in winter too. Bows were made of it, and its needles are poisonous.",
-    "day": "If the day feels rough as bark, go back to your roots. A familiar task, an old friend, a cup of tea.",
-    "question": "What has helped you to stand firm before?"
+    "sign": "Yew, endurance",
+    "legend": "Halfdan was told to guard the pass until his relief came. Then the war ended, and he was forgotten. Travellers saw him a year later, and ten years later, in the same place. After a hundred years a new king found his name in the old lists and sent men. On the pass stood a yew, green in the snow, with a spear grown into its trunk. ‘Your relief is here,’ said the eldest. And the spear fell at his feet.",
+    "past": "You too once held out where no relief ever came, and that endurance has stayed in you.",
+    "now": "This is a time of endurance in your life too: there is snow all around, but the yew stands green.",
+    "ahead": "Perhaps your long endurance will soon hear four simple words too: your relief is here.",
+    "origin": "Eihwaz means ‘yew’. It is green all year round, it lives for more than a thousand years, and very strong bows were made of it.",
+    "source": ""
   },
   "perthro": {
     "name": "Perthro",
-    "sign": "Mystery, play",
-    "essence": "Nobody knows for sure what the name means. The English poem gives us warriors making merry in a beer hall. Dice rattling in a cup? That’s a guess.",
-    "day": "Not everything needs solving today. Leave one small thing to chance and see how it lands.",
-    "question": "What doesn’t have to be decided in advance?"
+    "sign": "Mystery, chance, fate",
+    "legend": "Two kings threw dice for some land on an island: whoever threw higher would have it. The King of Sweden threw two sixes and said there was nothing higher. Olaf of Norway threw, and he had two sixes too. The Swede threw again, and again it was two sixes. Then Olaf threw once more. One die showed a six. The other split in two, and the halves showed a six and a one. That made thirteen.",
+    "past": "So it was with you: fate once threw the dice in your life, and up came what no one expected.",
+    "now": "So it is with you now: this is a time of mystery, and the dice are thrown but still rolling.",
+    "ahead": "Perhaps fate has kept a number for you too, one that no dice can show.",
+    "origin": "No one knows for certain what the name Perthro means. One guess is a cup from which dice were thrown.",
+    "source": "Based on Saint Olaf’s Saga in Heimskringla"
   },
   "algiz": {
     "name": "Algiz",
-    "sign": "Sedge, protection",
-    "essence": "The name is disputed. In the English poem it is a tough sedge in the marsh that cuts the hand of anyone who grabs it. Protection without malice: just leave it alone.",
-    "day": "Today you can say no and explain nothing. Sedge does not make excuses.",
-    "question": "Who can you say no to without rehearsing it first?"
+    "sign": "Divine protection",
+    "legend": "Six fishermen were coming home to their island in a storm. Lightning flashed, and the helmsman saw seven in the boat. The seventh sat at the oars and rowed, and suddenly the boat ran smoothly, as if on a lake. Six stepped ashore. But in the boat lay one oar too many, of a white wood that does not grow on the island. They hung it in the house, over the door. And every time a storm rose at sea, the oar grew wet.",
+    "past": "So it was with you: there was a storm in your life when an unseen divine protector rowed beside you.",
+    "now": "So it is with you now: a divine protector has sat down, unseen, at the oars beside you.",
+    "ahead": "Perhaps a great journey lies ahead of you, and a divine protector has already taken up an oar.",
+    "origin": "Algiz is linked with the elk, and the sign looks like its antlers. On an old Swedish amulet it is carved three times in a row.",
+    "source": ""
   },
   "sowilo": {
     "name": "Sowilo",
-    "sign": "Sun",
-    "essence": "The sun, the hope of sailors until their ship brings them to land. It melts the ice and shines for everybody at once, so nobody can keep it for themselves.",
-    "day": "Give the sun ten minutes of your day. A seat by the window counts.",
-    "question": "Where do you find warmth?"
+    "sign": "Sun, victory, clear aim",
+    "legend": "A farmer’s son said he knew where the sun was in any weather. The king decided to test him, and waited for a blizzard. The snow came so thick that there was no sky to be seen. The young man went out into the yard and pointed at once into the white. Then the king took out a clear stone that catches the sun even through cloud, and moved it above his head. It flashed exactly where the hand was pointing. And the young man was standing with his eyes closed.",
+    "past": "You too had a day without a gleam of light, and still you knew where the sun was.",
+    "now": "The sun stands high over your life too, even if snow is hiding it today.",
+    "ahead": "Perhaps the sun will soon come out exactly where you have been pointing all this time.",
+    "origin": "Sowilo means ‘sun’. Sailors steered by it, and the Old English rune poem calls it the hope of seafarers.",
+    "source": "Based on The Tale of Raudulf"
   },
   "tiwaz": {
     "name": "Tiwaz",
-    "sign": "Týr, loyalty",
-    "essence": "In the old story Týr gave his hand as a pledge and lost it. In the English poem a guiding star holds its course above the night mist and never fails.",
-    "day": "Choose one direction and stick to it. One promise kept is worth three new ones.",
-    "question": "Which promise do you most want to keep?"
+    "sign": "Oath, honour, justice",
+    "legend": "The wolf Fenrir could break any chain. So the gods brought a ribbon, soft as silk, woven from the sound of a cat’s footsteps, the roots of a mountain and the breath of a fish. The wolf sensed a trick and said, ‘Let one of you put a hand in my mouth, to show that all is fair.’ The gods looked at one another. Only Tyr held out his hand. The ribbon drew tight, and the harder the wolf struggled, the tighter it held. Then everyone laughed except Tyr: he had lost his hand.",
+    "past": "You too once kept a promise that cost you dearly, and much still rests on it.",
+    "now": "This is a time of honour in your life too: one word, once given, is stronger than any chain.",
+    "ahead": "Perhaps justice will soon be on your side, thin as a ribbon and stronger than iron.",
+    "origin": "Tiwaz bears the name of the god Tyr. In an old poem a valkyrie teaches a hero: carve victory runes on your sword and name Tyr twice.",
+    "source": "Based on the Prose Edda"
   },
   "berkana": {
     "name": "Berkana",
-    "sign": "Birch",
-    "essence": "The birch has the greenest leaves. In the English poem it bears no fruit, yet sends up shoots without seed. One careless step can flatten them.",
-    "day": "A young shoot needs a little water. The whole bucket might be overdoing it.",
-    "question": "Which young shoot is asking for care?"
+    "sign": "Birch, birth, growth",
+    "legend": "Eirik the carpenter made a cradle from birch boards that had dried under the roof for twenty years. His three children grew up in it. When the youngest could walk, they went to put the cradle away and saw leaves on it. They set it outside on the grass. A year later it could not be moved: it had put down roots. Now a birch stands there, taller than the house. And on the stillest evenings, when there is no wind, it sways slowly, as if someone were asleep in it.",
+    "past": "In your life too, what looked like dry wood once put out leaves and took root.",
+    "now": "Something new is taking root in your life too, and soon there will be no moving it.",
+    "ahead": "Perhaps something will soon turn green that everyone had given up on.",
+    "origin": "Berkana means ‘birch’. It is one of the first trees to turn green, and in Sweden people still decorate the house with its young branches.",
+    "source": ""
   },
   "ehwaz": {
     "name": "Ehwaz",
-    "sign": "Horse",
-    "essence": "The horse, a rider’s joy and a comfort to the restless. Two move as one while they trust each other. Jerk the reins, and both stand still.",
-    "day": "Find somebody you walk in step with. Even a dull road is shorter for two.",
-    "question": "Who slows down when you fall behind?"
+    "sign": "Horse and rider, trust",
+    "legend": "Gunnar rode out to win a bride, but a wall of fire stood around her house. His horse went as far as the flames and stopped. His friend Sigurd gave him his own horse, Grani. Grani would not take a step. Then, by magic, the friends exchanged faces: Sigurd got into the saddle, but he looked like Gunnar. Grani walked straight into the fire, and the flames sank. Everyone there saw Gunnar. Only the horse knew who was on his back.",
+    "past": "A true ally once went through fire with you too, and that has stayed with you for good.",
+    "now": "There is a true ally in your life too, one who would know you behind any face.",
+    "ahead": "Perhaps someone will soon come up to you too who knows you from the first step and won’t back away.",
+    "origin": "Ehwaz means ‘horse’. Tacitus writes that the Germanic peoples kept white horses and learned the will of the gods from their neighing.",
+    "source": "Based on The Saga of the Volsungs"
   },
   "mannaz": {
     "name": "Mannaz",
-    "sign": "Human",
-    "essence": "The Icelandic poem says we delight in each other. The English one says we all let someone down sooner or later. Both have a point.",
-    "day": "Call somebody for no reason. Just to hear their voice.",
-    "question": "Whose laugh can you hear in your own?"
+    "sign": "A person among people",
+    "legend": "By the road across an empty field stood two wooden people, old and grey. No one knew who had put them there. The first snow was falling. A traveller threw his cloak around one, put his hat on the other and walked on. A year later the field was empty, and in the next village lived a new husband and wife. Ordinary people, said the neighbours, only they don’t remember where they came from. They let the traveller in to their fire. On a nail by the door hung his cloak.",
+    "past": "Your warmth, too, once made someone a person among people, and you never found out.",
+    "now": "So it is with you now: this is a time of people, and those who seemed wooden are coming alive beside you.",
+    "ahead": "Perhaps a door will soon open for you, and the people behind it already think of you as one of their own.",
+    "origin": "Mannaz means ‘human being’. The Icelandic rune poem says it simply: man is the joy of man.",
+    "source": "The beginning is from Hávamál, the rest is our own invention"
   },
   "laguz": {
     "name": "Laguz",
-    "sign": "Water",
-    "essence": "Water without end for those who put out to sea in a rocking boat. It carries and it tosses, and the horse of the sea does not heed the bridle.",
-    "day": "Rest your oars for a moment. See which way you drift.",
-    "question": "Where do you row against the current, and what for?"
+    "sign": "Water, depth, instinct",
+    "legend": "No one knew how deep the forest lake was. Ketil tied a stone to a rope and let it down from his boat. The rope ran out, and there was no bottom. He tied on a second, then a third. Under the water a current pulled at them slowly, though on top the lake lay smooth. At last the rope went slack, and Ketil drew it up. The stone was still there. Only the knot was different, a beautiful one, a knot Ketil had never tied.",
+    "past": "You too once looked deeper than you had meant to, and the deep answered you.",
+    "now": "So it is with you now: this is a time of deep water, all smooth on top, but your instinct already feels the current.",
+    "ahead": "Perhaps the deep will soon answer you too, and your instinct will know that answer before your eyes do.",
+    "origin": "Laguz means ‘water’, ‘lake’. In the North water was a road: it took you where no path could.",
+    "source": ""
   },
   "ingwaz": {
     "name": "Ingwaz",
-    "sign": "Ing, seed",
-    "essence": "Ing, a hero of old: first seen among the East Danes, then gone over the wave with his wagon rolling after him. A seed can be out of sight and already putting down roots.",
-    "day": "Some plans need a little time underground. Don’t dig yours up every hour to see if it’s growing.",
-    "question": "Which plan needs to be given time?"
+    "sign": "Seed, ripening, completion",
+    "legend": "The women of one family wore a little bag around the neck, with a single grain in it. Each mother gave it to her daughter and said two words: ‘Not yet.’ Eight generations went by. The ninth was Unn. One day in May she woke and felt that the bag was warm. She told no one, went out to the field and put the grain in the earth. By autumn a single stalk had grown there, and on it were nine ears.",
+    "past": "There is something in your life too that ripened long in silence and came up on exactly the right day.",
+    "now": "A grain is ripening in you too: it has waited a long time, and it is already warm.",
+    "ahead": "Perhaps one morning you too will wake with the clear feeling that ‘not yet’ is over.",
+    "origin": "Ingwaz bears the name of the god Ing. He is thought to be the same god who was called Freyr in Iceland: he gave the land warmth and harvest.",
+    "source": ""
   },
   "dagaz": {
     "name": "Dagaz",
-    "sign": "Day",
-    "essence": "Day, the light that is sent to everyone: it gladdens rich and poor alike. Dawn comes by itself, but it is possible to sleep through it.",
-    "day": "In daylight, yesterday’s knot is sometimes just a piece of rope. Look at it again.",
-    "question": "What seems simpler in the morning than at night?"
+    "sign": "Day, dawn, breakthrough",
+    "legend": "Every dawn a square of light appeared on the floor of Erlend’s house, as if from a window. But there was no window on that side, only a blank log wall. The family got used to it: the children warmed their feet there, grandmother put her dough there to rise. Forty years went by. Erlend’s grandson found the house dark and cut a window in the wall. Next morning the sun came in and lay down on the floor, exactly where the square of light had lain all those forty years.",
+    "past": "Light once came into your life too, before there was a window for it.",
+    "now": "So it is with you now: dawn has come, and the light is already on the floor, though there is no window yet.",
+    "ahead": "Perhaps a window will soon appear in the blank wall, and the day will come in where it has long been awaited.",
+    "origin": "Dagaz means ‘day’. The Old English rune poem calls it the Creator’s light, a hope and a joy to rich and poor.",
+    "source": ""
   },
   "othala": {
     "name": "Othala",
-    "sign": "Home",
-    "essence": "The family home, dear to everyone who lives there in harmony. Its walls are good to lean on, and its doorstep can be the hardest one to cross.",
-    "day": "Oil a hinge, make soup, clear a shelf. Or simply spend a little time at home.",
-    "question": "What do you carry with you from your first home?"
+    "sign": "Family home, heritage, roots",
+    "legend": "A family was leaving for good, across the sea. From under the threshold of the old house the grandfather took a handful of earth, and on the new shore he laid it under the new threshold. The new house was solid, and nothing in it creaked. Seven years later a granddaughter was growing up there who had never seen the old house. She always stepped over the third floorboard from the door. ‘But it creaks,’ she explained. Her grandfather was silent for a long while. It was in the old house that the third floorboard creaked.",
+    "past": "Your family passed something on to you too, something no one ever taught you, and it is with you still.",
+    "now": "This is a time of home and roots in your life too: the old house remembers you even under a new roof.",
+    "ahead": "Perhaps a handful of earth from home will soon lie under your threshold too, and the house will become truly yours.",
+    "origin": "Othala means ‘ancestral land’: it was received from fathers and passed on to children.",
+    "source": ""
+  },
+  "blank": {
+    "name": "The blank rune",
+    "sign": "The unknown, Odin’s secret",
+    "legend": "One autumn evening a one-eyed old man came to Thorbjörg the fortune-teller and asked her to cast the runes. She took a stone from her pouch: there was no sign on it. She took a second, a third, then tipped out all twenty-four. They lay smooth, as if no blade had ever touched them. ‘Just as I thought,’ said the guest, and left. In the morning the signs were back. Thorbjörg counted the stones, and now there were twenty-five. The last was smooth and warm, as if someone had only just been holding it.",
+    "past": "In your past, too, lies one smooth stone: something no one ever found out, except Odin.",
+    "now": "Your stone, too, is still smooth: Odin is holding it in his palm and has not yet carved the sign.",
+    "ahead": "Perhaps something lies ahead of you that has no sign yet, and not one of the runes will give it away.",
+    "origin": "It is not found on the ancient stones: the blank rune became known from Ralph Blum’s book of 1982. It was given to Odin, who knows what is unwritten.",
+    "source": ""
   }
 }

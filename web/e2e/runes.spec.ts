@@ -14,7 +14,7 @@ test("the slip you touch is the slip you get", async ({ page }) => {
   await page.addInitScript(() => (crypto.getRandomValues = (values) => values));
   await page.goto("./");
   await button(page, "Cast the runes").click();
-  await expect(page.locator(".cast")).toHaveCount(24);
+  await expect(page.locator(".cast")).toHaveCount(25);
   await slip(page, 8).click();
   await expect(page.locator(".front path").first()).toHaveAttribute("d", runes.hagalaz.glyph);
   await expect(page.getByText("Rune of the day")).toBeVisible();
@@ -108,9 +108,9 @@ test("the keyboard draws, and nothing moves for a person who asked for calm", as
 test("calm asked for in the middle of the turn still leads to the reading", async ({ page }) => {
   await page.goto("./");
   await button(page, "Cast the runes").click();
-  await expect(page.locator(".cast:disabled")).toHaveCount(24);
+  await expect(page.locator(".cast:disabled")).toHaveCount(25);
   await slip(page, 6).click();
-  await expect(page.locator(".cast:disabled")).toHaveCount(24);
+  await expect(page.locator(".cast:disabled")).toHaveCount(25);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.getByText("Rune of the day")).toBeVisible();
   await expect(rune(page)).toBeFocused();
@@ -126,7 +126,7 @@ test("slips that have landed and a reading that has come never move again", asyn
   await expect(slip(page, 1)).toBeEnabled();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   expect(await moving()).toBe(0);
-  await expect(page.locator(".cast:enabled")).toHaveCount(24);
+  await expect(page.locator(".cast:enabled")).toHaveCount(25);
   await slip(page, 10).click();
   await expect(page.getByText("Rune of the day")).toBeVisible();
   await expect(page.locator(".fresh")).toHaveCount(0);
