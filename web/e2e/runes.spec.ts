@@ -1,9 +1,20 @@
 import { expect, test, type Page } from "@playwright/test";
+import en from "../src/runes/en.json" with { type: "json" };
 
 const button = (page: Page, name: string) => page.getByRole("button", { name });
 const stone = (page: Page, number: number) => page.getByRole("button", { name: `Rune ${number}`, exact: true });
 const rune = (page: Page) => page.getByRole("heading", { level: 1 });
 const kept = (page: Page) => page.evaluate(() => localStorage.getItem("sividivi:1:runes.day"));
+
+/**
+ * With nothing but ones the first stone keeps the first rune, Fehu, and every stone that can lies upside down. A page that
+ * already has a rune gets nothing but zeros: then every stone would lie upright.
+ */
+const upsideDown = (page: Page) =>
+  page.addInitScript(() => {
+    const one = Number(localStorage.getItem("sividivi:1:runes.day") === null);
+    crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = i % 4 ? 0 : one)), values);
+  });
 
 test.beforeEach(({ page }) => page.clock.setFixedTime(new Date(2026, 10, 15, 12)));
 
@@ -30,6 +41,32 @@ test("the stone you touch is the stone you get", async ({ page }) => {
   }, bare);
   await expect.poll(changed).toBeGreaterThan(0.03);
   expect(await changed()).toBeLessThan(0.3);
+});
+
+test("a rune can fall upside down, and it stays so in every tab", async ({ page, context }) => {
+  const other = await context.newPage();
+  await other.clock.setFixedTime(new Date(2026, 10, 15, 12));
+  await upsideDown(page);
+  // Here every stone would fall upright.
+  await other.addInitScript(() => (crypto.getRandomValues = (values) => values));
+  for (const tab of [page, other]) {
+    await tab.emulateMedia({ reducedMotion: "reduce" });
+    await tab.goto("./");
+    await button(tab, "Cast the runes").click();
+    await expect(stone(tab, 1)).toBeEnabled();
+  }
+  await page.bringToFront();
+  await stone(page, 1).click();
+  await expect(rune(page)).toHaveText("Fehu");
+  expect(JSON.parse((await kept(page))!)).toMatchObject({ rune: "fehu", reversed: true });
+  await other.bringToFront();
+  await stone(other, 3).click();
+  for (const tab of [page, other, page, other]) {
+    await expect(rune(tab)).toHaveText("Fehu");
+    await expect(rune(tab)).toHaveAccessibleDescription("Rune of the day, reversed");
+    await expect(tab.locator(".closing")).toHaveText(en.fehu.reversed.now);
+    await tab.reload();
+  }
 });
 
 test("the rune stays until midnight", async ({ page }) => {

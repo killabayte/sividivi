@@ -2,20 +2,20 @@ import flax from "../art/flax.svg";
 import mark from "../art/mark.svg";
 import oats from "../art/oats.avif";
 import pouch from "../art/pouch.avif";
-import type { Rune } from "./runes.ts";
-import { face, type Piece } from "./stones.ts";
+import type { Drawn } from "./cloth.tsx";
+import { face } from "./stones.ts";
 
 /** The words of one rune for the picture, and the find it is on. */
-export type Card = {
+export type Card = Drawn & {
   kind: string; name: string; sign: string; legend: string; closing: string;
-  rune: Rune; piece: Piece; date: string; address: string;
+  date: string; address: string;
 };
 
 type Brush = CanvasRenderingContext2D;
 type Stops = [number, string][];
 
-// 4:5 stays whole in the chats, and the words are readable in a bubble of 300 pixels.
-const W = 1080, H = 1350, mid = W / 2;
+// 4:5 stays whole in the chats, and the words are readable in a bubble of 300 pixels. A long story makes the picture taller.
+const W = 1080, mid = W / 2;
 const ink = "#29241e", accent = "#88331d", muted = "#574e43";
 const serif = '"Source Serif 4 Variable"', sans = '"Golos Text Variable"';
 const font = (size: number, family = serif, weight: number | string = 400) => `${weight} ${size}px ${family}`;
@@ -38,7 +38,7 @@ function ramp(gradient: CanvasGradient, stops: Stops) {
   return gradient;
 }
 
-function linen(threads: HTMLImageElement): Brush {
+function linen(threads: HTMLImageElement, H: number): Brush {
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -118,9 +118,10 @@ function wrap(c: Brush, text: string, width: number): string[] {
 
 /** The address of the site and the date. */
 function footer(c: Brush, sun: HTMLImageElement, address: string, date: string) {
-  c.drawImage(sun, 66, 1267, 46, 46);
-  label(c, address, 127, 1303, font(40, sans, 500), muted, 560, "left");
-  label(c, date, W - 66, 1303, font(34, sans), muted, 303, "right");
+  const { height } = c.canvas;
+  c.drawImage(sun, 66, height - 83, 46, 46);
+  label(c, address, 127, height - 47, font(40, sans, 500), muted, 560, "left");
+  label(c, date, W - 66, height - 47, font(34, sans), muted, 303, "right");
 }
 
 /**
@@ -134,39 +135,47 @@ const file = (c: Brush) =>
 // The picture is drawn on the device. Nothing leaves it before the person chooses where to.
 
 /** One rune, its legend and what it says about now. */
-export async function day({ kind, name, sign, legend, closing, rune, piece, date, address }: Card): Promise<Blob> {
+export async function day({ kind, name, sign, legend, closing, date, address, ...drawn }: Card): Promise<Blob> {
   const words = [kind, name, sign, legend, closing, date, address].join(" ");
   const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => letters(face, words));
-  const [{ threads, sun, stalks, still }, carved] = await Promise.all([objects(), face(piece, rune), ...faces]);
-  const c = linen(threads);
+  const [{ threads, sun, stalks, still }, carved] = await Promise.all([objects(), face(drawn.piece, drawn), ...faces]);
+
+  const width = 938, gap = 18;
+  const ruler = document.createElement("canvas").getContext("2d")!;
+  const set = (size: number) => {
+    ruler.font = font(size);
+    const tale = legend.split("\n\n").map((part) => wrap(ruler, part, width));
+    ruler.font = font(size, serif, "italic");
+    const last = wrap(ruler, closing, width);
+    return { size, tale, last, height: (tale.flat().length + last.length) * size * 1.21 + (tale.length - 1) * gap + 24 };
+  };
+  // A longer legend takes its space from the stone before the type gets smaller. A whole story makes the picture taller.
+  let text = set(50);
+  while (text.height > 640 && text.size > 36) text = set(text.size - 1);
+  const long = text.height > 640;
+  if (long) text = set(42);
+  const { size, tale, last, height } = text;
+  const H = long ? Math.ceil(height) + 710 : 1350;
+  const top = H - 132 - height;
+
+  const c = linen(threads, H);
   lay(c, still, 12, 236, 640, 4, 180);
   lay(c, stalks, 965, 300, 460, -3, 45);
   label(c, kind, mid, 95, font(46, sans, 500), muted, 530);
-
-  // A longer legend takes its space from the stone before the type gets smaller.
-  const width = 938;
-  let size = 50, tale: string[], last: string[], height: number;
-  do {
-    c.font = font(size);
-    tale = wrap(c, legend, width);
-    c.font = font(size, serif, "italic");
-    last = wrap(c, closing, width);
-    height = (tale.length + last.length) * size * 1.21 + 24;
-    if (height <= 640 || size === 36) break;
-    size -= 1;
-  } while (true);
-  const top = 1218 - height;
   const board = Math.min(344, (top - 330) / 1.55);
   const center = (top - 48) / 2;
   lay(c, carved, mid, center, board * 1.6, -6);
   label(c, name, mid, top - 92, font(100, serif, 500), ink, 900);
   label(c, sign, mid, top - 31, font(44, sans, 600), accent, 932);
   let y = top + size * 0.85;
-  for (const row of tale) {
-    label(c, row, mid, y, font(size), ink, width);
-    y += size * 1.21;
+  for (const part of tale) {
+    for (const row of part) {
+      label(c, row, mid, y, font(size), ink, width);
+      y += size * 1.21;
+    }
+    y += gap;
   }
-  y += 24;
+  y += 24 - gap;
   for (const row of last) {
     label(c, row, mid, y, font(size, serif, "italic"), accent, width);
     y += size * 1.21;

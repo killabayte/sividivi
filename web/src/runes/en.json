@@ -7,7 +7,13 @@
     "now": "So it is with you now: plenty comes to the gate by itself, and stays.",
     "ahead": "Perhaps plenty is already looking for the way to your house, and will come from where no one expects it.",
     "origin": "Fehu means ‘cattle’. In those days cows were money: you were as rich as the herd in your yard.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "Loss, what you saved slips away",
+      "legend": "In his old age Egil grew fond of the sound of falling silver. He would lock himself in the storeroom, throw back the lid of a chest, scoop up a great handful of coins and slowly, slowly open his fingers. The coins themselves he could hardly see any more.\n\nThe King of England had given him two chests of silver forty years before. ‘Take it to your father,’ said the king. ‘And let your kinsmen have a share.’ At first Egil did try to share it out. He would pour a handful for the family, hold it in his palm for a while, and pour it back. So no one ever got a single coin.\n\nOne day, through the wall, Egil heard two of his nephews arguing over who would get the chests. ‘Sharing it out already, are they!’ thought the old man. That same night he loaded both chests on a horse, took them to the stream and buried them in the steep bank.\n\nIn spring, when the stream was in flood, Egil went to visit his treasure, and while he was still halfway there he heard a ringing he knew. The water had washed out the bank, smashed both chests on the rocks and was rolling the English coins down to the sea. ‘Over here!’ shouted Egil. ‘Quick! Take all you can catch!’ When the family came running from the house, there was one more clink, right by the sea, and then another. After that there was only the sound of the sea.",
+      "now": "What you worked hard for is slowly slipping through your fingers: money, time or strength. You hold on tight, and still there is less and less.",
+      "source": "Loosely based on Egil’s Saga"
+    }
   },
   "uruz": {
     "name": "Uruz",
@@ -17,7 +23,13 @@
     "now": "A strength is rising in your life too, one that can’t be held back, and the boulder has already shifted.",
     "ahead": "Perhaps you too will soon feel such strength in yourself that the old chain snaps on its own.",
     "origin": "Uruz means ‘aurochs’, the wild ox. Caesar wrote that it was a little smaller than an elephant, strong and fast, and could not be tamed even as a calf.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "Strength spent in the wrong place",
+      "legend": "At supper Thor, the god of thunder, sat for a long time in front of a full mug. At last he bent down, took a sip from the brim, and only then lifted it, with both hands. That was how much one grey cat had tired him out in a day.\n\nEarlier, as a guest of the king of the giants, Thor had offered to try his strength against anyone. ‘Here,’ said the king, ‘the small boys start by lifting a cat off the floor. This grey one will do.’\n\nLaughing, Thor slid his hand under the cat’s belly. The cat arched its back. Thor straightened up, raised his arm above his head, stood on tiptoe. The cat’s back was up by the ceiling, and all four paws were still on the floor. Thor strained so hard that the boards cracked beneath him. One front paw came up, just barely. Thor let go of the cat. The giants fell about laughing.\n\nIn the morning, seeing his guest off, the king owned up. ‘You gave us such a fright, Thor, when that paw left the floor! It only looked like a cat. It was the serpent that lies coiled round the whole earth. To lift it, you’d have to lift the earth too.’ ‘I heard how frightened you were,’ muttered Thor. ‘Think back,’ said the king. ‘When did we laugh?’ Thor thought back. All the time he was holding up the cat, the hall had been so quiet that you could hear it purr.",
+      "now": "All your strength is going into something you can hardly change. By evening even the simplest task feels too heavy to lift.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "thurisaz": {
     "name": "Thurisaz",
@@ -27,7 +39,13 @@
     "now": "A wall of thorns stands before you too: there is no way through without a scratch, but the branches are already stirring.",
     "ahead": "Perhaps a giant will rise up ahead of you, and he will be the one who parts the branches.",
     "origin": "Thurisaz means ‘thurs’, an evil giant. In England the same rune was called ‘thorn’: you can’t take hold of it without getting hurt.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "Danger near and no protection",
+      "legend": "The house stood in the middle of the forest, and it had no door: one whole side was open, come in who likes. Thor, the god of thunder, came upon it in the dark with two companions. Inside, no hearth, no bench, a soft floor, warm walls. ‘Odd way to build,’ said Thor. ‘Still, it’s a roof.’ And he lay down.\n\nAt midnight the ground shook, and something outside roared. It stopped. It roared again. The other two squeezed into a side room, long and narrow, and Thor sat down at the entrance with his hammer on his knees. ‘Just let it try,’ he said. Nothing tried. The roar rose and fell, steady as surf, and Thor did not sleep a wink.\n\nIn the morning they saw a mountain beside the house. The mountain was breathing. It was a sleeping giant, and his snoring rocked the firs. So that was what had roared all night. As the travellers backed away, he yawned, sat up and felt about in the grass. He found their house, shook some dry leaves and somebody’s bag out of it, and pulled it on to his hand. The side room fitted his thumb.\n\nThe giant looked from the bag to the travellers. ‘So it was you, sleeping in my mitten? You’re lucky. My hand gets cold towards morning, and I usually put it on without looking.’ And he strode off through the forest as if through grass. Thor looked after him, then at his hammer. Until that morning it had seemed big to him.",
+      "now": "You feel uneasy, and with good reason: what you fear is very close now. And the shelter that seemed safe is no protection against it.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "ansuz": {
     "name": "Ansuz",
@@ -37,7 +55,13 @@
     "now": "So it is with you now: the right words are coming by themselves, as if someone above had whispered them.",
     "ahead": "Perhaps a message is already on its way to you, one you will remember to the last word.",
     "origin": "Ansuz means ‘god’, and above all that god is Odin. People believed that the gift of poetry had come to them from him.",
-    "source": "Based on The Tale of Thorleif, the Earl’s Poet"
+    "source": "Based on The Tale of Thorleif, the Earl’s Poet",
+    "reversed": {
+      "sign": "Misunderstanding, a twisted word",
+      "legend": "Gudrun was married far across the sea, to a foreign king. One day, through the wall, she heard him tell his messenger: ‘Ask Gudrun’s brothers to a feast. They won’t go home until they give up their gold.’ That night she carved three words on a piece of wood: ‘Do not come.’ There was no one to send it with but that same messenger. ‘Maybe he can’t read runes,’ thought Gudrun. He could. On the way he scraped off the middle word with his knife.\n\nThe brothers read ‘Do come’ and were delighted: they had not seen their sister for seven years. Only Kostbera, the wife of one of them, held the wood up to the fire that evening. ‘Gudrun always sets her words close,’ she said. ‘Here there’s a gap, and the wood is paler. Something else was here.’ The brothers waved her away: their sister was calling, what was there to look at? In the morning they set sail.\n\nEvery morning Gudrun had gone down to the quay, and she was the first to see their ship. ‘Go back!’ she cried. ‘He won’t let you leave until he has the gold!’ ‘But you carved it yourself: do come!’ ‘I carved: do not come!’ The eldest looked at the pale gap and held out his hand to her. When the king’s men ran on to the quay, the ship was already moving, and Gudrun stood in the stern.\n\nAt home the eldest took a knife, carved ‘not’ in the gap and silently laid the wood in front of Kostbera.",
+      "now": "You keep wondering how someone close to you could say such a thing. They said something else: on its way to you, one small word dropped out.",
+      "source": "Loosely based on Atlamál in the Poetic Edda"
+    }
   },
   "raido": {
     "name": "Raido",
@@ -47,7 +71,13 @@
     "now": "So it is with you now: the road is calling, and no fence will hold you.",
     "ahead": "Perhaps a road will soon open for you too, to a place that today everyone calls out of reach.",
     "origin": "Raido means ‘riding’, on horseback. Distances were measured in days on the road, and it was a rider who brought news from far-off lands.",
-    "source": "Based on The Saga of Ingi Bardsson"
+    "source": "Based on The Saga of Ingi Bardsson",
+    "reversed": {
+      "sign": "Delay, broken plans",
+      "legend": "Thor was walking home from the east, and in the morning he reached a narrow inlet. ‘Home by noon,’ he thought. On the far side a grey-bearded old man sat in a boat, his hat pulled down over one eye. ‘Take me over!’ shouted Thor. ‘There’s herring and porridge in my basket for you!’ ‘No shoes, holes in his shirt,’ the old man called back. ‘I don’t carry tramps.’\n\n‘I’m Thor, son of Odin!’ ‘You can be Odin himself for all I care,’ yawned the old man. Thor threatened, asked nicely, threatened again. They shouted across the water till noon. At last Thor gave in. ‘Is there a way round?’ ‘There is,’ said the boatman gladly. ‘Not far to the stump, not far to the stone, then keep left. You’ll be in time for supper.’\n\nTo the stump was a good hour. By the stone Thor had finished the porridge and called the old man every name he knew. At sunset he turned left, and stopped. On the slope stood a little house, his mother waiting in the doorway. How many years since he had looked in! Always in a hurry, always taking the shorter road. On the table steamed a supper for two.\n\n‘How did you know I’d come?’ ‘Your father was here at dawn,’ she said. ‘He took my boat and told me to lay the table for sunset.’ Thor sat down hard. So he had quarrelled half the day with his own father. ‘Odin himself, for all I care!’ he repeated, and roared with laughter.",
+      "now": "Things are taking longer than you hoped, and the short way seems closed on purpose. But this detour leads to a place you have been meaning to visit for years.",
+      "source": "Loosely based on Hárbarðsljóð in the Poetic Edda"
+    }
   },
   "kenaz": {
     "name": "Kenaz",
@@ -57,7 +87,13 @@
     "now": "So it is with you now: a flame has been brought close, and out of the smooth wood comes what was there all along.",
     "ahead": "Perhaps one torch will soon be enough for everyone to see what your hands can do.",
     "origin": "The name Kenaz is disputed. In the Old English rune poem it is a torch, known to everyone by its pale, bright flame.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "The fire is out, nothing is clear",
+      "legend": "When Gest was born, three seeresses were called to the cradle. The eldest said, ‘He will be a famous singer.’ The second said, ‘Every house will be glad of him.’ The youngest got pushed off the bench in the crush, and she shouted in a temper, ‘He’ll live no longer than this candle burns!’ The eldest blew the candle out at once and gave it to his mother. ‘Hide it, and never light it.’\n\nGest grew up, hid the candle inside his harp and went out into the world. He wandered for a hundred years, two hundred, three hundred, and never grew old. Everywhere they called the singer to the best seat by the hearth, and he sat down by the door, in the dark. What if the wax melted? ‘He sings well enough,’ people said, ‘but there’s no spark.’\n\nOne winter the daughter of the house came and sat beside him. ‘Why are you here in the dark?’ ‘I’m guarding my candle. It’s here, in the harp.’ ‘Does it burn nicely?’ Gest thought about it. ‘I don’t know,’ he admitted. ‘I was in my cradle at the time.’\n\nThe girl ran to the hearth and came back with a burning splinter. ‘Let’s at least have a look at it!’ Gest took out the candle. It was small and yellow, with a little black wick. The flame leaned towards it, and Gest quickly blew. The splinter went out. ‘Now it’s all dark again,’ sighed the girl. ‘I’m used to it,’ said Gest, and felt for the strings.",
+      "now": "You do everything well enough, out of habit, but there’s no spark. What used to light you up has gone out, and it’s hard to make out what lies ahead.",
+      "source": "Loosely based on The Tale of Norna-Gest"
+    }
   },
   "gebo": {
     "name": "Gebo",
@@ -77,7 +113,13 @@
     "now": "So it is with you now: this is a time of joy, the music is playing, and your own people are near.",
     "ahead": "Perhaps a joy will soon come to you too, so great that the strings won’t have time to cool before morning.",
     "origin": "Wunjo means ‘joy’. In the Old English rune poem it is known to those who have little sorrow and a strong house.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "Joy that does not come",
+      "legend": "The mountain giantess Skadi came to the gods in helmet and mail to call them to account: it was their fault that her father was dead. The gods said they were sorry and offered gold. ‘I’ve gold enough of my own,’ said Skadi. ‘Make me laugh, and I’ll make peace.’ And she sat down in the middle of the hall with her helmet on. She was sure she would never laugh again.\n\nThey tried for three evenings. Wise Odin told his best story, and the gods laughed till they cried, while Skadi looked at the wall. Mighty Thor danced until the dishes fell off the shelves. ‘Is that all?’ asked Skadi, and stood up.\n\nJust then Loki, the joker among the gods, burst in backwards. He had tied one end of a rope to a goat’s beard and the other to his own belt. The goat pulled for the yard, Loki pulled for the hall. The goat yelled. Loki yelled louder. ‘What nonsense,’ said Skadi, but she sat down again. The rope snapped, the goat flew out of the door, and Loki flew head over heels into Skadi’s lap and said, ‘Meh-eh.’\n\nThere was a snort from under the helmet. Skadi clapped a hand over her mouth, but Odin had heard. ‘Peace, then?’ ‘Peace,’ she nodded. A promise is a promise. ‘It was funny, wasn’t it?’ asked Loki hopefully. ‘It was funny,’ said Skadi honestly. ‘But I’m no happier.’ Loki was about to make a joke, looked at her, and quietly sat down beside her.",
+      "now": "People around you are joking, and you smile along with them, but your heart isn’t in it. There seem to be reasons for joy, and still it doesn’t come.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "hagalaz": {
     "name": "Hagalaz",
@@ -137,7 +179,13 @@
     "now": "So it is with you now: this is a time of mystery, and the dice are thrown but still rolling.",
     "ahead": "Perhaps fate has kept a number for you too, one that no dice can show.",
     "origin": "No one knows for certain what the name Perthro means. One guess is a cup from which dice were thrown.",
-    "source": "Based on Saint Olaf’s Saga in Heimskringla"
+    "source": "Based on Saint Olaf’s Saga in Heimskringla",
+    "reversed": {
+      "sign": "A secret out, an unlucky draw",
+      "legend": "On a shelf in the house of the giant Vafthrudnir stood a silver cup that no one had ever drunk from. ‘Ask me something I don’t know, and the cup is yours,’ the giant used to say.\n\nOne evening an old man in a broad-brimmed hat knocked at the door. ‘Come for the cup?’ said the giant, delighted, and pushed the bench closer to the fire for his guest. ‘But mind: whatever you ask, you must know the answer yourself!’\n\n‘Where does the wind come from?’ the old man began. ‘At the very edge of the sky sits a giant in the shape of an eagle. He beats a wing, and the sail fills on your boat.’ ‘And why is the grass wet in the morning, even when there’s been no rain?’ ‘That’s Night, riding by. Foam drips from her horse’s bit.’ And so they sat until dawn. ‘Well, one last question,’ said the old man. ‘What did the god Odin whisper in his son’s ear when he said goodbye to him before the burial?’\n\nVafthrudnir looked at the old man, stood up, took the cup down from the shelf and filled it with mead. ‘No one knows that but the one who whispered it. And you, by our agreement, know. Drink, Odin.’\n\n‘So I’d already lost when I was moving the bench for you?’ sighed the giant. ‘You had your last question even then?’ ‘I had it before I left home,’ said the god.",
+      "now": "You keep thinking about what you could have done differently. Now the details are coming out, and it turns out you had almost no chance from the start.",
+      "source": "Loosely based on Vafþrúðnismál in the Poetic Edda"
+    }
   },
   "algiz": {
     "name": "Algiz",
@@ -147,7 +195,13 @@
     "now": "So it is with you now: a divine protector has sat down, unseen, at the oars beside you.",
     "ahead": "Perhaps a great journey lies ahead of you, and a divine protector has already taken up an oar.",
     "origin": "Algiz is linked with the elk, and the sign looks like its antlers. On an old Swedish amulet it is carved three times in a row.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "A gap in the guard, hidden danger",
+      "legend": "On an old oak to the west of the gods’ house grew a shoot of mistletoe, a thin one, with two leaves. That year it had plenty to listen to. Baldr, son of the goddess Frigg, had dreamed of trouble, and his mother went out into the world to get a promise from everything on earth: do not touch my boy.\n\nFire promised at once. Water thought it over until evening. Iron grumbled, the stones said nothing for three days, and then they agreed too. The beasts promised, and the birds, and every last snake. The trees came at the end. The shoot heard its own oak give its word, and even the moss on the oak, and got its own word ready.\n\nFrigg came up, lifted her face to it and smiled. ‘And who would you ever hurt? You’re too little for promises.’ And she went home barefoot: she had worn out her shoes back at the stones.\n\nThat evening the gods started a game. Now that nothing could harm Baldr, they stood him in the middle of the yard and threw at him whatever came to hand: stones, spears, axes. The stones swerved, the axes lay down at his feet like dogs. Baldr laughed. Frigg watched from the porch, and for the first time in a year her hands lay idle. Behind the house the mistletoe swayed on its oak. It never did say its ‘I promise’: no one had asked. It alone, in all the world, had promised nothing to anyone.",
+      "now": "You have guarded what you love most against everything big and fierce, and at last you breathe out. One gap is left: a small thing you took for harmless.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "sowilo": {
     "name": "Sowilo",
@@ -167,7 +221,13 @@
     "now": "This is a time of honour in your life too: one word, once given, is stronger than any chain.",
     "ahead": "Perhaps justice will soon be on your side, thin as a ribbon and stronger than iron.",
     "origin": "Tiwaz bears the name of the god Tyr. In an old poem a valkyrie teaches a hero: carve victory runes on your sword and name Tyr twice.",
-    "source": "Based on the Prose Edda"
+    "source": "Based on the Prose Edda",
+    "reversed": {
+      "sign": "Injustice, an empty promise",
+      "legend": "Say ‘Nice buckle!’ in front of Brokk the dwarf, and he won’t even look. ‘My brother could make a better one,’ he’ll say. Even if it was his brother who made it.\n\nOne day the god Loki showed Brokk a ship. It had room for all the gods and their horses, yet you could fold it up like a handkerchief and tuck it inside your shirt. ‘My brother…’ ‘I’ll stake my head on it,’ Loki broke in. ‘Your brother can’t make anything better than this!’ ‘Done!’\n\nAll night Brokk worked the bellows and his brother worked the iron. In the morning they brought a hammer for the gods to judge. Thor, the god of thunder, tried it out by flinging it over the mountain. Before he could lower his arm, the hammer was back in his palm. ‘Brokk wins!’ said the gods with one voice.\n\nLoki took off his cap and bowed his head. ‘It’s yours, Brokk, take it. Only don’t touch the neck. We never agreed on the neck.’ Brokk looked round at the gods, and they could only spread their hands. ‘True, no one said a word about the neck.’ While Brokk was working out how to take the head without touching the neck, Loki put his cap back on and left.\n\nEver since, when a customer at the forge said, ‘I give you my word,’ Brokk would hold out a palm black with soot and say, ‘Give me a deposit.’",
+      "now": "You have kept your side of the bargain. Now they explain to you that the very thing you did it for was never promised.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "berkana": {
     "name": "Berkana",
@@ -177,7 +237,13 @@
     "now": "Something new is taking root in your life too, and its roots are already growing strong.",
     "ahead": "Perhaps something will soon turn green that everyone had given up on.",
     "origin": "Berkana means ‘birch’. It is one of the first trees to turn green, and in Sweden people still decorate the house with its young branches.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "Trouble at home, nothing moves",
+      "legend": "Every morning Idunn went round the gods with a basket of apples. Whoever ate one did not grow old. They had long been used to it: one held out a palm without turning round, another munched on the run, and Odin, the father of the gods, muttered without looking up, ‘Put it there.’\n\nOne morning no basket came. ‘Overslept,’ the gods decided. In a week their beards were grey. In a month the strongest were looking for something to lean on. And spring got stuck halfway: the buds had swelled and could not open. So the gods, groaning, met in council. Who had seen Idunn last? It turned out that no one had seen her. They had seen a hand with an apple.\n\nSly Loki coughed. ‘A giant caught me and wouldn’t let go till I promised him Idunn,’ he confessed. ‘I told her there was a better apple tree in the forest. She went to compare, and he was waiting.’ ‘Then fly and fetch her,’ said the gods. Loki turned into a falcon, and by sunset he was back with a nut in his claws: he had turned Idunn into one, to carry her. The nut fell in the grass, and from the grass rose Idunn, with the same basket.\n\nHands reached for the apples. ‘Wait,’ said Odin. ‘Idunn, have you had one today?’ She was at a loss: no one had ever asked. He wiped the rosiest apple on his sleeve. ‘Eat. Spring can wait.’ And the gods, grey and bent, stood and waited for her to finish.",
+      "now": "At home everything seems stuck halfway: so much to do, and nothing grows. And the one who looks after everybody has long gone without any looking after.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "ehwaz": {
     "name": "Ehwaz",
@@ -187,7 +253,13 @@
     "now": "There is a true ally in your life too, one who would know you behind any face.",
     "ahead": "Perhaps someone will soon come up to you too who knows you from the first step and won’t back away.",
     "origin": "Ehwaz means ‘horse’. Tacitus writes that the Germanic peoples kept white horses and learned the will of the gods from their neighing.",
-    "source": "Based on The Saga of the Volsungs"
+    "source": "Based on The Saga of the Volsungs",
+    "reversed": {
+      "sign": "Discord, mistrust",
+      "legend": "‘So which of you two do we pay for the work?’ the gods would ask. ‘Me,’ the mason would say. ‘Svadilfari would spend it all on oats.’\n\nThe mason had undertaken to build a wall round the city of the gods in a single winter. If he wasn’t done by spring, he would get nothing. More than half the work fell to his bay stallion, Svadilfari. In one night the horse hauled so much stone from the mountains that his master could barely lay it in a day. And how well they worked together! One whistle, and the horse set off with the sledge. Two whistles, and he backed it half a step.\n\nThree days before spring they had only to bring the last stone from the mountains and close the arch over the gate. That night the mason was just leading the stallion to the sledge when, at the edge of the forest, a mare softly neighed. Svadilfari bolted, leaving a scrap of rein in his master’s hand. The mason whistled once. He whistled twice. Mare and stallion vanished among the trees.\n\nFor three days the mason looked for his horse, and then it was spring. The gate was never finished, and he was never paid.\n\n‘He can’t have heard you whistle,’ the gods told him kindly. ‘He heard. There was a moon, I saw him. Every time I whistled, he turned one ear to me. And ran after her.’",
+      "now": "You still say ‘we’ out of habit, but you each go your own way. And more and more often you wonder whether you can rely on each other.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "mannaz": {
     "name": "Mannaz",
@@ -197,7 +269,13 @@
     "now": "So it is with you now: this is a time of people, and those who seemed wooden are coming alive beside you.",
     "ahead": "Perhaps a door will soon open for you, and the people behind it already think of you as one of their own.",
     "origin": "Mannaz means ‘human being’. The Icelandic rune poem says it simply: man is the joy of man.",
-    "source": "The beginning is from Hávamál, the rest is our own invention"
+    "source": "The beginning is from Hávamál, the rest is our own invention",
+    "reversed": {
+      "sign": "Alone among people",
+      "legend": "The dogs in the king’s house barked at everyone, even the king. At the guest in the blue cloak not one of them barked. They tucked in their tails and went under the benches. ‘Who are you?’ asked the king. ‘Grimnir,’ said the guest, and not a word more. No one had ever heard the name. ‘Seat him between the two fires,’ ordered the king. ‘Once he’s hot, he’ll talk.’\n\nEight evenings the guest sat there. Around him people ate, eyed him and argued: a spy or a sorcerer? They came up and asked, ‘Who are you? Where from? Whose man?’ No one brought water. On the eighth evening Agnar, the king’s ten-year-old son, saw that the guest’s lips were cracked. In front of his father he dared not move, but at night, when all were asleep, he brought a horn full of water, carrying it in both hands so as not to spill. ‘Are you thirsty?’ he asked.\n\nThe guest drank every drop. ‘Eight days they’ve been asking who I am,’ he said. ‘You’re the first to ask what I want. So I’ll tell you. My name is Odin.’ And the boy understood why the dogs were silent: they had known the eldest of the gods at once. The fires went out, as if someone had blown on them, and the place between them was empty.\n\nIn the morning the king came in. ‘Gone? And never said who he was?’ ‘He did,’ said Agnar. ‘Well, who?’ The boy hung the empty horn on the wall. ‘Someone who was thirsty.’",
+      "now": "There are many people around you, yet you are alone with your worries. They all ask how things are going, and no one has thought to help, or even to make you some tea.",
+      "source": "Loosely based on Grímnismál in the Poetic Edda"
+    }
   },
   "laguz": {
     "name": "Laguz",
@@ -207,7 +285,13 @@
     "now": "So it is with you now: this is a time of deep water, all smooth on top, but your instinct already feels the current.",
     "ahead": "Perhaps the deep will soon answer you too, and your instinct will know that answer before your eyes do.",
     "origin": "Laguz means ‘water’, ‘lake’. In the North water was a road: it took you where no path could.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "Instinct lets you down",
+      "legend": "One morning the fishermen came down to the shore, and there was no sea. The boats lay on their sides, fish splashed in the puddles, and far off, at the edge of the sky, shone a strip of water.\n\nAt noon a mighty red-haired man came down the hill, a hammer in his belt. He was cross and kept his eyes on his feet. ‘Water,’ he growled, ‘and in a mug. I can’t look at a horn.’ The fishermen knew him: Thor, strongest of the gods. They gave him a drink and sat him on an upturned boat, his back to the sea. ‘Yesterday I was a guest of the king of the giants,’ said Thor. ‘They gave me a horn, salty stuff. Anyone here can drain it in one, they say. Three times I drank till I ran out of breath, and it had hardly gone down. I’m getting weak. How they laughed! This morning the king sees me out and tries to cheer me up: the other end, he says, was in the sea. Go to the shore and see how much you drank. He takes me for a fool, too!’\n\nThe fishermen looked at each other. ‘Son,’ said the oldest, ‘you’d better turn round.’\n\nThor turned round. He looked for a long time at the wet sand, at the far strip of water. ‘Was that all me?’ he whispered. ‘It was,’ said the old man. ‘Now put it back, we’ve fish to catch.’ By evening the sea was back. But every day since, it has drawn away from the shore. People call it the ebb. Fishermen say, ‘Thor’s drinking.’",
+      "now": "The ground seems to be slipping from under you, and you no longer know what to believe. The instinct that usually helps is letting you down and pointing the wrong way.",
+      "source": "Loosely based on the Prose Edda"
+    }
   },
   "ingwaz": {
     "name": "Ingwaz",
@@ -237,7 +321,13 @@
     "now": "This is a time of home and roots in your life too: the old house remembers you even under a new roof.",
     "ahead": "Perhaps a handful of earth from home will soon lie under your threshold too, and the house will become truly yours.",
     "origin": "Othala means ‘ancestral land’: it was received from fathers and passed on to children.",
-    "source": ""
+    "source": "",
+    "reversed": {
+      "sign": "Home elsewhere, far from your roots",
+      "legend": "Nearing Iceland, Lodmund threw overboard two posts carved with bears. The custom was to live where the sea brought them ashore. His grandfather had sat between them in the old house. They searched till autumn and then built in a fjord, under a green mountain. The house was warm, the fish bit at the doorstep. ‘What more do you want?’ said his wife. Still, Lodmund left two holes in the floor by the bench. ‘What are those for?’ guests asked. ‘For the posts,’ he said, and his wife sighed.\n\nIn spring a trader brought news: far south, on black sand, lay two posts with bears. Lodmund pushed away his bowl. Next morning it was all aboard: cows, chests, cat. He lay on deck, pulled his cloak over his head and said, ‘Don’t say my name. If you call, I’ll turn round. If I turn round, I’ll stay.’\n\nThey were barely off when something rumbled behind them. Loosened by meltwater, the mountain had buried the empty house to the roof. All gasped, but no one said his name. His wife lifted the edge of the cloak. ‘Turn round, Lodmund. You won’t stay now.’\n\nIn the south they set the posts in the sand, a board between them, as in his grandfather’s day. Lodmund sat, shifted about, looked at the empty shore. ‘Well, home?’ asked his wife. ‘They’re the right posts,’ he said. ‘But I feel like a guest.’ ‘Then I’m a guest too,’ sighed his wife. ‘Move over.’",
+      "now": "Where you hoped to feel at home, you still feel like a guest. Everything seems to be in its place, yet you are drawn back to where things were your own.",
+      "source": "Loosely based on The Book of Settlements"
+    }
   },
   "blank": {
     "name": "The blank rune",

@@ -34,7 +34,24 @@ export type Rune = keyof typeof runes;
 export const ids = Object.keys(runes) as Rune[];
 export const isRune = (value: unknown): value is Rune => typeof value === "string" && Object.hasOwn(runes, value);
 /**
- * What a rune says in one language: its legend and three closings, one for each time the rune can stand for, then where
- * its name comes from. `source` is the saga which the legend retells, empty when the legend is our own.
+ * Only these fall upside down. Eight others look the same then, and the blank one has no top. Sowilo, with its four
+ * strokes, would only be mirrored: it was cut both ways round, so it is read one way.
  */
-export type Text = Record<"name" | "sign" | "legend" | "past" | "now" | "ahead" | "origin" | "source", string>;
+const twoWays: readonly Rune[] = [
+  "fehu", "uruz", "thurisaz", "ansuz", "raido", "kenaz", "wunjo", "perthro", "algiz", "tiwaz", "berkana", "ehwaz", "mannaz", "laguz", "othala",
+];
+export const canReverse = (rune: Rune) => twoWays.includes(rune);
+/** A rune as it lies on the cloth. */
+export type Side = { rune: Rune; reversed: boolean };
+
+/**
+ * What a rune stands for, its story and what the story says about now. An empty line parts the paragraphs. `source` is the
+ * old tale behind the story, empty when it is our own.
+ */
+type Story = Record<"sign" | "legend" | "now" | "source", string>;
+/**
+ * What a rune says in one language: its legend and three closings, one for each time the rune can stand for, then where
+ * its name comes from. A rune that can lie upside down stands for something else then and has a story of its own.
+ */
+export type Text = Story & Record<"name" | "past" | "ahead" | "origin", string> & { reversed?: Story };
+export const story = (text: Text, reversed: boolean): Story => (reversed && text.reversed) || text;

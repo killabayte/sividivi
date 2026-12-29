@@ -16,7 +16,7 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 
 ## 2. Runes
 
-24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. No reversed meanings (modern). Uncertain names and meanings, for example Perthro, are marked as uncertain.
+24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. A stone can fall upside down, also the owner's choice and a modern custom: 15 runes do. Eight look the same either way, the blank one has no top, and Sowilo, which was cut both ways round, always falls upright. Uncertain names and meanings, for example Perthro, are marked as uncertain.
 
 | Mode | Positions | Label |
 | --- | --- | --- |
@@ -24,9 +24,9 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 | Three runes | What was / What is / What may come | Scattered lots and three picks are in Tacitus, *Germania* 10. He does not call the marks runes. The positions are modern |
 | Two runes | What is / What may come | Our own |
 
-**The draw.** 25 finds from a shore, 19 stones, five pieces of wood and one of antler, fall face down on the cloth, and no two are alike. The person touches one, two or three, each turns over. The browser shuffles once when they fall (`crypto.getRandomValues`, Fisher-Yates with rejection sampling). The stone you touch is the stone you get, and it stays the same stone after the turn. The carving is a layer of its own that goes on any find, so no back gives a rune away. Only the blank rune changes its stone: it turns into Odin's, a dark pebble with a hole, after the Stone of Odin that stood at Stenness in Orkney until 1814. Themes and animation never change a draw.
+**The draw.** 25 finds from a shore, 19 stones, five pieces of wood and one of antler, fall face down on the cloth, and no two are alike. The person touches one, two or three, each turns over. The browser shuffles once when they fall (`crypto.getRandomValues`, Fisher-Yates with rejection sampling), and for each rune that can be reversed it draws the side, both equally likely. The stone you touch is the stone you get, and it stays the same stone after the turn. The carving is a layer of its own that goes on any find, so no back gives a rune away. Only the blank rune changes its stone: it turns into Odin's, a dark pebble with a hole, after the Stone of Odin that stood at Stenness in Orkney until 1814. Themes and animation never change a draw.
 
-**The reading.** The texts are written in advance, no AI service answers the person. Every rune has one legend of about seventy words, always about somebody else: it is strange, it takes a turn and it does not explain itself. Some legends retell a saga or the Edda, the others are ours. Then one sentence turns to the person, and only here the reading says "you". There are three such sentences for each rune, for what was, what is and what may come, and the place of the rune in the draw chooses one. The sense of the rune is in the legend and in the sentence, so no reading needs an explanation, a question or advice. Behind "Name and use" stand the meaning of the name, one fact about the old use of the rune, and the source of the legend or the words that it is our own.
+**The reading.** The texts are written in advance, no AI service answers the person. Every rune has one legend of about seventy words, always about somebody else: it is strange, it takes a turn and it does not explain itself. Some legends retell a saga or the Edda, the others are ours. Then one sentence turns to the person, and only here the reading says "you". There are three such sentences for each rune, for what was, what is and what may come, and the place of the rune in the draw chooses one. A reversed rune has a story of its own, told after the Eddas and the sagas, two or three times as long and with a beginning, a turn and an end. Its sense is what the reversed rune means to people who read runes today: loss for Fehu, a misunderstanding for Ansuz, a delay for Raido. No old source knows such meanings. The sentence after it says this in plain words, without a threat and without advice. The sense of the rune is in the legend and in the sentence, so no reading needs an explanation, a question or advice. Behind "Name and use" stand the meaning of the name, one fact about the old use of the rune, and the source of the legend or the words that it is our own.
 
 **The library.** All 25 runes can be opened and read. A note "Why three" may tell about the Norns and says that no source ties them to this draw.
 
@@ -97,7 +97,7 @@ Stored: name, argon2id hash of the password, hash of the recovery code, settings
 - **The address is state.** What a browser stored under one address does not follow a redirect to another one. So the own domain is attached to Pages before people build up a history, and if the holiday release has to use the Pages address, About says so. The later server takes over exactly the same scheme, host and storage keys.
 - **With accounts:** one Go binary with the embedded client, SQLite, Caddy for HTTPS, Docker Compose on one DigitalOcean server in Frankfurt.
 - **API:** `POST /api/register`, `/api/login`, `/api/recover`, `/api/logout`; `GET`, `PATCH`, `DELETE /api/me`; `GET /api/me/export`; `GET`, `POST`, `DELETE /api/readings`.
-- **Data:** `users`, `sessions`, `readings (id, user_id, kind, payload, created)`. The payload holds only what was drawn and the version of the texts, for example `{"v":1,"mode":3,"runes":[4,10,6]}`. The text itself comes from the files.
+- **Data:** `users`, `sessions`, `readings (id, user_id, kind, payload, created)`. The payload holds only what was drawn and the version of the texts, for example `{"v":1,"mode":3,"runes":[4,10,6],"reversed":[true,false,false]}`. The text itself comes from the files.
 - **Security:** HTTPS, strict CSP, `HttpOnly; Secure; SameSite=Lax` cookie and an Origin check, limits on sign-in attempts, a nightly encrypted copy of the database outside the server, kept for seven days. The privacy notice says so, and a restore must not bring deleted accounts back.
 - **Tests, few and useful:** unit tests of the three oracles, a check that no text is missing in an enabled language, a few browser tests of the main path. GitHub Actions runs them on every pull request.
 
@@ -121,7 +121,7 @@ Three advisers (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon) proposed indepen
 | --- | --- | --- |
 | Meaning of two runes | The owner: what is and what may come, no advice | The council had proposed If I do / If I do not |
 | Texts of the runes | The owner: a legend about somebody else and one sentence to the person | The council had proposed interpretations with a question to take along |
-| The blank rune | The owner: it belongs to the set | The council had left it out as modern |
+| The blank rune and reversed runes | The owner: both belong to the game | The council had left them out as modern |
 | LCD-75 as a theme | Stays, judged again when it is drawn | Neon: three instruments are too cold for a holiday |
 | Great Images in the Book of Changes | Later | Neon: they are the clearest pictures in the book |
 | Languages of the first release | The owner: three from the start, in the order English, Ukrainian, СНГ | Fable: two languages on day one. Astra and Neon: one language first |
