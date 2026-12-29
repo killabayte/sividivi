@@ -27,12 +27,15 @@ const places = [
 ] as const;
 
 type Kept = { day: string; rune: Rune };
-const isKept = (value: unknown): value is Kept | null => {
-  if (value === null) return true;
-  const { day, rune } = value as Partial<Kept>;
+const isKept = (value: unknown): value is Kept => {
+  const { day, rune } = (value ?? {}) as Partial<Kept>;
   return typeof day === "string" && typeof rune === "string" && Object.hasOwn(runes, rune);
 };
+/** The last rune, also when its day is over: only the next draw writes over it, so no tab can erase the rune of another. */
 const recall = () => load<Kept | null>("runes.day", null, isKept);
+
+/** When everything inside lies still, also when the motion was cut short or there is none. */
+const still = (element: Element) => Promise.allSettled(element.getAnimations({ subtree: true }).map((motion) => motion.finished));
 
 /** Today by the clock of the device, and a way to look at the clock again. */
 function useToday(): [string, () => void] {
@@ -76,7 +79,6 @@ function Day({ day, look, words, texts }: Saying & { day: string; look: () => vo
   const mine = kept?.day === day ? kept.rune : undefined;
 
   useEffect(() => {
-    if (kept && !mine) save("runes.day", null);
     const follow = () => setKept(recall());
     addEventListener("storage", follow);
     return () => removeEventListener("storage", follow);
@@ -159,12 +161,11 @@ function Cloth({ bag, title, slip, onTouch, onTurned }: {
   const [landed, setLanded] = useState(false);
   const [touched, setTouched] = useState<number>();
 
-  // A slip can be touched when all of them lie still. Without motion that is at once.
+  // A slip can be touched when all of them have landed.
   useLayoutEffect(() => {
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
-    const falls = casting.current!.getAnimations({ subtree: true });
-    Promise.allSettled(falls.map((fall) => fall.finished)).then(() => setLanded(true));
+    still(casting.current!).then(() => setLanded(true));
   }, []);
 
   // The reading follows the turn. It also follows when the turn is cut short or there is none.
@@ -192,7 +193,7 @@ function Cloth({ bag, title, slip, onTouch, onTurned }: {
   return (
     <main class={touched === undefined ? "scatter" : "scatter turned"}>
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
-      <div class="casting" ref={casting}>
+      <div class={landed ? "casting" : "casting falling"} ref={casting}>
         {places.map(([x, y, turn, wideX, wideY, wideTurn], i) => (
           <button
             class={i === touched ? "cast picked" : "cast"}
@@ -223,10 +224,12 @@ function Reading({ title, rune, text, words, from, children }: {
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const specimen = useRef<HTMLDivElement>(null);
+  const [fresh, setFresh] = useState(from !== undefined);
   useLayoutEffect(() => {
     if (from === undefined) return;
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
+    still(specimen.current!.parentElement!).then(() => setFresh(false));
     if (from === null) return;
     const { style } = specimen.current!;
     const to = specimen.current!.getBoundingClientRect();
@@ -235,7 +238,7 @@ function Reading({ title, rune, text, words, from, children }: {
     style.setProperty("--from", `${from.width / to.width}`);
   }, []);
   return (
-    <main class={from === undefined ? "reading" : "reading fresh"}>
+    <main class={fresh ? "reading fresh" : "reading"}>
       <p class="kind">{title}</p>
       <div class="specimen" ref={specimen}><Slip cut={ids.indexOf(rune)} glyph={runes[rune].glyph} turn={tilt} /></div>
       <h1 ref={heading} tabIndex={-1}>{text.name}</h1>

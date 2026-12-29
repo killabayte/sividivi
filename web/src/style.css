@@ -139,7 +139,7 @@ h1:focus { outline: none; }
 .picked { z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .primary:active, .secondary:active { transform: translateY(1px); }
-  .cast { animation: fall .62s cubic-bezier(.25, .7, .35, 1) var(--late) backwards; }
+  .falling .cast { animation: fall .62s cubic-bezier(.25, .7, .35, 1) var(--late) backwards; }
   .turned .cast:not(.picked) { opacity: 0; transition: opacity .45s ease-out .1s; }
   .picked .lift { animation: lift .8s cubic-bezier(.35, 0, .2, 1) forwards; }
   .picked .flip { animation: flip .8s cubic-bezier(.35, 0, .3, 1) .12s forwards; }
@@ -147,7 +147,7 @@ h1:focus { outline: none; }
   .fresh > :not(.specimen) { animation: rise .42s ease-out .18s backwards; }
   .fresh article { animation-delay: .3s; }
   .fresh .actions { animation-delay: .46s; }
-  .fresh .actions:focus-within { animation: none; }
+  .fresh .actions:focus-within { opacity: 1 !important; transform: none !important; }
 }
 @keyframes fall { from { opacity: 0; transform: translate(-50%, -50%) translate(var(--fx), var(--fy)) rotate(70deg) scale(2.3); } 45% { opacity: 1; } }
 @keyframes lift { to { transform: translate(var(--dx), var(--dy)) scale(2.5); } }

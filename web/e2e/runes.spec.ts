@@ -38,13 +38,13 @@ test("the rune stays until midnight, a friend's draw never touches it", async ({
   await button(page, "Back to my rune").click();
   await expect(rune(page)).toHaveText(mine);
 
-  // Midnight comes while a friend is reading. The old rune is gone from the device, too.
+  // Midnight comes while a friend is reading. Only the next draw writes over the old rune.
   await button(page, "Let a friend draw").click();
   await slip(page, 5).click();
   await expect(page.getByText("Your friend’s rune")).toBeVisible();
   await page.clock.fastForward("02:00:00");
   await expect(button(page, "Cast the runes")).toBeVisible();
-  await expect.poll(() => kept(page)).toBe("null");
+  expect(await kept(page)).toBe(before);
 
   await button(page, "Cast the runes").click();
   await slip(page, 9).click();
@@ -112,4 +112,21 @@ test("calm asked for in the middle of the turn still leads to the reading", asyn
   await expect(rune(page)).toBeFocused();
   await button(page, "Let a friend draw").click();
   await expect(slip(page, 1)).toBeEnabled();
+});
+
+test("slips that have landed and a reading that has come never move again", async ({ page }) => {
+  const moving = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(document.getAnimations().length))));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await button(page, "Cast the runes").click();
+  await expect(slip(page, 1)).toBeEnabled();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await moving()).toBe(0);
+  await expect(page.locator(".cast:enabled")).toHaveCount(24);
+  await slip(page, 10).click();
+  await expect(page.getByText("Rune of the day")).toBeVisible();
+  await expect(page.locator(".fresh")).toHaveCount(0);
+  await button(page, "Let a friend draw").focus();
+  await rune(page).focus();
+  expect(await moving()).toBe(0);
 });
