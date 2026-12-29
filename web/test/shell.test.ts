@@ -31,6 +31,7 @@ test("the store survives damaged values and a browser that refuses storage", () 
   assert.equal(load("theme", "linen", isText), "linen");
   save("theme", "frost");
   assert.deepEqual([...kept.keys()], ["sividivi:1:theme"]);
+  save("theme", undefined);
   assert.equal(load("theme", "linen", isText), "frost");
   assert.equal(load("missing", "linen", (value): value is string | null => value === null || isText(value)), "linen");
   kept.set("sividivi:1:theme", "{");

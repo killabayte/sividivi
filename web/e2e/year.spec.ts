@@ -19,7 +19,14 @@ test("four people draw with one phone over midnight, and the names leave it only
   page.on("request", (request) => /^(data|blob):/.test(request.url()) || asked.push(request.url() + (request.postData() ?? "")));
   await page.addInitScript(() => {
     navigator.canShare = () => true;
-    navigator.share = async (what) => void Object.assign(window, { shared: what!.files!.map(({ name, type }) => [name, type]) });
+    navigator.share = async (what) => void Object.assign(window, { shared: what!.files });
+    const made = new Map<string, Blob>(), create = URL.createObjectURL;
+    URL.createObjectURL = (file: Blob) => {
+      const place = create(file);
+      made.set(place, file);
+      return place;
+    };
+    Object.assign(window, { made });
   });
   await page.clock.install({ time: new Date(2026, 11, 31, 23, 50) });
   await page.goto("./");
@@ -43,7 +50,11 @@ test("four people draw with one phone over midnight, and the names leave it only
   await button(page, "Finish").click();
   await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: \w+, Marko: \w+, Sofia: \w+, Adam: \w+$/);
   await button(page, "Share the picture").click();
-  await expect.poll(() => page.evaluate(() => (window as unknown as { shared?: string[][] }).shared)).toEqual([["SiviDivi-2027.jpg", "image/jpeg"]]);
+  // What is shared is the very file that the page shows.
+  expect(await page.evaluate(() => {
+    const { shared, made } = window as unknown as { shared: File[]; made: Map<string, File> };
+    return shared.map((file) => [file.name, file.type, file === made.get(document.querySelector<HTMLImageElement>(".print img")!.src)]);
+  })).toEqual([["SiviDivi-2027.jpg", "image/jpeg", true]]);
 
   const table = await kept(page);
   expect(table!.people.map(({ name }) => name)).toEqual(["Olena", "Marko", "Sofia", "Adam"]);
@@ -64,19 +75,34 @@ test("four people draw with one phone over midnight, and the names leave it only
   expect((await kept(page))!.people).toHaveLength(0);
 });
 
-test("twelve people get twelve runes, then the table is full", async ({ page }) => {
+test("twelve people get twelve runes, then the table is full", async ({ page, context }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.clock.setFixedTime(new Date(2027, 0, 14, 12));
   await page.goto("./#/year");
-  for (let i = 1; i <= 12; i++) {
+  for (let i = 1; i <= 11; i++) {
     await turn(page, `Guest ${i}`, 13);
-    if (i < 12) await button(page, "Next person").click();
+    await button(page, "Next person").click();
   }
+  // In another tab somebody else is about to take the last place.
+  const other = await context.newPage();
+  await other.emulateMedia({ reducedMotion: "reduce" });
+  await other.clock.setFixedTime(new Date(2027, 0, 14, 12));
+  await other.goto("./#/year");
+  await button(other, "Next person").click();
+  await other.getByLabel("Your name").fill("Marko");
+  await button(other, "Choose a rune").click();
+  await page.bringToFront();
+  await turn(page, "Guest 12", 13);
   await expect(button(page, "Next person")).toHaveCount(0);
   expect(new Set((await kept(page))!.people.map(({ rune }) => rune)).size).toBe(12);
   await button(page, "Finish").click();
   expect(await page.locator(".print img").evaluate((img: HTMLImageElement) => img.decode().then(() => [img.naturalWidth, img.naturalHeight]))).toEqual([1080, 1350]);
   await expect(button(page, "Next person")).toHaveCount(0);
+  // The one who came too late does not sit at the next table.
+  await other.bringToFront();
+  await button(other, "Clear the table").click();
+  await button(other, "Clear").click();
+  await expect(other.getByLabel("Your name")).toBeEmpty();
 });
 
 test("two tabs never give one rune twice, and after the holidays there is no table", async ({ page, context }) => {
@@ -106,7 +132,12 @@ test("two tabs never give one rune twice, and after the holidays there is no tab
   // Olena's tab finishes with everybody at the table.
   await page.bringToFront();
   await button(page, "Finish").click();
-  await expect(page.locator(".print img")).toHaveAttribute("alt", /^Olena: \w+, Marko: \w+$/);
+  const picture = page.locator(".print img");
+  await expect(picture).toHaveAttribute("alt", /^Olena: \w+, Marko: \w+$/);
+  const runes = await picture.getAttribute("alt");
+  await page.reload();
+  await expect(picture).toHaveAttribute("alt", runes!);
+  expect((await kept(page))!.people).toEqual(people);
 
   await page.clock.setFixedTime(new Date(2027, 0, 15, 12));
   await page.reload();

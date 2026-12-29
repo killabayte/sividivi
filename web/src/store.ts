@@ -17,7 +17,8 @@ export function load<T>(key: string, fallback: T, valid: (value: unknown) => val
 }
 
 export function save(key: string, value: unknown) {
-  const text = JSON.stringify(value);
+  const text: string | undefined = JSON.stringify(value);
+  if (text === undefined) return;
   try {
     localStorage.setItem(prefix + key, text);
     refused.delete(key);

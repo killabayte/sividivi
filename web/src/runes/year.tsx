@@ -44,15 +44,19 @@ export function Year({ year, words, tag, texts }: Saying) {
   // While a slip turns, nothing changes on the cloth.
   const turning = useRef(false);
   // The guest whose turn it is: first without a name, then with one and all the runes in a new order.
-  const [seated, setGuest] = useState<{ name: string; bag: Rune[] } | "next">();
+  const [guest, setGuest] = useState<{ name: string; bag: Rune[] } | "next">();
   const [from, setFrom] = useState<DOMRect | null>();
   const { people } = table;
-  const guest = people.length < most ? seated : undefined;
   const last = people.at(-1);
   const step = guest === "next" || (!guest && !last) ? "name" : guest ? "draw" : table.done ? "end" : "person";
 
+  /** What another tab has done. Whoever finds the table full is not a guest any more, also after it was cleared. */
+  const meet = (now: Table) => {
+    if (now.people.length === most) setGuest(undefined);
+    setTable(now);
+  };
   useEffect(() => {
-    const follow = () => turning.current || setTable(recall());
+    const follow = () => turning.current || meet(recall());
     addEventListener("storage", follow);
     return () => removeEventListener("storage", follow);
   }, []);
@@ -89,7 +93,7 @@ export function Year({ year, words, tag, texts }: Saying) {
           // Another tab may have taken this rune just now. Then the slips that are left fall anew.
           const now = recall();
           if (!free(rune, now)) {
-            setTable(now);
+            meet(now);
             return false;
           }
           save("runes.year", { ...now, people: [...now.people, { name: guest.name, rune }], done: false });
