@@ -14,7 +14,7 @@ export function load<T>(key: string, fallback: T, valid: (value: unknown) => val
   }
 }
 
-/** Says whether the browser kept the value. What JSON cannot hold is refused and leaves the old value alone. */
+/** Returns false if the value cannot be written as JSON or the browser refuses to keep it. */
 export function save(key: string, value: unknown): boolean {
   try {
     const text: string | undefined = JSON.stringify(value);

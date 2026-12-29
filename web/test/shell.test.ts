@@ -1,18 +1,22 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { languages, pick } from "../src/language.ts";
+import { isLanguage, languages, order, pick } from "../src/language.ts";
 import { load, save } from "../src/store.ts";
 import { tabOf } from "../src/tabs.ts";
 
 test("no word is empty in any language", () => {
-  for (const [language, words] of Object.entries(languages))
+  for (const [language, { words }] of Object.entries(languages))
     for (const [key, word] of Object.entries(words)) assert.ok(word.trim(), `${language}: ${key}`);
 });
 
-test("the language follows the reader", () => {
-  assert.equal(pick(["ru-RU", "en"]), "ru");
-  assert.equal(pick(["ja", "RU"]), "ru");
-  assert.equal(pick([]), "ru");
+test("the language follows the reader, English is the first and the last resort", () => {
+  assert.deepEqual(order, ["en", "uk", "cis"]);
+  assert.equal(pick(["uk-UA", "en"]), "uk");
+  assert.equal(pick(["ja", "RU-ru", "uk"]), "cis");
+  assert.equal(pick(["de", "pl"]), "en");
+  assert.equal(pick([]), "en");
+  assert.equal(isLanguage("cis"), true);
+  assert.equal(isLanguage("toString"), false);
 });
 
 test("an unknown address and a tab that is not ready open the runes", () => {

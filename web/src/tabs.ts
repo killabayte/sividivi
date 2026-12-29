@@ -2,7 +2,7 @@ import type { Language, Words } from "./language.ts";
 
 /** A tab stays out of sight until its texts are complete in at least one language. */
 export const tabs: { id: "runes" | "biorhythms" | "changes"; word: keyof Words; texts: Language[] }[] = [
-  { id: "runes", word: "runes", texts: ["ru"] },
+  { id: "runes", word: "runes", texts: ["en", "uk", "cis"] },
   { id: "biorhythms", word: "biorhythms", texts: [] },
   { id: "changes", word: "changes", texts: [] },
 ];

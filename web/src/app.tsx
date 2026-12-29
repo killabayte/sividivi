@@ -1,10 +1,8 @@
-import { useEffect, useState } from "preact/hooks";
-import { languages, pick } from "./language.ts";
+import { useEffect, useLayoutEffect, useState } from "preact/hooks";
+import { isLanguage, languages, order, pick, type Language } from "./language.ts";
 import { Masters, Slip } from "./slip.tsx";
+import { load, save } from "./store.ts";
 import { ready, tabOf } from "./tabs.ts";
-
-const language = pick(navigator.languages);
-const words = languages[language];
 
 /** The slips in front of the pouch: Algiz, Raido and Gebo. */
 const opening = [
@@ -15,9 +13,14 @@ const opening = [
 
 export function App() {
   const [tab, setTab] = useState(() => tabOf(location.hash));
-  useEffect(() => {
-    document.documentElement.lang = language;
+  const [language, setLanguage] = useState<Language>(() => load("language", pick(navigator.languages), isLanguage));
+  const { tag, words } = languages[language];
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = tag;
     document.title = `SiviDivi · ${words.title}`;
+  }, [language]);
+  useEffect(() => {
     const follow = () => setTab(tabOf(location.hash));
     addEventListener("hashchange", follow);
     return () => removeEventListener("hashchange", follow);
@@ -34,6 +37,23 @@ export function App() {
           </svg>
           SiviDivi
         </a>
+        <label class="language">
+          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM4 16h24M16 4c-7 7-7 17 0 24M16 4c7 7 7 17 0 24" />
+          </svg>
+          <select
+            aria-label={words.language}
+            value={language}
+            onChange={(event) => {
+              const chosen = event.currentTarget.value;
+              if (!isLanguage(chosen)) return;
+              setLanguage(chosen);
+              save("language", chosen);
+            }}
+          >
+            {order.map((id) => <option value={id} lang={languages[id].tag}>{languages[id].name}</option>)}
+          </select>
+        </label>
       </header>
       <main class="table">
         <div class="still" aria-hidden="true">

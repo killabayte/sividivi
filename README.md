@@ -2,7 +2,7 @@
 
 Three old ways of asking a question, laid out as real objects on one table: **runes**, **biorhythms** and the **Book of Changes**. A free website for fun and rest.
 
-> **Sivi** from Sivilla, the Sibyl who foretold in the ancient world, and **Divi** from divination. The site is called «Прорицания» in Russian.
+> **Sivi** from Sivilla, the Sibyl who foretold in the ancient world, and **Divi** from divination. The page is titled Divination, Віщування or Прорицания, after the chosen language.
 
 **Status: the table is set, the first draw comes for New Year.** The runes come first, then the biorhythms, then the Book of Changes. The site: <https://killabayte.github.io/sividivi/>.
 
