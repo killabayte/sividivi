@@ -1,9 +1,19 @@
 {
   "title": "Divination",
-  "opening": "The runes are on the table. Draw your first rune on New Year’s Eve.",
+  "opening": "Twenty-four runes in one pouch. Think about your day and see which one comes to you.",
   "language": "Language",
   "tabs": "Sections",
   "runes": "Runes",
   "biorhythms": "Biorhythms",
-  "changes": "Book of Changes"
+  "changes": "Book of Changes",
+  "cast": "Cast the runes",
+  "touch": "Touch one",
+  "slip": "Rune",
+  "day": "Rune of the day",
+  "question": "A question to take along",
+  "until": "It’s yours until midnight.",
+  "pass": "Pass to a friend",
+  "friend": "Your friend’s rune",
+  "friendTouch": "Let your friend touch one",
+  "back": "Back to my rune"
 }

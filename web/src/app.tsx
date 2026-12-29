@@ -1,16 +1,15 @@
 import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
-import { runes } from "./runes/runes.ts";
-import { Masters, Slip } from "./slip.tsx";
+import cis from "./runes/cis.json" with { type: "json" };
+import en from "./runes/en.json" with { type: "json" };
+import type { Rune, Text } from "./runes/runes.ts";
+import { Runes } from "./runes/table.tsx";
+import uk from "./runes/uk.json" with { type: "json" };
+import { Masters } from "./slip.tsx";
 import { load, save } from "./store.ts";
 import { ready, tabOf } from "./tabs.ts";
 
-/** The slips in front of the pouch: Algiz, Raido and Gebo. */
-const opening = [
-  { glyph: runes.algiz.glyph, cut: 0, turn: 11 },
-  { glyph: runes.raido.glyph, cut: 1, turn: -16 },
-  { glyph: runes.gebo.glyph, cut: 2, turn: 18 },
-];
+const runeTexts: Record<Language, Record<Rune, Text>> = { en, uk, cis };
 
 export function App() {
   const [tab, setTab] = useState(() => tabOf(location.hash));
@@ -56,19 +55,7 @@ export function App() {
           </select>
         </label>
       </header>
-      <main class="table">
-        <div class="still" aria-hidden="true">
-          <div class="arrangement">
-            <div class="pouch" />
-            {opening.map((slip) => <div class="hero-piece"><Slip {...slip} /></div>)}
-          </div>
-          <div class="oats" />
-        </div>
-        <section class="welcome">
-          <h1>{words.title}</h1>
-          <p>{words.opening}</p>
-        </section>
-      </main>
+      <Runes words={words} texts={runeTexts[language]} />
       {ready.length > 1 && (
         <nav aria-label={words.tabs}>
           {ready.map(({ id, word }) => <a href={`#/${id}`} aria-current={id === tab ? "page" : undefined}>{words[word]}</a>)}

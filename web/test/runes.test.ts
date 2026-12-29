@@ -8,7 +8,8 @@ import { tabs } from "../src/tabs.ts";
 
 const texts: Record<string, Record<Rune, Text>> = { en, uk, cis };
 const longest = { name: 12, sign: 20, essence: 180, day: 110, question: 60 };
-// We never predict. No pattern can prove that, these catch the common ways to say "you will" and "awaits you".
+// We never predict. These patterns catch common phrases such as "you will" and "awaits you".
+// The rest takes an editor.
 const promise = {
   en: /\byou(?:['’]ll|\s+(?:will|shall))\b|\bawaits?\s+you\b|\byour\s+(?:fate|future|destiny)\b/i,
   uk: /(?<!\p{L})(?:ви|вас|вам|ваша?) (?:буде|чека|судил|дол)|станеться|\p{L}(?:ите|ете|єте)(?:ся|сь)?\s+незабаром/iu,
