@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { About } from "./about.tsx";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
 import cis from "./runes/cis.json" with { type: "json" };
 import en from "./runes/en.json" with { type: "json" };
@@ -12,12 +11,11 @@ import { ready, tabOf } from "./tabs.ts";
 
 const runeTexts: Record<Language, Record<Rune, Text>> = { en, uk, cis };
 
-const isAbout = () => location.hash === "#/about";
-
 export function App() {
-  const [tab, setTab] = useState(() => tabOf(location.hash));
+  const [hash, setHash] = useState(location.hash);
+  const tab = tabOf(hash);
+  const about = hash === "#/about";
   const [language, setLanguage] = useState<Language>(() => load("language", pick(navigator.languages), isLanguage));
-  const [about, setAbout] = useState(isAbout);
   const { tag, words } = languages[language];
 
   useLayoutEffect(() => {
@@ -25,10 +23,7 @@ export function App() {
     document.title = about ? words.aboutTitle : `SiviDivi · ${words.title}`;
   }, [language, about]);
   useEffect(() => {
-    const follow = () => {
-      setTab(tabOf(location.hash));
-      setAbout(isAbout());
-    };
+    const follow = () => setHash(location.hash);
     addEventListener("hashchange", follow);
     return () => removeEventListener("hashchange", follow);
   }, []);
@@ -71,7 +66,7 @@ export function App() {
           </select>
         </label>
       </header>
-      {about ? <About words={words} /> : <Runes words={words} tag={tag} texts={runeTexts[language]} />}
+      <Runes about={about} words={words} tag={tag} texts={runeTexts[language]} />
       {ready.length > 1 && (
         <nav aria-label={words.tabs}>
           {ready.map(({ id, word }) => <a href={`#/${id}`} aria-current={id === tab ? "page" : undefined}>{words[word]}</a>)}

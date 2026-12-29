@@ -169,8 +169,10 @@ function wrap(c: Brush, text: string, width: number): string[] {
 
 /** Draws the picture on the device. Nothing leaves it before the person chooses where to. */
 export async function picture({ kind, name, sign, line, question, glyph, cut, date, address }: Card): Promise<Blob> {
-  const words = [kind, name, sign, line, question, date, address].join(" ");
-  const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => document.fonts.load(face, words));
+  // Without the spaces: every file of a font has one, so a space would fetch all the alphabets.
+  const words = [kind, name, sign, line, question, date, address].join("").replace(/\s/g, "");
+  // A picture in the letters of the device is better than none.
+  const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => document.fonts.load(face, words).catch(() => []));
   const [{ threads, knot, stalks, bag, wood }] = await Promise.all([objects(), ...faces]);
   const c = linen(threads);
   c.drawImage(bag, -235, -93, 548, 770);
@@ -206,7 +208,7 @@ export async function picture({ kind, name, sign, line, question, glyph, cut, da
     y += size * 1.19;
   }
   c.drawImage(knot, 66, 1267, 46, 46);
-  label(c, address, 127, 1302, font(36, sans, 500), muted, 547, "left");
-  label(c, date, W - 66, 1302, font(36, sans), muted, 370, "right");
+  label(c, address, 127, 1303, font(40, sans, 500), muted, 560, "left");
+  label(c, date, W - 66, 1303, font(34, sans), muted, 303, "right");
   return new Promise((done, failed) => c.canvas.toBlob((blob) => (blob ? done(blob) : failed(new Error("no picture"))), "image/jpeg", 0.92));
 }

@@ -1,15 +1,13 @@
-import { useEffect, useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { Words } from "../language.ts";
-import { picture } from "./picture.ts";
-import { ids, runes, type Rune, type Text } from "./runes.ts";
 
+const sample = new File([], "rune.jpg", { type: "image/jpeg" });
 /** Phones have a menu for a picture, some computers do not. */
-const menu = navigator.canShare?.({ files: [new File([], "rune.jpg", { type: "image/jpeg" })] }) ?? false;
+const hasMenu = (file: File) => "share" in navigator && Boolean(navigator.canShare?.({ files: [file] }));
 
-/** 31 December 2026, in the words of the reader and without the short "year" that some languages add. */
-const written = (day: string, tag: string) =>
-  new Intl.DateTimeFormat(tag === "en" ? "en-GB" : tag, { day: "numeric", month: "long", year: "numeric" })
-    .format(new Date(`${day}T12:00`)).replace(/\s\p{L}\.$/u, "");
+/** The address of the site, as it is written on a picture. */
+export const address = (location.host + location.pathname).replace(/\/(index\.html)?$/, "");
 
 function keep(file: File) {
   const link = document.createElement("a");
@@ -19,42 +17,56 @@ function keep(file: File) {
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
-/** The picture is ready before the button is: a phone opens its menu only straight after a touch. */
-export function Share({ rune, text, day, words, tag, calm }: {
-  rune: Rune; text: Text; day: string; words: Words; tag: string;
-  /** Nothing moves any more, so the drawing cannot hold up a motion. */
-  calm: boolean;
-}) {
-  // Null when the picture did not come out: then there is nothing to share.
-  const [file, setFile] = useState<File | null>();
+type Picture = { file: File | null | undefined; again: () => void };
+
+/**
+ * Draws a picture anew whenever `what`, a short name of everything on it, changes. Without `what` it waits.
+ * `file` is undefined until this very picture is there, and null when it did not come out.
+ */
+export function usePicture(name: string, what: string | undefined, draw: () => Promise<Blob>): Picture {
+  const [attempt, setAttempt] = useState(0);
+  const [made, setMade] = useState<{ id: string; file: File | null }>();
+  const id = what && `${what} ${attempt}`;
   useEffect(() => {
-    if (!calm) return;
+    if (!id) return;
     let gone = false;
-    setFile(undefined);
-    picture({
-      kind: words.day, name: text.name, sign: text.sign, line: text.day, question: text.question,
-      glyph: runes[rune].glyph, cut: ids.indexOf(rune), date: written(day, tag),
-      address: (location.host + location.pathname).replace(/\/(index\.html)?$/, ""),
-    }).then((blob) => new File([blob], `SiviDivi-${rune}.jpg`, { type: blob.type }), () => null).then((made) => gone || setFile(made));
+    draw().then((blob) => new File([blob], name, { type: blob.type })).catch(() => null).then((file) => gone || setMade({ id, file }));
     return () => {
       gone = true;
     };
-  }, [calm, rune, text, day, words, tag]);
+  }, [id]);
+  return { file: made && made.id === id ? made.file : undefined, again: () => setAttempt(attempt + 1) };
+}
 
-  if (file === null) return null;
+/** The picture is ready before its button is: a phone opens the menu only straight after a touch. Other buttons are children. */
+export function Share({ picture: { file, again }, words, children }: { picture: Picture; words: Words; children?: ComponentChildren }) {
+  const [refused, setRefused] = useState(false);
+  const open = useRef(false);
+  const menu = !refused && hasMenu(file ?? sample);
+  const send = (picture: File) => {
+    if (open.current) return;
+    open.current = true;
+    navigator.share({ files: [picture] })
+      // A closed menu is an answer too.
+      .catch((error: Error) => error.name === "AbortError" || setRefused(true))
+      .finally(() => (open.current = false));
+  };
   return (
-    <button
-      class="primary share"
-      disabled={!file}
-      onClick={() => {
-        if (!menu) return keep(file!);
-        navigator.share({ files: [file!] }).catch((error: Error) => error.name === "AbortError" || keep(file!));
-      }}
-    >
-      <svg viewBox="0 0 22 24" aria-hidden="true">
-        <path d={menu ? "M11 15V2m-5 5 5-5 5 5M6 10H3v11h16V10h-3" : "M11 2v13m-5-5 5 5 5-5M3 16v5h16v-5"} />
-      </svg>
-      {menu ? words.share : words.save}
-    </button>
+    <>
+      <div class="pair">
+        {file === null ? (
+          <button class="primary" onClick={again}>{words.retry}</button>
+        ) : (
+          <button class="primary share" disabled={!file} onClick={() => (menu ? send : keep)(file!)}>
+            <svg viewBox="0 0 22 24" aria-hidden="true">
+              <path d={menu ? "M11 15V2m-5 5 5-5 5 5M6 10H3v11h16V10h-3" : "M11 2v13m-5-5 5 5 5-5M3 16v5h16v-5"} />
+            </svg>
+            {menu ? words.share : words.save}
+          </button>
+        )}
+        {children}
+      </div>
+      <p class="trouble" role="status">{file === null ? words.unmade : refused ? words.refused : ""}</p>
+    </>
   );
 }

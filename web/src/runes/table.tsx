@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { About } from "../about.tsx";
 import type { Words } from "../language.ts";
 import { Slip } from "../slip.tsx";
 import { load, save } from "../store.ts";
 import { shuffle, today } from "./draw.ts";
+import { picture as draw } from "./picture.ts";
 import { ids, runes, type Rune, type Text } from "./runes.ts";
-import { Share } from "./share.tsx";
+import { address, Share, usePicture } from "./share.tsx";
 
 /** How a drawn slip lies. */
 const tilt = -5;
@@ -62,15 +64,20 @@ function useToday(): [string, () => void] {
   return [day, look];
 }
 
+/** 31 December 2026, in the words of the reader and without the short "year" that some languages add. */
+const written = (day: string, tag: string) =>
+  new Intl.DateTimeFormat(tag === "en" ? "en-GB" : tag, { day: "numeric", month: "long", year: "numeric" })
+    .format(new Date(`${day}T12:00`)).replace(/\s\p{L}\.$/u, "");
+
 type Saying = { words: Words; tag: string; texts: Record<Rune, Text> };
 
 /** At midnight the whole table is set anew, whatever was going on. */
-export function Runes(saying: Saying) {
+export function Runes(saying: Saying & { about: boolean }) {
   const [day, look] = useToday();
   return <Day key={day} day={day} look={look} {...saying} />;
 }
 
-function Day({ day, look, words, tag, texts }: Saying & { day: string; look: () => void }) {
+function Day({ day, look, about, words, tag, texts }: Saying & { day: string; look: () => void; about: boolean }) {
   const [kept, setKept] = useState(recall);
   const [cloth, setCloth] = useState<{ friend: boolean; bag: Rune[] }>();
   const [guest, setGuest] = useState<Rune>();
@@ -84,9 +91,14 @@ function Day({ day, look, words, tag, texts }: Saying & { day: string; look: () 
     return () => removeEventListener("storage", follow);
   }, []);
 
+  // About lies over the table, so a friend finds the rune again that nothing else remembers. It does not fly in twice.
+  useEffect(() => {
+    if (about) setFrom(undefined);
+  }, [about]);
+
   const cast = (friend: boolean) => setCloth({ friend, bag: shuffle(ids) });
   /** Says whether the touched slip may turn. */
-  const draw = (rune: Rune): boolean => {
+  const touch = (rune: Rune): boolean => {
     if (today() !== day) {
       look();
       return false;
@@ -109,13 +121,14 @@ function Day({ day, look, words, tag, texts }: Saying & { day: string; look: () 
     return true;
   };
 
+  if (about) return <About words={words} />;
   if (cloth)
     return (
       <Cloth
         bag={cloth.bag}
         title={cloth.friend ? words.friendTouch : words.touch}
         slip={words.slip}
-        onTouch={draw}
+        onTouch={touch}
         onTurned={(place) => {
           setFrom(place);
           setCloth(undefined);
@@ -238,12 +251,18 @@ function Reading({ title, until, rune, text, day, words, tag, from, children }: 
     style.setProperty("--down", `${from.y + from.height / 2 - to.y - to.height / 2}px`);
     style.setProperty("--from", `${from.width / to.width}`);
   }, []);
+  // Nothing moves any more when the picture is drawn, so it cannot hold up a motion.
+  const picture = usePicture(`SiviDivi-${rune}.jpg`, fresh ? undefined : `${day} ${rune} ${tag}`, () =>
+    draw({
+      kind: words.day, name: text.name, sign: text.sign, line: text.day, question: text.question,
+      glyph: runes[rune].glyph, cut: ids.indexOf(rune), date: written(day, tag), address,
+    }));
   return (
     <main class={fresh ? "reading fresh" : "reading"}>
       <div class="reading-head">
-        <p class="kind">{title}</p>
+        <p class="kind" id="kind">{title}</p>
         <div class="specimen" ref={specimen}><Slip cut={ids.indexOf(rune)} glyph={runes[rune].glyph} turn={tilt} /></div>
-        <h1 ref={heading} tabIndex={-1}>{text.name}</h1>
+        <h1 ref={heading} tabIndex={-1} aria-describedby="kind">{text.name}</h1>
         <p class="sign">{text.sign}</p>
       </div>
       <article>
@@ -253,10 +272,7 @@ function Reading({ title, until, rune, text, day, words, tag, from, children }: 
         <p class="thought">{text.question}</p>
       </article>
       <div class="actions">
-        <div class="pair">
-          <Share calm={!fresh} {...{ rune, text, day, words, tag }} />
-          {children}
-        </div>
+        <Share picture={picture} words={words}>{children}</Share>
         <div class="foot">
           {until && <p class="until">{until}</p>}
           <a class="quiet" href="#/about">{words.about}</a>
