@@ -21,6 +21,7 @@ test("the slip you touch is the slip you get", async ({ page }) => {
 
 test("the rune stays until midnight, a friend's draw never touches it", async ({ page }) => {
   await page.clock.install({ time: new Date(2026, 11, 31, 22) });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await button(page, "Cast the runes").click();
   await slip(page, 8).click();
@@ -29,7 +30,7 @@ test("the rune stays until midnight, a friend's draw never touches it", async ({
   const before = await kept(page);
   await page.reload();
   await expect(rune(page)).toHaveText(mine);
-  await expect(page.getByRole("button")).toHaveCount(1);
+  await expect(page.getByRole("button")).toHaveText([/the picture$/, "Let a friend draw"]);
 
   await button(page, "Let a friend draw").click();
   await slip(page, 4).click();

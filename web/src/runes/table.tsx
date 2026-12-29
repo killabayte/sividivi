@@ -3,9 +3,9 @@ import type { Words } from "../language.ts";
 import { Slip } from "../slip.tsx";
 import { load, save } from "../store.ts";
 import { shuffle, today } from "./draw.ts";
-import { runes, type Rune, type Text } from "./runes.ts";
+import { ids, runes, type Rune, type Text } from "./runes.ts";
+import { Share } from "./share.tsx";
 
-const ids = Object.keys(runes) as Rune[];
 /** How a drawn slip lies. */
 const tilt = -5;
 
@@ -62,7 +62,7 @@ function useToday(): [string, () => void] {
   return [day, look];
 }
 
-type Saying = { words: Words; texts: Record<Rune, Text> };
+type Saying = { words: Words; tag: string; texts: Record<Rune, Text> };
 
 /** At midnight the whole table is set anew, whatever was going on. */
 export function Runes(saying: Saying) {
@@ -70,7 +70,7 @@ export function Runes(saying: Saying) {
   return <Day key={day} day={day} look={look} {...saying} />;
 }
 
-function Day({ day, look, words, texts }: Saying & { day: string; look: () => void }) {
+function Day({ day, look, words, tag, texts }: Saying & { day: string; look: () => void }) {
   const [kept, setKept] = useState(recall);
   const [cloth, setCloth] = useState<{ friend: boolean; bag: Rune[] }>();
   const [guest, setGuest] = useState<Rune>();
@@ -124,15 +124,14 @@ function Day({ day, look, words, texts }: Saying & { day: string; look: () => vo
     );
   if (guest)
     return (
-      <Reading key="guest" title={words.friend} rune={guest} text={texts[guest]} words={words} from={from}>
+      <Reading key="guest" title={words.friend} rune={guest} text={texts[guest]} from={from} {...{ day, words, tag }}>
         <button class="secondary" onClick={() => { setFrom(null); setGuest(undefined); }}>{words.back}</button>
       </Reading>
     );
   if (mine)
     return (
-      <Reading key="mine" title={words.day} rune={mine} text={texts[mine]} words={words} from={from}>
+      <Reading key="mine" title={words.day} until={words.until} rune={mine} text={texts[mine]} from={from} {...{ day, words, tag }}>
         <button class="secondary" onClick={() => cast(true)}>{words.pass}</button>
-        <p class="until">{words.until}</p>
       </Reading>
     );
   return (
@@ -145,9 +144,10 @@ function Day({ day, look, words, texts }: Saying & { day: string; look: () => vo
         <div class="oats" />
       </div>
       <section class="welcome">
-        <h1>{words.title}</h1>
+        <h1 tabIndex={-1}>{words.title}</h1>
         <p>{words.opening}</p>
         <button class="primary" onClick={() => cast(false)}>{words.cast}</button>
+        <a class="quiet" href="#/about">{words.about}</a>
       </section>
     </main>
   );
@@ -219,8 +219,9 @@ function Cloth({ bag, title, slip, onTouch, onTurned }: {
   );
 }
 
-function Reading({ title, rune, text, words, from, children }: {
-  title: string; rune: Rune; text: Text; words: Words; from?: DOMRect | null; children: preact.ComponentChildren;
+function Reading({ title, until, rune, text, day, words, tag, from, children }: {
+  title: string; until?: string; rune: Rune; text: Text; day: string; words: Words; tag: string;
+  from?: DOMRect | null; children: preact.ComponentChildren;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const specimen = useRef<HTMLDivElement>(null);
@@ -229,7 +230,7 @@ function Reading({ title, rune, text, words, from, children }: {
     if (from === undefined) return;
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
-    still(specimen.current!.parentElement!).then(() => setFresh(false));
+    still(specimen.current!.closest("main")!).then(() => setFresh(false));
     if (from === null) return;
     const { style } = specimen.current!;
     const to = specimen.current!.getBoundingClientRect();
@@ -239,17 +240,28 @@ function Reading({ title, rune, text, words, from, children }: {
   }, []);
   return (
     <main class={fresh ? "reading fresh" : "reading"}>
-      <p class="kind">{title}</p>
-      <div class="specimen" ref={specimen}><Slip cut={ids.indexOf(rune)} glyph={runes[rune].glyph} turn={tilt} /></div>
-      <h1 ref={heading} tabIndex={-1}>{text.name}</h1>
-      <p class="sign">{text.sign}</p>
+      <div class="reading-head">
+        <p class="kind">{title}</p>
+        <div class="specimen" ref={specimen}><Slip cut={ids.indexOf(rune)} glyph={runes[rune].glyph} turn={tilt} /></div>
+        <h1 ref={heading} tabIndex={-1}>{text.name}</h1>
+        <p class="sign">{text.sign}</p>
+      </div>
       <article>
         <p>{text.essence}</p>
         <p>{text.day}</p>
         <h2>{words.question}</h2>
         <p class="thought">{text.question}</p>
       </article>
-      <div class="actions">{children}</div>
+      <div class="actions">
+        <div class="pair">
+          <Share calm={!fresh} {...{ rune, text, day, words, tag }} />
+          {children}
+        </div>
+        <div class="foot">
+          {until && <p class="until">{until}</p>}
+          <a class="quiet" href="#/about">{words.about}</a>
+        </div>
+      </div>
     </main>
   );
 }

@@ -5,15 +5,20 @@ import wood3 from "./art/linen-3.webp";
 import wood4 from "./art/linen-4.webp";
 
 // Four cuts of wood. Every slip on the table is a copy of one of them. Coordinates run down the grain.
-const cuts = [
+export const cuts = [
   { wood: wood1, edge: "M15 3L43 2L91 3Q105 3 106 18L107 64L106 101L107 142Q106 155 94 157L66 158L17 157Q4 156 3 143L2 118L3 60L2 20Q2 5 15 3Z" },
   { wood: wood2, edge: "M18 2L81 2L95 3Q106 5 106 16L107 73L106 135Q106 155 94 157L22 158Q6 157 4 144L3 102L2 37L3 16Q5 3 18 2Z" },
   { wood: wood3, edge: "M14 4L49 2L92 3Q105 4 106 17L107 107L106 144Q105 157 92 157L38 158L15 157Q3 155 3 143L2 96L3 17Q4 6 14 4Z" },
   { wood: wood4, edge: "M16 3L75 2L95 4Q105 5 106 18L107 94L106 137Q106 157 91 157L24 158Q3 157 3 142L2 62L3 18Q4 4 16 3Z" },
 ];
 
-const splinters =
+export const splinters =
   "M10 158l2 5m2-4 1 4m5-4 1 5m1-5 1 4m4-4 1 5m6-6 1 6m6-6 2 6m2-5 1 6m8-6 1 6m1-6 2 6m8-7 1 7m3-6 2 6m9-7 1 6m6-6 1 6m2-6 2 5m4-6 2 4";
+
+export const scratches = {
+  light: "M6 22L5 118M11 7L28 5L67 5M4 121L6 145L8 149M76 5L92 6",
+  dark: "M100 149L104 143L103 122M92 154L65 155L43 154M103 89L104 66",
+};
 
 function Ramp({ id, stops, ...line }: { id: string; stops: [number, string, number?][] } & SVGAttributes<SVGLinearGradientElement>) {
   return (
@@ -48,8 +53,8 @@ export function Masters() {
                 <image width="110" height="160" href={wood} />
                 <use href={`#cut${i}`} fill="url(#polish)" stroke="url(#bevel)" stroke-width="10" />
                 <use href={`#cut${i}`} stroke="url(#lip)" fill="none" stroke-width="3" />
-                <path d="M6 22L5 118M11 7L28 5L67 5M4 121L6 145L8 149M76 5L92 6" stroke="#fff9dc" opacity=".38" stroke-width="1.15" fill="none" />
-                <path d="M100 149L104 143L103 122M92 154L65 155L43 154M103 89L104 66" fill="none" stroke="var(--edge-dark)" opacity=".46" stroke-width="1.1" />
+                <path d={scratches.light} stroke="#fff9dc" opacity=".38" stroke-width="1.15" fill="none" />
+                <path d={scratches.dark} fill="none" stroke="var(--edge-dark)" opacity=".46" stroke-width="1.1" />
               </g>
             </g>
           </>

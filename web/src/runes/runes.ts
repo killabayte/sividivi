@@ -35,5 +35,6 @@ export const runes = {
 } satisfies Record<string, Sign>;
 
 export type Rune = keyof typeof runes;
+export const ids = Object.keys(runes) as Rune[];
 /** What a rune says in one language. */
 export type Text = Record<"name" | "sign" | "essence" | "day" | "question", string>;
