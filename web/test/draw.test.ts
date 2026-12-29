@@ -17,7 +17,7 @@ test("25,000 casts repeat no rune, put each one everywhere equally often and tur
   // 1,000 are expected. 20% off is more than six standard deviations: a fair draw fails here less than once in a million runs.
   for (const place of seen) for (const [id, times] of place) assert.ok(Math.abs(times - 1000) < 200, `${id}: ${times}`);
   // Also more than six standard deviations. A rune that looks the same upside down is never called reversed.
-  assert.equal(ids.filter(canReverse).length, 15);
+  assert.deepEqual(ids.filter((id) => !canReverse(id)), ["gebo", "hagalaz", "naudiz", "isa", "jera", "eihwaz", "sowilo", "ingwaz", "dagaz", "blank"]);
   for (const [id, times] of reversed) assert.ok(canReverse(id) ? Math.abs(times - 12_500) < 500 : times === 0, `${id}: ${times}`);
 });
 

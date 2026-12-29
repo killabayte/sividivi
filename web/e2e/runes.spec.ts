@@ -6,6 +6,10 @@ const stone = (page: Page, number: number) => page.getByRole("button", { name: `
 const rune = (page: Page) => page.getByRole("heading", { level: 1 });
 const kept = (page: Page) => page.evaluate(() => localStorage.getItem("sividivi:1:runes.day"));
 
+/** With nothing but ones the first stone keeps the first rune, Fehu, and every stone that can lies upside down. */
+const upsideDown = (page: Page) =>
+  page.addInitScript(() => (crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = Number(i % 4 === 0))), values)));
+
 // An ordinary day: from 31 December to 14 January the table looks different.
 test.beforeEach(({ page }) => page.clock.setFixedTime(new Date(2026, 10, 15, 12)));
 
@@ -34,18 +38,31 @@ test("the stone you touch is the stone you get", async ({ page }) => {
   expect(await changed()).toBeLessThan(0.3);
 });
 
-test("a rune can fall upside down, and it stays so", async ({ page }) => {
-  // With nothing but ones the first stone keeps the first rune, and every stone that can lies upside down.
-  await page.addInitScript(() => (crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = Number(i % 4 === 0))), values)));
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("./");
-  await button(page, "Cast the runes").click();
+test("a rune can fall upside down, and it stays so in every tab", async ({ page, context }) => {
+  const other = await context.newPage();
+  await other.clock.setFixedTime(new Date(2026, 10, 15, 12));
+  await upsideDown(page);
+  // Here every stone would fall upright.
+  await other.addInitScript(() => (crypto.getRandomValues = (values) => values));
+  for (const tab of [page, other]) {
+    await tab.emulateMedia({ reducedMotion: "reduce" });
+    await tab.goto("./");
+    await button(tab, "Cast the runes").click();
+    await expect(stone(tab, 1)).toBeEnabled();
+  }
+  await page.bringToFront();
   await stone(page, 1).click();
-  for (const again of [false, true]) {
-    if (again) await page.reload();
-    await expect(rune(page)).toHaveText("Fehu");
-    await expect(page.getByText("Rune of the day, reversed")).toBeVisible();
-    await expect(page.locator(".closing")).toHaveText(en.fehu.reversed.now);
+  await expect(rune(page)).toHaveText("Fehu");
+  expect(JSON.parse((await kept(page))!)).toMatchObject({ rune: "fehu", reversed: true });
+  await other.bringToFront();
+  await stone(other, 3).click();
+  // After that this tab has nothing but zeros too.
+  await page.addInitScript(() => (crypto.getRandomValues = (values) => values));
+  for (const tab of [page, other, page, other]) {
+    await expect(rune(tab)).toHaveText("Fehu");
+    await expect(rune(tab)).toHaveAccessibleDescription("Rune of the day, reversed");
+    await expect(tab.locator(".closing")).toHaveText(en.fehu.reversed.now);
+    await tab.reload();
   }
 });
 

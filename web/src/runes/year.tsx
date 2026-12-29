@@ -57,7 +57,9 @@ export function Year({ year, words, tag, texts }: Saying) {
   const [guest, setGuest] = useState<{ name: string; bag: Side[] } | "next">();
   const [from, setFrom] = useState<DOMRect | null>();
   const { people } = table;
-  const last = people.at(-1);
+  /** The rune that was drawn here. Its guest reads it, also when somebody has drawn in another tab since. */
+  const [own, setOwn] = useState<Rune>();
+  const last = people.find(({ rune }) => rune === own) ?? people.at(-1);
   const step = guest === "next" || (!guest && !last) ? "name" : guest ? "draw" : table.done ? "end" : "person";
 
   /** What another tab has done. Whoever finds the table full is not a guest any more, also after it was cleared. */
@@ -82,8 +84,12 @@ export function Year({ year, words, tag, texts }: Saying) {
     save("runes.year", next);
     setTable(next);
   };
-  const next = () => setGuest("next");
+  const next = () => {
+    setOwn(undefined);
+    setGuest("next");
+  };
   const finish = () => {
+    setOwn(undefined);
     setGuest(undefined);
     keep({ ...recall(), done: true });
   };
@@ -111,6 +117,7 @@ export function Year({ year, words, tag, texts }: Saying) {
             return false;
           }
           save("runes.year", { ...now, people: [...now.people, { name: guest.name, ...drawn }], done: false });
+          setOwn(drawn.rune);
           return (turning.current = true);
         }}
         onTurned={(place) => {
@@ -151,7 +158,7 @@ export function Year({ year, words, tag, texts }: Saying) {
 
   if (step === "person")
     return (
-      <Person key={people.length} guest={last!} kind={fill(words.yearRune) + (last!.reversed ? `, ${words.reversed}` : "")} text={texts[last!.rune]} words={words} from={from}>
+      <Person key={last!.rune} guest={last!} kind={fill(words.yearRune) + (last!.reversed ? `, ${words.reversed}` : "")} text={texts[last!.rune]} words={words} from={from}>
         {people.length < most && <button class="primary" onClick={next}>{words.next}</button>}
         <button class={people.length < most ? "secondary" : "primary"} onClick={finish}>{words.finish}</button>
       </Person>

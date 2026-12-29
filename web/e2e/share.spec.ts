@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import en from "../src/runes/en.json" with { type: "json" };
 
 const button = (page: Page, name: string) => page.getByRole("button", { name });
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -72,6 +73,21 @@ test("a phone gets one JPEG of the right rune in its share menu, a friend's too"
   expect(all).toMatchObject(Array(2).fill({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] }));
   expect(all.map(({ texts }) => ["Hagalaz", "Uruz"].filter((rune) => texts.includes(rune)))).toEqual([["Hagalaz"], ["Uruz"]]);
   for (const { address } of all) expect(await sizeOf(page, address)).toEqual([1080, 1350]);
+});
+
+test("the picture of a reversed rune says so and carries its own sentence", async ({ page }) => {
+  // With nothing but ones the first stone is Fehu, upside down.
+  await page.addInitScript(() => (crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = Number(i % 4 === 0))), values)));
+  await menu(page);
+  await page.goto("./");
+  await first(page).click();
+  await draw(page, 1);
+  await button(page, "Share the picture").click();
+  await expect.poll(() => shared(page)).toHaveLength(1);
+  const written = (await shared(page))[0]!.texts.join(" ");
+  expect(written).toContain("Rune of the day, reversed Fehu");
+  expect(written).toContain(en.fehu.reversed.now);
+  expect(written).not.toContain(en.fehu.now);
 });
 
 test("a closed menu is an answer, a refused one offers to save", async ({ page }) => {

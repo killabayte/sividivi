@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import en from "../src/runes/en.json" with { type: "json" };
 
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name });
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -151,6 +152,35 @@ test("two tabs never give one rune twice, and after the holidays there is no tab
   await page.reload();
   await expect(button(page, "Cast the runes")).toBeVisible();
   await expect(page.getByRole("link", { name: "New Year’s table" })).toHaveCount(0);
+});
+
+test("whoever turns a stone reads that rune, also when somebody draws in another tab meanwhile", async ({ page, context }) => {
+  const other = await context.newPage();
+  // With nothing but ones the first stone is Fehu, upside down. With zeros every rune moves one place back, and all are upright.
+  await page.addInitScript(() => (crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = Number(i % 4 === 0))), values)));
+  await other.addInitScript(() => (crypto.getRandomValues = (values) => values));
+  await other.emulateMedia({ reducedMotion: "reduce" });
+  for (const [tab, name] of [[page, "Ann"], [other, "Bo"]] as const) {
+    await tab.clock.setFixedTime(new Date(2027, 0, 1, 12));
+    await tab.goto("./#/year");
+    await tab.getByLabel("Your name").fill(name);
+    await button(tab, "Choose a rune").click();
+    await expect(tab.locator(".cast:enabled")).toHaveCount(25);
+  }
+  await page.bringToFront();
+  await page.getByRole("button", { name: "Rune 1", exact: true }).click();
+  await page.evaluate(() => document.getAnimations().forEach((motion) => motion.pause()));
+  await other.bringToFront();
+  await other.getByRole("button", { name: "Rune 10", exact: true }).click();
+  await expect(heading(other)).toHaveText("Bo");
+  await expect(other.locator("#rune")).toHaveText("Isa");
+  await page.bringToFront();
+  await page.evaluate(() => document.getAnimations().forEach((motion) => motion.play()));
+  await expect(heading(page)).toHaveText("Ann");
+  await expect(heading(page)).toHaveAccessibleDescription("Rune for 2027, reversed Fehu");
+  await expect(page.locator(".closing")).toHaveText(en.fehu.reversed.ahead);
+  await button(page, "Finish").click();
+  await expect(page.locator(".print > img")).toHaveAttribute("alt", "Ann: Fehu, reversed; Bo: Isa");
 });
 
 test("the host learns nothing about a name, not even its alphabet", async ({ browser, baseURL }) => {

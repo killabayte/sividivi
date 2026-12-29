@@ -16,7 +16,7 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 
 ## 2. Runes
 
-24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. A stone can fall upside down, also the owner's choice and a modern custom: 15 of the runes look different then, the other nine look the same, and the blank one has no top. Uncertain names and meanings, for example Perthro, are marked as uncertain.
+24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. A stone can fall upside down, also the owner's choice and a modern custom: 15 runes do. Eight look the same either way, the blank one has no top, and Sowilo, which was cut both ways round, always falls upright. Uncertain names and meanings, for example Perthro, are marked as uncertain.
 
 | Mode | Positions | Label |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Stored: name, argon2id hash of the password, hash of the recovery code, settings
 - **The address is state.** What a browser stored under one address does not follow a redirect to another one. So the own domain is attached to Pages before people build up a history, and if the holiday release has to use the Pages address, About says so. The later server takes over exactly the same scheme, host and storage keys.
 - **With accounts:** one Go binary with the embedded client, SQLite, Caddy for HTTPS, Docker Compose on one DigitalOcean server in Frankfurt.
 - **API:** `POST /api/register`, `/api/login`, `/api/recover`, `/api/logout`; `GET`, `PATCH`, `DELETE /api/me`; `GET /api/me/export`; `GET`, `POST`, `DELETE /api/readings`.
-- **Data:** `users`, `sessions`, `readings (id, user_id, kind, payload, created)`. The payload holds only what was drawn and the version of the texts, for example `{"v":1,"mode":3,"runes":[4,10,6]}`. The text itself comes from the files.
+- **Data:** `users`, `sessions`, `readings (id, user_id, kind, payload, created)`. The payload holds only what was drawn and the version of the texts, for example `{"v":1,"mode":3,"runes":[4,10,6],"reversed":[true,false,false]}`. The text itself comes from the files.
 - **Security:** HTTPS, strict CSP, `HttpOnly; Secure; SameSite=Lax` cookie and an Origin check, limits on sign-in attempts, a nightly encrypted copy of the database outside the server, kept for seven days. The privacy notice says so, and a restore must not bring deleted accounts back.
 - **Tests, few and useful:** unit tests of the three oracles, a check that no text is missing in an enabled language, a few browser tests of the main path. GitHub Actions runs them on every pull request.
 

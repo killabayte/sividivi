@@ -33,7 +33,10 @@ export const runes = {
 export type Rune = keyof typeof runes;
 export const ids = Object.keys(runes) as Rune[];
 export const isRune = (value: unknown): value is Rune => typeof value === "string" && Object.hasOwn(runes, value);
-/** These look different upside down. The other nine look the same, and the blank one has no top. */
+/**
+ * Only these fall upside down. Eight others look the same then, and the blank one has no top. Sowilo, with its four
+ * strokes, would only be mirrored: it was cut both ways round, so it is read one way.
+ */
 const twoWays: readonly Rune[] = [
   "fehu", "uruz", "thurisaz", "ansuz", "raido", "kenaz", "wunjo", "perthro", "algiz", "tiwaz", "berkana", "ehwaz", "mannaz", "laguz", "othala",
 ];
