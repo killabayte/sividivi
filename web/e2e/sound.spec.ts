@@ -36,17 +36,43 @@ test.beforeEach(({ context }) => context.addInitScript(() => {
   };
 }));
 
-test("nothing is asked for or heard until it is switched on", async ({ page }) => {
+/** Somebody who has chosen "No music" before. */
+const withoutMusic = (page: Page) => page.addInitScript(() => localStorage.setItem("sividivi:1:music", '"none"'));
+
+test("the road to the inn begins with the first touch, and silence stays when it is chosen", async ({ page }) => {
+  const names = asked(page);
+  await page.goto("./");
+  await page.waitForLoadState("networkidle");
+  expect(names).toEqual([]);
+  await button(page, "Cast the runes").click();
+  await expect.poll(async () => (await heard(page)).length).toBe(2);
+  expect(new Set(names)).toEqual(new Set(["road", "fire"]));
+  await button(page, "Sound").click();
+  await expect(tune(page, "Road to the inn")).toBeChecked();
+  await expect(box(page)).not.toBeChecked();
+  await tune(page, "No music").check();
+  await expect.poll(() => awake(page)).toBe(false);
+
+  await page.reload();
+  names.length = 0;
+  await button(page, "Cast the runes").click();
+  await button(page, "Rune 8").click();
+  await expect(page.getByText("Rune of the day")).toBeVisible();
+  expect(names).toEqual([]);
+  expect(await heard(page)).toEqual([]);
+});
+
+test("a browser that can't show the panel stays silent", async ({ page }) => {
+  await page.addInitScript(() => {
+    const { supports } = CSS;
+    CSS.supports = (...what: [string]) => !what[0].includes(":popover-open") && supports.apply(CSS, what);
+  });
   const names = asked(page);
   await page.goto("./");
   await button(page, "Cast the runes").click();
   await button(page, "Rune 8").click();
   await expect(page.getByText("Rune of the day")).toBeVisible();
-  await button(page, "Sound").click();
-  await expect(tune(page, "No music")).toBeChecked();
-  await expect(box(page)).not.toBeChecked();
   expect(names).toEqual([]);
-  expect(await heard(page)).toEqual([]);
 });
 
 test("the music stays after a reload, and no tune begins after it was switched off", async ({ page, context }) => {
@@ -66,7 +92,7 @@ test("the music stays after a reload, and no tune begins after it was switched o
   await button(page, "Sound").click();
   await expect(tune(page, "By the hearth")).toBeChecked();
   await expect(box(page)).not.toBeChecked();
-  expect(new Set(names.splice(0))).toEqual(new Set(["hearth", "fire", "fall", "touch", "stone", "wood"]));
+  expect(new Set(names.splice(0))).toEqual(new Set(["road", "hearth", "fire", "fall", "touch", "stone", "wood"]));
 
   // It is switched off in the moment between the start and the first note.
   await page.reload();
@@ -106,6 +132,7 @@ test("of two windows only the one touched last is heard", async ({ page, context
 
 test("the stones are heard when they fall and when one lies in its place", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await withoutMusic(page);
   const names = asked(page);
   await page.goto("./");
   await button(page, "Sound").click();
@@ -124,6 +151,7 @@ test("the stones are heard when they fall and when one lies in its place", async
 });
 
 test("a stone that is switched off while it turns lies down in silence", async ({ page }) => {
+  await withoutMusic(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("./");
   await button(page, "Sound").click();
@@ -154,15 +182,11 @@ test("a sound that can't be loaded stops nothing", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-test("a device that remembers a piece from before is silent and can choose anew", async ({ page }) => {
+test("a device that remembers a piece from before gets the road, and the fire comes before the players", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("sividivi:1:music", '"fjord"'));
-  const names = asked(page);
   await page.goto("./");
   await button(page, "Sound").click();
-  await expect(tune(page, "No music")).toBeChecked();
-  expect(names).toEqual([]);
-  await tune(page, "Road to the inn").check();
-  // The fire is there first, the players begin a little later.
+  await expect(tune(page, "Road to the inn")).toBeChecked();
   await expect.poll(async () => (await heard(page)).length).toBe(2);
   const [fire, piece] = await heard(page);
   expect(piece!.from).toBeGreaterThan(fire!.from + 1);
