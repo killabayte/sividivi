@@ -58,8 +58,8 @@ function gather() {
 if (stones) gather();
 
 let output: AudioContext | undefined;
-/** Of several windows only the one that was touched or shown last is heard. */
-let windows: BroadcastChannel | undefined, elsewhere = false;
+/** Of several windows only the one that was touched or shown last is heard. `claim` is the latest one they know of. */
+let windows: BroadcastChannel | undefined, elsewhere = false, claim = 0;
 const away = () => document.hidden || elsewhere;
 /** A browser lets a page sound only after a touch. */
 function wake() {
@@ -70,12 +70,16 @@ function wake() {
     return;
   }
   windows ??= Object.assign(new BroadcastChannel("sividivi:sound"), {
-    onmessage: () => {
+    onmessage: ({ data }: MessageEvent<number>) => {
+      // Two windows shown together hear each other late, so the earlier claim gives way.
+      if (data < claim) return;
+      claim = data;
       elsewhere = true;
       rest();
     },
   });
-  windows.postMessage("mine");
+  // The fraction tells apart two claims of one millisecond.
+  windows.postMessage((claim = Math.max(Date.now(), claim) + Math.random()));
   elsewhere = false;
   if (stones) gather();
   hum();
