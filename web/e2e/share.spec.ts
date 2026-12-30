@@ -19,21 +19,22 @@ const known = (page: Page, value = 0) =>
   }, value);
 
 type Answer = "taken" | "closed" | "refused";
-/** `texts` is everything written on a picture since the last one that was shared. */
-type Shared = { name: string; type: string; keys: string[]; address: string; texts: string[] };
+/** `texts` is everything written on a picture since the last one that was shared, and `lows` says how far down each of them stands. */
+type Shared = { name: string; type: string; keys: string[]; address: string; texts: string[]; lows: number[] };
 /** A share menu that writes down what it gets and answers as told, one answer after the other. */
 const menu = (page: Page, ...answers: Answer[]) =>
   page.addInitScript((answers) => {
-    const shared: Shared[] = [], texts: string[] = [], write = CanvasRenderingContext2D.prototype.fillText;
+    const shared: Shared[] = [], texts: string[] = [], lows: number[] = [], write = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (...what) {
       texts.push(what[0]);
+      lows.push(what[2]);
       write.apply(this, what);
     };
     Object.assign(window, { shared });
     navigator.canShare = () => true;
     navigator.share = async (what) => {
       const [file] = what!.files!;
-      shared.push({ name: file!.name, type: file!.type, keys: Object.keys(what!), address: URL.createObjectURL(file!), texts: texts.splice(0) });
+      shared.push({ name: file!.name, type: file!.type, keys: Object.keys(what!), address: URL.createObjectURL(file!), texts: texts.splice(0), lows: lows.splice(0) });
       const answer = answers[shared.length - 1] ?? "taken";
       if (answer !== "taken") throw new DOMException("", answer === "closed" ? "AbortError" : "NotAllowedError");
     };
@@ -45,6 +46,16 @@ const sizeOf = (page: Page, address: string) =>
     await img.decode();
     return [img.naturalWidth, img.naturalHeight];
   }, address);
+
+/** Says that the picture holds the whole story, with room for one line under it. */
+async function holds(page: Page, { texts, lows, address }: Shared, { legend, now }: { legend: string; now: string }) {
+  expect(texts.join(" ")).toContain(`${legend.replace(/\s+/g, " ")} ${now}`);
+  const [width, height] = await sizeOf(page, address);
+  expect(width).toBe(1080);
+  const left = height! - lows[texts.findLastIndex((row) => now.endsWith(row))]!;
+  expect(left).toBeGreaterThan(130);
+  expect(left).toBeLessThan(165);
+}
 
 /** Says that the page has come to rest in the reading of this rune. */
 const reads = async (page: Page, rune: string) => {
@@ -74,9 +85,8 @@ test("a phone gets one JPEG of the right rune in its share menu", async ({ page 
   const [picture] = await shared(page);
   // The name of the file says no rune: it stays in the list of downloads.
   expect(picture).toMatchObject({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] });
-  // Wunjo has a short legend, and the picture keeps its usual height.
   expect(picture!.texts).toContain("Wunjo");
-  expect(await sizeOf(page, picture!.address)).toEqual([1080, 1350]);
+  await holds(page, picture!, en.wunjo);
 });
 
 test("the picture of a reversed rune says so and carries its whole story", async ({ page }) => {
@@ -88,14 +98,10 @@ test("the picture of a reversed rune says so and carries its whole story", async
   await draw(page, 1);
   await button(page, "Share the picture").click();
   await expect.poll(() => shared(page)).toHaveLength(1);
-  const written = (await shared(page))[0]!.texts.join(" ");
+  const [picture] = await shared(page), written = picture!.texts.join(" ");
   expect(written).toContain("Rune of the day, reversed Fehu");
-  expect(written).toContain(`${en.fehu.reversed.legend.replace(/\s+/g, " ")} ${en.fehu.reversed.now}`);
+  await holds(page, picture!, en.fehu.reversed);
   expect(written).not.toContain(en.fehu.now);
-  // The story is too long for the usual picture, so this one is taller.
-  const [width, height] = await sizeOf(page, (await shared(page))[0]!.address);
-  expect(width).toBe(1080);
-  expect(height).toBeGreaterThan(1500);
 });
 
 test("a closed menu is an answer, a refused one offers to save", async ({ page }) => {
@@ -124,7 +130,7 @@ test("a browser without the menu saves the picture", async ({ page }) => {
   await draw(page, 7);
   const [saved] = await Promise.all([page.waitForEvent("download"), button(page, "Save the picture").click()]);
   expect(saved.suggestedFilename()).toBe("SiviDivi-2026-11-15.jpg");
-  expect(await sizeOf(page, `data:image/jpeg;base64,${readFileSync(await saved.path()).toString("base64")}`)).toEqual([1080, 1350]);
+  expect((await sizeOf(page, `data:image/jpeg;base64,${readFileSync(await saved.path()).toString("base64")}`))[0]).toBe(1080);
 });
 
 test("a picture that did not come out can be tried again, and one in the old language cannot be shared", async ({ page }) => {

@@ -14,7 +14,7 @@ export type Card = Drawn & {
 type Brush = CanvasRenderingContext2D;
 type Stops = [number, string][];
 
-// 4:5 stays whole in the chats, and the words are readable in a bubble of 300 pixels. A long story makes the picture taller.
+// The story decides how tall the picture is.
 const W = 1080, mid = W / 2;
 const ink = "#29241e", accent = "#88331d", muted = "#574e43";
 const serif = '"Source Serif 4 Variable"', sans = '"Golos Text Variable"';
@@ -140,44 +140,33 @@ export async function day({ kind, name, sign, legend, closing, date, address, ..
   const faces = [font(61), font(61, serif, "italic"), font(46, sans)].map((face) => letters(face, words));
   const [{ threads, sun, stalks, still }, carved] = await Promise.all([objects(), face(drawn.piece, drawn), ...faces]);
 
-  const width = 938, gap = 18;
+  const width = 938, gap = 18, size = 42, step = size * 1.21, top = 578;
   const ruler = document.createElement("canvas").getContext("2d")!;
-  const set = (size: number) => {
-    ruler.font = font(size);
-    const tale = legend.split("\n\n").map((part) => wrap(ruler, part, width));
-    ruler.font = font(size, serif, "italic");
-    const last = wrap(ruler, closing, width);
-    return { size, tale, last, height: (tale.flat().length + last.length) * size * 1.21 + (tale.length - 1) * gap + 24 };
-  };
-  // A longer legend takes its space from the stone before the type gets smaller. A whole story makes the picture taller.
-  const long = set(36).height > 640;
-  let text = set(long ? 42 : 50);
-  while (!long && text.height > 640) text = set(text.size - 1);
-  const { size, tale, last, height } = text;
-  const H = long ? Math.ceil(height) + 710 : 1350;
-  const top = H - 132 - height;
+  ruler.font = font(size);
+  const tale = legend.split("\n\n").map((part) => wrap(ruler, part, width));
+  ruler.font = font(size, serif, "italic");
+  const last = wrap(ruler, closing, width);
+  const H = Math.ceil(top + (tale.flat().length + last.length) * step + (tale.length - 1) * gap + 156);
 
   const c = linen(threads, H);
   lay(c, still, 12, 236, 640, 4, 180);
   lay(c, stalks, 965, 300, 460, -3, 45);
   label(c, kind, mid, 95, font(46, sans, 500), muted, 530);
-  const board = Math.min(344, (top - 330) / 1.55);
-  const center = (top - 48) / 2;
-  lay(c, carved, mid, center, board * 1.6, -6);
+  lay(c, carved, mid, 265, 256, -6);
   label(c, name, mid, top - 92, font(100, serif, 500), ink, 900);
   label(c, sign, mid, top - 31, font(44, sans, 600), accent, 932);
   let y = top + size * 0.85;
   for (const part of tale) {
     for (const row of part) {
       label(c, row, mid, y, font(size), ink, width);
-      y += size * 1.21;
+      y += step;
     }
     y += gap;
   }
   y += 24 - gap;
   for (const row of last) {
     label(c, row, mid, y, font(size, serif, "italic"), accent, width);
-    y += size * 1.21;
+    y += step;
   }
   footer(c, sun, address, date);
   return file(c);
