@@ -7,11 +7,13 @@ const effects = ["fall", "touch", "stone", "wood"] as const;
 export type Effect = (typeof effects)[number];
 type Choice = { music: Tune; stones: boolean };
 
-/** Silent until somebody switches it on. The music and the stones don't depend on each other, the device keeps both choices. */
-const read = (): Choice => ({
-  music: load<Tune>("music", "none", (value): value is Tune => tunes.some((tune) => tune === value)),
+/** Without popovers there is no panel to switch the sound off in, see style.css. */
+const hasPanel = CSS.supports("selector(:popover-open)");
+/** A new visitor hears the road from the first touch, the stones only when they switch them on. The two don't depend on each other, the device keeps both choices. */
+const read = (): Choice => hasPanel ? {
+  music: load<Tune>("music", "road", (value): value is Tune => tunes.some((tune) => tune === value)),
   stones: load("stones", false, (value) => typeof value === "boolean"),
-});
+} : { music: "none", stones: false };
 let { music, stones } = read();
 export const chosen = (): Choice => ({ music, stones });
 export function choose(next: Partial<Choice>) {
