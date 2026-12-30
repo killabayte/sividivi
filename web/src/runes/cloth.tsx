@@ -28,6 +28,11 @@ const scattered = places.map(([x, y, turn, wideX, wideY, wideTurn]) => ({
   "--fx": `${(183 - x) * 0.6}px`, "--fy": `${(217 - y) * 0.6}px`,
 }));
 
+/** When the 25 stones land, in milliseconds: at the knocks of `fall.m4a`, several at a loud one. */
+const knocks = [400, 400, 400, 450, 550, 550, 600, 680, 750, 880, 880, 980, 980, 1050, 1100, 1190, 1280, 1280, 1360, 1360, 1420, 1530, 1680, 1740, 1780];
+/** How long a stone flies before it touches the cloth, see `fall` in style.css. */
+const flight = 350;
+
 /** When everything inside lies still, also when the motion was cut short or there is none. */
 const still = (element: Element) => Promise.allSettled(element.getAnimations({ subtree: true }).map((motion) => motion.finished));
 
@@ -114,7 +119,7 @@ export function Cloth({ bag, touched, title, places, label, name, onTouch, onTur
               aria-label={picked ? name(bag[i]!) : `${label} ${i + 1}`}
               aria-disabled={picked}
               disabled={state !== "landed" || full}
-              style={{ ...style, "--late": `${((i * 7) % bag.length) * 20}ms` }}
+              style={{ ...style, "--late": `${knocks[(i * 7) % knocks.length]! - flight}ms` }}
               onClick={(event) => touch(i, event.currentTarget)}
             >
               <span class="lift">
