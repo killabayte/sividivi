@@ -41,6 +41,16 @@ const written = (day: string, tag: string) =>
 
 type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text> };
 
+/** On a phone the header has no room for the way to the biorhythms. */
+function Links({ words }: { words: Words }) {
+  return (
+    <div class="links">
+      <a class="quiet part" href="biorhythms/">{words.biorhythms}</a>
+      <a class="quiet" href="#/about">{words.about}</a>
+    </div>
+  );
+}
+
 /** The runes of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
 export function Runes({ day, look, about, words, tag, texts }: Saying & { look: () => void; about: boolean }) {
   // Each spread answers once a day.
@@ -145,7 +155,7 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
         <div class="choices">
           {spread}
           <button class="primary" onClick={spill}>{words.cast}</button>
-          <a class="quiet" href="#/about">{words.about}</a>
+          <Links words={words} />
         </div>
       </section>
     </main>
@@ -202,7 +212,7 @@ function Reading({ drawn: { rune, reversed, piece }, text, day, words, tag, from
         <Share picture={picture} words={words} />
         <div class="foot">
           <p class="until">{words.until}</p>
-          <a class="quiet" href="#/about">{words.about}</a>
+          <Links words={words} />
         </div>
       </div>
     </main>
@@ -239,7 +249,7 @@ function Several({ drawn, places, words, texts, from }: {
       })}
       <div class="actions foot">
         <p class="until">{words.untilSeveral}</p>
-        <a class="quiet" href="#/about">{words.about}</a>
+        <Links words={words} />
       </div>
     </main>
   );

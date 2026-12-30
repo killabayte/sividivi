@@ -26,3 +26,12 @@ export function save(key: string, value: unknown) {
     refused.set(key, text);
   }
 }
+
+export function forget(key: string) {
+  refused.delete(key);
+  try {
+    localStorage.removeItem(prefix + key);
+  } catch {
+    // It was never kept.
+  }
+}

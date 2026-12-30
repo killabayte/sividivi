@@ -10,13 +10,11 @@ import { useToday } from "./runes/today.ts";
 import uk from "./runes/uk.json" with { type: "json" };
 import { Sounds } from "./sounds.tsx";
 import { load, save } from "./store.ts";
-import { ready, tabOf } from "./tabs.ts";
 
 const runeTexts: Record<Language, Record<Rune, Text>> = { en, uk, cis };
 
 export function App() {
   const [hash, setHash] = useState(location.hash);
-  const tab = tabOf(hash);
   const [language, setLanguage] = useState<Language>(() => load("language", pick(navigator.languages), isLanguage));
   const [day, look] = useToday();
   const page = hash === "#/about" ? "about" : "runes";
@@ -49,6 +47,7 @@ export function App() {
           <img class="mark" src={mark} alt="" width="40" height="40" />
           SiviDivi
         </a>
+        <a class="quiet part" href="biorhythms/">{words.biorhythms}</a>
         <Sounds words={words} />
         <label class="language">
           <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
@@ -69,11 +68,6 @@ export function App() {
         </label>
       </header>
       <Runes key={day} about={page === "about"} texts={runeTexts[language]} {...{ day, look, words, tag }} />
-      {ready.length > 1 && (
-        <nav aria-label={words.tabs}>
-          {ready.map(({ id, word }) => <a href={`#/${id}`} aria-current={id === tab ? "page" : undefined}>{words[word]}</a>)}
-        </nav>
-      )}
     </>
   );
 }

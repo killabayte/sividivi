@@ -1,0 +1,806 @@
+{
+ "moments": {
+  "on": [
+   "tomorrow",
+   "on Monday",
+   "on Tuesday",
+   "on Wednesday",
+   "on Thursday",
+   "on Friday",
+   "on Saturday",
+   "on Sunday",
+   "on {date}"
+  ],
+  "by": [
+   "by tomorrow",
+   "by Monday",
+   "by Tuesday",
+   "by Wednesday",
+   "by Thursday",
+   "by Friday",
+   "by Saturday",
+   "by Sunday",
+   "by {date}"
+  ],
+  "until": [
+   "until tomorrow",
+   "until Monday",
+   "until Tuesday",
+   "until Wednesday",
+   "until Thursday",
+   "until Friday",
+   "until Saturday",
+   "until Sunday",
+   "until {date}"
+  ],
+  "for": [
+   "for tomorrow",
+   "for Monday",
+   "for Tuesday",
+   "for Wednesday",
+   "for Thursday",
+   "for Friday",
+   "for Saturday",
+   "for Sunday",
+   "for {date}"
+  ]
+ },
+ "title": {
+  "0Up": [
+   "Almost no charge, but a rise is coming",
+   "Nearly empty, but you’ll have more charge in three days"
+  ],
+  "0Flat": [
+   "Right at the bottom, and barely changing",
+   "Almost no charge, and the next few days look the same"
+  ],
+  "0Down": [
+   "Almost no charge, and it’s still falling",
+   "Very little charge left, and it’s running out"
+  ],
+  "1Up": [
+   "Not much charge, but it’s rising",
+   "A long way from half full, but on the way up"
+  ],
+  "1Flat": [
+   "Not much charge, and it’s barely changing",
+   "Less than a third charged, and staying there for now"
+  ],
+  "1Down": [
+   "Not much charge, and it’s going down",
+   "Less than a third charged, and still falling"
+  ],
+  "2Up": [
+   "About a third charged, and rising",
+   "Below the halfway mark, but on the way up"
+  ],
+  "2Flat": [
+   "About a third charged, and barely changing",
+   "Below the halfway mark, and staying there for now"
+  ],
+  "2Down": [
+   "About a third charged, and falling",
+   "Below the halfway mark, and still dropping"
+  ],
+  "3Up": [
+   "About half charged, and rising",
+   "Around the middle, and climbing"
+  ],
+  "3Flat": [
+   "About half charged, and barely changing",
+   "Holding steady around the middle"
+  ],
+  "3Down": [
+   "About half charged, and falling",
+   "Around the middle, but on the way down"
+  ],
+  "4Up": [
+   "More than half charged, and rising",
+   "Plenty of charge, and more on the way"
+  ],
+  "4Flat": [
+   "More than half charged, and barely changing",
+   "Plenty of charge, and it’s staying that way for now"
+  ],
+  "4Down": [
+   "More than half charged, but falling",
+   "Plenty of charge, but it’s going down"
+  ],
+  "5Up": [
+   "Almost fully charged, and still rising",
+   "Loads of charge, and even more to come"
+  ],
+  "5Flat": [
+   "Almost fully charged, and holding",
+   "Right at the top, and barely changing"
+  ],
+  "5Down": [
+   "Almost fully charged, but a drop is coming",
+   "Loads of charge, but you’ll have less in three days"
+  ]
+ },
+ "day": {
+  "lll": [
+   "Everything’s an effort today: getting up, making conversation, answering a message. Pick the simplest thing and go easy on yourself.",
+   "You want peace and quiet today, and no decisions at all. Skip the cleaning and cancel any plans to meet people."
+  ],
+  "llm": [
+   "You can think just fine, but walking anywhere or smiling at guests is the last thing you want. Find a quiet job you can do sitting down.",
+   "You’ll get through your inbox all right, but a brisk walk or a noisy dinner would be too much today."
+  ],
+  "llh": [
+   "Your head’s working brilliantly, but you don’t feel like moving or seeing anyone. Find a quiet room and one interesting problem.",
+   "A long, difficult article will make sense straight away, but visiting people will wear you out. Avoid crowds and rushing about."
+  ],
+  "lml": [
+   "A chat over tea is nice today, but errands and paperwork are hard going. Keep things simple.",
+   "You’re in a calm mood, but even small jobs look big. Leave whatever’s heavy or complicated for later."
+  ],
+  "lmm": [
+   "Anything you do sitting down goes fine, but stairs and rushing about wear you out. Plan the day so that you walk less.",
+   "Talking and thinking are no trouble, but being on your feet is. Do everything you can sitting down."
+  ],
+  "lmh": [
+   "Your head’s working brilliantly, but your body wants to stay put. You could plan a house move to the last detail, but let the boxes wait.",
+   "You can easily untangle what’s got everyone else confused, but you won’t want to run anywhere with it. Sort things out by phone."
+  ],
+  "lhl": [
+   "You feel like chatting and laughing, not running or doing sums. It’s a good day to simply be with people.",
+   "You could listen and joke all day, but sport and paperwork just won’t happen. Do the simple things and give the evening to your loved ones."
+  ],
+  "lhm": [
+   "Talking comes easily and thinking is fine, but getting around is hard. Invite people over rather than trekking across town.",
+   "You could reach an agreement with anyone today, but five flights of stairs are another matter. Arrange to meet close to home."
+  ],
+  "lhh": [
+   "Ideas come easily, and so do the words, but your body wants to stay put. Talk, explain, persuade, and leave the running around for later.",
+   "You’re great company today, just not for a hike. Meet over a meal, not at the gym."
+  ],
+  "mll": [
+   "Working with your hands is easier today than thinking or talking. Washing a window is fine, but an argument or a long form will drain you.",
+   "Calls and messages are a chore today, but watering the plants or tidying a cupboard is actually nice. It’s fine to switch off your phone."
+  ],
+  "mlm": [
+   "Things are going fine, but people wear you out today. Pick something you can do without much talking.",
+   "You can do almost anything today except smile when you don’t feel like it. Choose something where nobody needs entertaining."
+  ],
+  "mlh": [
+   "You’ll untangle complicated things with ease, but you don’t feel like chatting at all. Shut the door and do something that needs quiet.",
+   "You’ll spot the weak point in someone’s plan at once, but it’ll be hard to say so kindly. Write it down now and tell them later."
+  ],
+  "mml": [
+   "It’s an ordinary day, except that you might forget your keys or miss your stop. Choose jobs you could do in your sleep.",
+   "Chatting with a neighbour is nice today, but reading the small print is hard. Leave complicated paperwork alone."
+  ],
+  "mmm": [
+   "Everything’s in balance today: walking, talking and thinking are all equally easy. You can do a little of everything.",
+   "Nothing’s getting in your way, so the day suits any ordinary job. Pick the one you’d most like to finish."
+  ],
+  "mmh": [
+   "Your head’s at its best today, and everything else is as usual. Do the hard part first, then relax.",
+   "Where others have got lost, you can see a shortcut. Sort out the thing that’s been annoying everyone."
+  ],
+  "mhl": [
+   "You’re in a good mood today, but it’s hard to concentrate. Choose things where people matter more than paperwork.",
+   "Seeing friends or going for a walk is easy, but a three-page manual would ruin your day. Leave it for another time."
+  ],
+  "mhm": [
+   "You could win anyone over today, and everything else is as usual. If something needs settling, do it in person.",
+   "You’re in a good mood, with plenty to spare for others. Get your usual jobs done and keep the evening for friends."
+  ],
+  "mhh": [
+   "Talking and thinking both come easily today. It’s a good day to share your idea and answer questions on the spot.",
+   "People and hard questions both interest you today. Talk through something you’ve been disagreeing about for a long time."
+  ],
+  "hll": [
+   "Anything physical goes smoothly, while talking and paperwork get on your nerves. Choose jobs you can do in silence.",
+   "Walking five kilometres is easier today than answering one email. Start by getting moving, and let the emails wait."
+  ],
+  "hlm": [
+   "You’re light on your feet and thinking is fine, but people wear you out. Choose things you can do without helpers.",
+   "Anything that needs your hands and a little attention goes well. Leave parties and new people for another day."
+  ],
+  "hlh": [
+   "You’re quick on your feet and quick to think, but short on patience with people. Tackle something difficult by yourself.",
+   "You’re up to a tricky problem and a heavy backpack, but not to other people’s advice. Choose things where you’re the one who decides."
+  ],
+  "hml": [
+   "Cleaning, fixing and walking are easy today, but paperwork can’t hold your attention. Choose work you do with your hands.",
+   "You’re light on your feet, but your attention soon wanders. Take on familiar work that your hands can do by themselves."
+  ],
+  "hmm": [
+   "You can’t sit still today, but otherwise it’s an ordinary day. Anything that means walking, carrying or building will go well.",
+   "Even climbing the stairs feels good today. Run all your errands in one go."
+  ],
+  "hmh": [
+   "Your body and your head are both in great shape, and you feel calm. Choose something that needs both a plan and a pair of hands.",
+   "Whatever you think up today, you can also make. You’d only need helpers for the company."
+  ],
+  "hhl": [
+   "Sitting over paperwork is unbearable today, but you’re at your best with people and on the move. Go where it’s loud and fun.",
+   "You could get anyone off the sofa today, but working out the route is hard. Take people somewhere you’ve already been."
+  ],
+  "hhm": [
+   "You can get a lot done today and still have plenty left for people. Plan a fuller day than usual, or you’ll get bored.",
+   "You feel like moving and laughing, and thinking’s no trouble either. Anything you do together and on your feet will go well."
+  ],
+  "hhh": [
+   "Everything’s easy today: running, reaching agreements, making sense of hard things. Have a go at something you wouldn’t usually dare to.",
+   "A heavy bag, a difficult talk, a tangled problem: none of it will stop you today. Don’t waste a day like this on little things."
+  ]
+ },
+ "ahead": {
+  "0Up": [
+   "One thing is enough for today, and big plans can wait: {by} your charge will be up to {percent}%.",
+   "Rest and don’t push yourself: {on} your charge will be {percent}%."
+  ],
+  "0Flat": [
+   "Don’t plan anything extra: {on} your charge will be {percent}%.",
+   "Do what you really have to, then rest: your charge will barely change, and {on} it’ll be {percent}%."
+  ],
+  "0Down": [
+   "Cancel whatever you can: {on} you’ll hit the bottom at {percent}%.",
+   "Do the one thing that matters most and stop there: {by} your charge will be down to {percent}%."
+  ],
+  "1Up": [
+   "One or two things are enough, and anything big can wait: {by} your charge will be up to {percent}%.",
+   "Take your time and don’t start anything big yet: your charge will reach {percent}% {by}."
+  ],
+  "1Flat": [
+   "One or two things a day are enough: {on} your charge will be {percent}%.",
+   "Only take on what can’t wait: {on} your charge will be {percent}%."
+  ],
+  "1Down": [
+   "Do what’s most urgent and put off the rest: {by} your charge will be down to {percent}%.",
+   "Finish what you’ve promised and don’t add anything: {by} you’ll have {percent}% left."
+  ],
+  "2Up": [
+   "Two or three things are enough for today, and you’ll get to the rest: {by} your charge will be up to {percent}%.",
+   "Ease in with something small and build up bit by bit: your charge will climb to {percent}% {by}."
+  ],
+  "2Flat": [
+   "Take on a little less than usual: {on} your charge will be {percent}%.",
+   "Split a big job into parts and do one a day: your charge will barely change, and {on} it’ll be {percent}%."
+  ],
+  "2Down": [
+   "Do the main thing today, because it’ll only get harder: {by} your charge will be down to {percent}%.",
+   "Clear the next few days of anything you can drop: {by} you’ll have {percent}% left."
+  ],
+  "3Up": [
+   "Your everyday tasks are well within reach, and there’ll be room for more: {by} your charge will be up to {percent}%.",
+   "Take the first step towards something big, and it’ll get easier from there: {by} your charge will be up to {percent}%."
+  ],
+  "3Flat": [
+   "There’s no need to change your plans: {on} your charge will be about the same, {percent}%.",
+   "Stick to your usual list, no more and no less: {on} your charge will be {percent}%."
+  ],
+  "3Down": [
+   "You can handle your everyday tasks, but don’t pile on more for the next few days: {by} your charge will be down to {percent}%.",
+   "Keep today’s promises, and take on less after that: {by} you’ll have {percent}% left."
+  ],
+  "4Up": [
+   "Take on more than usual, and don’t rush to finish it all today: {by} your charge will be up to {percent}%.",
+   "Go ahead and start something big: your charge will reach {percent}% {by}."
+  ],
+  "4Flat": [
+   "Take on more than usual, but don’t rush: {on} your charge will be {percent}%.",
+   "You can spread a big job over several days: {on} your charge will be {percent}%."
+  ],
+  "4Down": [
+   "Do the big things now instead of putting them off: {by} your charge will be down to {percent}%.",
+   "Do the biggest thing first and the little ones after: {by} you’ll have {percent}% left."
+  ],
+  "5Up": [
+   "Take on the biggest thing you’ve got: {on} your charge will be {percent}%.",
+   "Make bold plans for the next few days: your charge will reach {percent}% {by}."
+  ],
+  "5Flat": [
+   "Start the biggest thing on your list, and don’t rush it: {on} your charge will be {percent}%.",
+   "Pick something that takes several days: your charge will barely change, and {on} it’ll be {percent}%."
+  ],
+  "5Down": [
+   "Do what matters most in the next few days: {by} your charge will be down to {percent}%.",
+   "Now’s the time for what you’ve been putting off: {by} you’ll have {percent}% left."
+  ]
+ },
+ "body": {
+  "lowUp": [
+   "You tire quickly, even on an ordinary walk. Do your workout {on} instead, when you’ll be stronger.",
+   "You’re running low, but you get a little stronger every day. A short walk will do for today, and you can go back to the gym {on}.",
+   "Your legs feel heavy, and you don’t feel like hurrying. Set off early, and get back to sport {on}."
+  ],
+  "lowDown": [
+   "You’re running low, and there’s less in the tank each day. Take a break from workouts {until}, and pick the shorter route.",
+   "Bags feel heavier than they are. Ask for help, and don’t start moving the furniture.",
+   "Even the usual way home feels longer today. Skip long walks {until}."
+  ],
+  "midUp": [
+   "You’ve got enough strength for an ordinary day, and you’ll have plenty {on}. Start training again today with something light.",
+   "Moving gets easier every day. Dig out your running shoes and start with a short distance.",
+   "Your body’s waking up and wants to move. Walk part of the way today."
+  ],
+  "midDown": [
+   "You’re strong enough today, but you’ll be running low {on}. Don’t put off your workout or the cleaning.",
+   "It’s no day for records, but gentle movement feels good. Do some stretching or go for a swim.",
+   "You’ve got a bit less strength than a few days ago. Finish what you’ve started at home, and don’t take on any new heavy jobs."
+  ],
+  "highUp": [
+   "Being active is easy, and it’ll stay that way {until}. Go for something that takes stamina: a run, a swim, a long hike.",
+   "You’re itching to move, and you can push yourself a bit harder now. Walk or run a little further than last time.",
+   "Heavy things feel light. Clear out a cupboard, wash the windows or finally get rid of the old junk."
+  ],
+  "highDown": [
+   "Being active is still easy, but only {until}. Fit in a big workout or a heavy job at home before then.",
+   "You’ve still got plenty of strength, even though the peak has passed. Spend some of it on something you enjoy.",
+   "A long trip is no trouble right now. Go somewhere you usually can’t be bothered to go."
+  ],
+  "top": [
+   "You’re at your strongest today. Go for the longest distance you normally cover, or just move as much as you like.",
+   "You’ve got more stamina today than on any other day. Do what usually takes too much out of you: a big workout or a long trail."
+  ],
+  "bottom": [
+   "Your body has the least to give today, and it gets better from here. Skip the workout and avoid the stairs.",
+   "Your body’s at its lowest point today, and even a short walk is tiring. Leave anything heavy for another day."
+  ]
+ },
+ "heart": {
+  "lowUp": [
+   "Little things get to you easily. Let a snide remark go, and have that difficult talk {on} instead.",
+   "Your mood is slowly picking up. A big group is more than you can face today, so see a friend {on} instead.",
+   "You’re not in a party mood, and that’s fine. Have a quiet evening, and ask people over {on} instead."
+  ],
+  "lowDown": [
+   "Your mood is low, and you could argue about anything. Don’t try to have it out with anyone {until}.",
+   "Other people’s words sound harsher right now than they’re meant to. If a message stings, don’t reply straight away.",
+   "Noise and crowds are too much right now. Do without big get-togethers {until}, and spend your evenings the way you like."
+  ],
+  "midUp": [
+   "It’s getting nicer to be around people, and {on} it’ll feel effortless. Plan a get-together or a date for then.",
+   "You feel like going out again. Look for a concert, an exhibition or a good place for a date.",
+   "You forgive more easily and smile more often. Write to someone you haven’t talked to in a while."
+  ],
+  "midDown": [
+   "Your mood is steady, but you’ll want some quiet {on}. It’s better to have that important talk today.",
+   "Being with people is nice, but not for long. Go and see them, and leave when you’ve had enough.",
+   "You feel less and less like noisy fun. Choose a smaller group and a quieter place."
+  ],
+  "highUp": [
+   "You enjoy being with people, and that’ll last {until}. Meet someone new, make plans with friends, ask someone out.",
+   "You want to be liked, and it’s working. Flirt, and say nice things out loud.",
+   "You’re happy, and it’s easy to talk about it. Tell the people close to you what you usually keep to yourself."
+  ],
+  "highDown": [
+   "You feel good around people, but you’ll want less company {on}. Don’t put off going on a date or seeing your friends.",
+   "Your jokes land, and people like listening to you. Invite the people you always have fun with.",
+   "It’s easy to forgive and make up right now. If you’ve fallen out with someone, be the one who calls."
+  ],
+  "top": [
+   "You feel everything more strongly today. Tell someone how you feel, make up, or hug the person you love.",
+   "Your mood couldn’t be better. Spend this evening with people you want to hug."
+  ],
+  "bottom": [
+   "Everything looks worse today than it is. Don’t judge anyone just yet, and spend the evening on something that calms you.",
+   "Your mood is at its lowest, and it gets brighter from here. Treat yourself to something tasty, and deal with hurt feelings later."
+  ]
+ },
+ "mind": {
+  "lowUp": [
+   "Short tasks go fine, but it’s easy to lose your way in long ones. Leave contracts and tricky calculations {until}.",
+   "It’s hard to concentrate, and your thoughts keep jumping. Do one thing at a time, and note down where you stopped.",
+   "New things don’t stick. Start studying {on}, and today just go over what you already know."
+  ],
+  "lowDown": [
+   "Thinking gets harder each day, and it’s easy to miss something important. Put off serious decisions {until}.",
+   "It’s easy to forget what you’ve promised, and to whom. Set reminders, and reread an important reply before you send it.",
+   "You have to read long texts twice. Ask for the short version, and don’t be shy about asking again."
+  ],
+  "midUp": [
+   "Thinking gets easier each day. Tackle your hardest problem {on}, and get everything ready for it today.",
+   "Learning new things is fun again. Choose a book or a course and start today.",
+   "What used to look like a tangle is slowly making sense. Go back to the question you set aside."
+  ],
+  "midDown": [
+   "Your head’s working fine, but it’ll be hard to concentrate {on}. Deal with letters and paperwork today.",
+   "Your head’s clear, but only for short stretches. Start with what needs your attention, and leave the simple things for later.",
+   "Familiar tasks go easily, but new ones are getting harder. Finish what you understand, and leave the tricky stuff for another day."
+  ],
+  "highUp": [
+   "{until} you’ll understand difficult things almost before they’re explained. Start a course or a project that takes a lot of thinking.",
+   "You’re quick to see what matters. Dive into the subject you’ve never quite dared to start.",
+   "Learning is easy right now. Try the program, book or subject that used to look too hard."
+  ],
+  "highDown": [
+   "Thinking is quick and easy now, but it’ll be harder to concentrate {on}. Start with the most difficult thing.",
+   "You spot mistakes at once. Check the contract, the figures or the plan that’s waiting for your answer.",
+   "Complicated things fall into place right now. Write that important letter or draw up a budget."
+  ],
+  "top": [
+   "You’re at your sharpest today. Go back to the problem where the numbers never added up.",
+   "Almost everything makes sense to you today. Solve what you’ve been putting off because it looked too complicated."
+  ],
+  "bottom": [
+   "Thinking is at its hardest today. Don’t sign anything important. Write down your questions and come back to them later.",
+   "Your thoughts are moving at a crawl. Put off anything you could get wrong. It’ll be easier from here."
+  ]
+ },
+ "deed": {
+  "lll": [
+   {
+    "when": "any",
+    "text": "Order your favourite food and put on a film you know by heart. You won’t have to move, think or be funny."
+   },
+   {
+    "when": "any",
+    "text": "Go to bed early and leave your phone in another room. On a day like this, a good night’s sleep beats catching up on the news."
+   },
+   {
+    "when": "any",
+    "text": "Have a warm bath or a long shower and put on your comfiest pyjamas. Anything that takes no effort feels good today."
+   }
+  ],
+  "llm": [
+   {
+    "when": "any",
+    "text": "Do a jigsaw or a crossword with some quiet music on. Your head wants something to do, but getting up and chatting can wait."
+   },
+   {
+    "when": "any",
+    "text": "Curl up on the sofa with a detective story. You’ll follow the plot, and going out or having guests doesn’t tempt you today."
+   },
+   {
+    "when": "any",
+    "text": "Make a list of books and films for the month ahead. It’s quiet, it’s pleasant and you can do it sitting down, just right for today."
+   }
+  ],
+  "llh": [
+   {
+    "when": "any",
+    "text": "Watch a documentary about something you know nothing about. New things sink in easily today, and you don’t have to leave the sofa."
+   },
+   {
+    "when": "any",
+    "text": "Play chess online. Your head’s in great form, and you don’t have to go anywhere or make conversation."
+   },
+   {
+    "when": "any",
+    "text": "Start learning the language you’ve had in mind for ages. New words stick easily, and you can do the first lesson lying down."
+   }
+  ],
+  "lml": [
+   {
+    "when": "any",
+    "text": "Call someone you can chat with about nothing in particular. You won’t have to go anywhere, and your head can rest."
+   },
+   {
+    "when": "any",
+    "text": "Get out the old photos. It’s nice to remember, and you can spend the whole evening going through them."
+   },
+   {
+    "when": "any",
+    "text": "Put on a good old comedy. It’s a good day for a laugh, but a complicated plot would be hard to follow."
+   }
+  ],
+  "lmm": [
+   {
+    "when": "any",
+    "text": "Play cards or a word game with someone, online if you like. You’re up for some chatting and thinking, and your legs can rest."
+   },
+   {
+    "when": "work",
+    "text": "Ask someone to lunch at the nearest café. It’s nice to talk, and you don’t feel like walking far today."
+   },
+   {
+    "when": "free",
+    "text": "Ask someone over for tea and order a cake. It’s nice to talk today, but standing in the kitchen is hard."
+   }
+  ],
+  "lmh": [
+   {
+    "when": "any",
+    "text": "Plan a trip down to the last connection. Working out the route is far easier for you today than walking it with a suitcase."
+   },
+   {
+    "when": "any",
+    "text": "Get to grips with a complicated board game and beat someone at it. Your head’s in great form, and you can stay in your chair."
+   },
+   {
+    "when": "any",
+    "text": "Write a plan for a little business of your own, from the name to the first customer. It’s easy to think about, and there’s no running around."
+   }
+  ],
+  "lhl": [
+   {
+    "when": "any",
+    "text": "Have friends over and order pizza. You’re in the mood for fun, but going out or following a recipe is too much."
+   },
+   {
+    "when": "any",
+    "text": "Text someone you like: “Thinking of you.” Tender words come easily, and you don’t even have to get off the sofa."
+   },
+   {
+    "when": "any",
+    "text": "Put on your favourite songs and sing along at full volume. You feel like singing, and it takes no thinking or moving."
+   }
+  ],
+  "lhm": [
+   {
+    "when": "any",
+    "text": "Call an old friend and start with “Remember when…?” You feel like talking, and you don’t have to leave the house."
+   },
+   {
+    "when": "any",
+    "text": "Invite someone you like to dinner at your place, and order in. You’re in the mood for a date, but not for dancing."
+   },
+   {
+    "when": "any",
+    "text": "Choose a present for someone close, just because. You can tell what they’d love right now, and you can order it without getting up."
+   }
+  ],
+  "lhh": [
+   {
+    "when": "any",
+    "text": "Have friends over for a board game night. You feel like laughing and thinking, and nobody has to run anywhere."
+   },
+   {
+    "when": "any",
+    "text": "Tell someone about your dream and sketch out a plan together. You’ll find the words without trying, and the sofa is a fine place for it."
+   },
+   {
+    "when": "any",
+    "text": "Watch a film with someone, the kind you’ll want to argue about. Talking and thinking are more fun today than going for a walk."
+   }
+  ],
+  "mll": [
+   {
+    "when": "any",
+    "text": "Bake a pie from a recipe you know well. Your hands are busy, and you don’t have to think or keep up a conversation."
+   },
+   {
+    "when": "any",
+    "text": "Take a familiar walk with your favourite music on. Your feet know the way, and you won’t have to talk to anyone."
+   },
+   {
+    "when": "any",
+    "text": "Go for a swim and don’t count the lengths. You’ll feel pleasantly tired, and it’s a break from thoughts and people."
+   }
+  ],
+  "mlm": [
+   {
+    "when": "any",
+    "text": "Walk around a part of town you haven’t seen for a while. It’s easy to get there, there’s plenty to look at, and you don’t need company."
+   },
+   {
+    "when": "any",
+    "text": "Put together a model, a building kit or a new shelf. Your hands and head are fine, and you don’t have to talk while you do it."
+   },
+   {
+    "when": "any",
+    "text": "Go to a museum or see a film. Getting there won’t tire you, there’s something to look at, and nobody expects you to talk."
+   }
+  ],
+  "mlh": [
+   {
+    "when": "any",
+    "text": "Cook a dish that used to look too complicated. You won’t get lost in the recipe, and you don’t have to invite anyone."
+   },
+   {
+    "when": "any",
+    "text": "Map out a walk through streets you don’t know, then take it. Thinking and walking both feel good, and you don’t need company."
+   },
+   {
+    "when": "any",
+    "text": "Fix something you love with the help of a video. You’ll soon see how it works, and you won’t have to talk to anyone."
+   }
+  ],
+  "mml": [
+   {
+    "when": "any",
+    "text": "Wander around with a friend and go in wherever it smells good. You’re up for a walk and a talk, and there’s no route to plan."
+   },
+   {
+    "when": "work",
+    "text": "Play table tennis after work. Moving and joking come easily, and your head gets a rest."
+   },
+   {
+    "when": "free",
+    "text": "Go to a market and cook lunch without a recipe. Choosing by sight and smell is easier today than reading instructions."
+   }
+  ],
+  "mmm": [
+   {
+    "when": "any",
+    "text": "Try something new but small: a dish, a game or another way home. On a day as steady as this, it won’t tire you."
+   },
+   {
+    "when": "work",
+    "text": "Have lunch somewhere new and ask someone along. It’s a steady sort of day, and a break like this will brighten it."
+   },
+   {
+    "when": "free",
+    "text": "Split the day into three: a walk, some friends and a book. None of them will tire or bore you today."
+   }
+  ],
+  "mmh": [
+   {
+    "when": "any",
+    "text": "Do an escape room with friends. Puzzles are what you’re best at today, and getting there is no trouble."
+   },
+   {
+    "when": "any",
+    "text": "Go to a talk or an exhibition. New things are easy to understand today, and the trip won’t tire you."
+   },
+   {
+    "when": "any",
+    "text": "Start the story or the diary you never got around to. The thoughts come by themselves, and you just have to write them down."
+   }
+  ],
+  "mhl": [
+   {
+    "when": "any",
+    "text": "Ask someone you like to go dancing, or go with friends. You’re in the mood, you’ve got the energy, and your head can rest."
+   },
+   {
+    "when": "any",
+    "text": "Go on a date somewhere you know well. Flirting goes well today, the walk won’t tire you, and you already know the way."
+   },
+   {
+    "when": "any",
+    "text": "Go to karaoke with friends. Singing together is fun today, and the words are on the screen."
+   }
+  ],
+  "mhm": [
+   {
+    "when": "any",
+    "text": "Go for dinner with someone you’ve wanted to talk to for ages. The words come easily today, and the evening won’t tire you."
+   },
+   {
+    "when": "any",
+    "text": "Bake something and share it with the neighbours. It’s a pleasure to do something nice today, and a bit of baking won’t tire you."
+   },
+   {
+    "when": "any",
+    "text": "Go somewhere you don’t know anyone: a dance class, a meetup or a guided tour. It’s easy to meet people today."
+   }
+  ],
+  "mhh": [
+   {
+    "when": "any",
+    "text": "Tell someone you like that you like them. You’re feeling brave, and you’ll find the right words."
+   },
+   {
+    "when": "any",
+    "text": "Get your friends together and run a quiz. You’re in the mood for company, and the questions almost write themselves."
+   },
+   {
+    "when": "any",
+    "text": "Dream up a trip with someone and pick a date straight away. It’s fun to dream together, and you won’t get lost in the planning."
+   }
+  ],
+  "hll": [
+   {
+    "when": "any",
+    "text": "Do a long workout with your headphones on. You feel like moving, and you don’t have to think or talk."
+   },
+   {
+    "when": "any",
+    "text": "Make one room shine. You won’t even get tired, there’s nothing to decide, and you’ll see the result at once."
+   },
+   {
+    "when": "any",
+    "text": "Put on some music and dance at home until you’ve had enough. You won’t run out of steam, and you don’t need an audience or the right steps."
+   }
+  ],
+  "hlm": [
+   {
+    "when": "any",
+    "text": "Go on foot somewhere you usually drive or take the bus. Your legs won’t tire, a walk is good for thinking, and you don’t need company."
+   },
+   {
+    "when": "work",
+    "text": "Go to the gym after work and learn a new exercise. You’re strong enough, you’ll remember the moves, and you don’t have to talk."
+   },
+   {
+    "when": "free",
+    "text": "Get out of town for the whole day with a thermos and a map. You’ll walk for miles without getting lost, and silence beats company today."
+   }
+  ],
+  "hlh": [
+   {
+    "when": "any",
+    "text": "Plan a long route on the map and walk it. You’re strong enough, you’ll find the way easily, and you don’t need company."
+   },
+   {
+    "when": "any",
+    "text": "Put together a wardrobe or a table. The instructions will make sense at once, you’re strong enough, and you won’t need to call anyone."
+   },
+   {
+    "when": "any",
+    "text": "Make a training plan and do the first session. You’ll pitch it just right, you feel like moving, and you don’t need a group."
+   }
+  ],
+  "hml": [
+   {
+    "when": "any",
+    "text": "Play football or volleyball with friends. You feel like running, the company won’t tire you, and you’ve known the rules since school."
+   },
+   {
+    "when": "work",
+    "text": "Walk home from work the longest way. You’re in the mood for a walk, and your head needs a rest after work."
+   },
+   {
+    "when": "free",
+    "text": "Take a friend on a long walk through places you know. You can keep going until evening, and you won’t have to look for the way."
+   }
+  ],
+  "hmm": [
+   {
+    "when": "any",
+    "text": "Swim or run for longer than usual. You’ve got strength to spare today, and it’d be a shame to stay in."
+   },
+   {
+    "when": "work",
+    "text": "Book a workout for right after work. You’ll have plenty of strength left, and an evening at home would feel dull."
+   },
+   {
+    "when": "free",
+    "text": "Show someone your city on foot. You could walk every street today, and you’ve got plenty of stories to tell."
+   }
+  ],
+  "hmh": [
+   {
+    "when": "any",
+    "text": "Go to your first class in climbing, boxing or tango. You’re strong enough, and you’ll pick up the moves quickly."
+   },
+   {
+    "when": "any",
+    "text": "Cook a big dinner with three new dishes. You’ll happily stand in the kitchen all evening, and you won’t mix anything up."
+   },
+   {
+    "when": "any",
+    "text": "Draw a plan of your room and move the furniture. You’ll get the measurements right, and even the heavy wardrobe won’t stop you."
+   }
+  ],
+  "hhl": [
+   {
+    "when": "any",
+    "text": "Go dancing and stay until the last song. You’ve got the legs and the mood for it, and there’s nothing to think about."
+   },
+   {
+    "when": "any",
+    "text": "Spend the evening with someone you like, and don’t rush anywhere. You’ve got strength and tenderness to spare, and serious talks can wait."
+   },
+   {
+    "when": "any",
+    "text": "Get friends together for volleyball or ice skating. You feel like moving and laughing, and your head deserves a day off."
+   }
+  ],
+  "hhm": [
+   {
+    "when": "any",
+    "text": "Get a group together and wander the streets until late. Your legs won’t tire, it’s more fun together, and you’ll find your way home."
+   },
+   {
+    "when": "work",
+    "text": "Take your friends bowling tonight. You’ve got enough strength and good spirits for everyone, and the loser buys the pizza."
+   },
+   {
+    "when": "free",
+    "text": "Throw a party for no reason: friends, music, dancing. The preparations won’t tire you, and it’s easy to make people laugh today."
+   }
+  ],
+  "hhh": [
+   {
+    "when": "any",
+    "text": "Go on an adventurous date: tango, climbing or the city on foot at night. You’ve got the strength, the words and the nerve for all of it."
+   },
+   {
+    "when": "any",
+    "text": "Sign up for a race, a drama group or a dance class. Starting isn’t scary today, and you’ll pick things up quickly."
+   },
+   {
+    "when": "free",
+    "text": "Get your friends together and go somewhere none of you has been. You’re up for a long journey, it’s more fun together, and you can handle the map."
+   }
+  ]
+ }
+}

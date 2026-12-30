@@ -16,7 +16,6 @@ for (const [locale, title, tag] of [["en-US", "Divination", "en"], ["uk-UA", "В
       await expect(page.getByRole("heading", { name: title })).toBeVisible();
       await expect(page).toHaveTitle(`SiviDivi · ${title}`);
       await expect(page.locator("html")).toHaveAttribute("lang", tag);
-      await expect(page.getByRole("navigation")).toHaveCount(0);
       await expect(page.locator(".pouch")).toBeVisible();
       await expect(page.locator(".hero-piece")).toHaveCount(3);
       expect(await page.locator(".linen").evaluate((cloth) => getComputedStyle(cloth, "::after").backgroundImage)).toContain("url(");
@@ -38,8 +37,8 @@ test("a chosen language stays after a reload", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "Мова" })).toHaveValue("uk");
 });
 
-test("a messenger finds the picture of the link, and a phone its icons", async ({ page, context, baseURL }) => {
-  await page.goto("./");
+for (const part of ["", "biorhythms/"]) test(`a messenger finds the picture of the link, and a phone its icons: /${part}`, async ({ page, context, baseURL }) => {
+  await page.goto(`./${part}`);
   const said = (name: string) => page.locator(`meta[property="${name}"]`).getAttribute("content");
   /** The width and the height of a picture, loaded by the page under its own policy. */
   const size = (address: string) => page.evaluate(async (address) => {
@@ -51,8 +50,8 @@ test("a messenger finds the picture of the link, and a phone its icons", async (
 
   // The address of the site is written here a second time on purpose: a messenger has no other way to the picture.
   const home = "https://killabayte.github.io/sividivi/", picture = (await said("og:image"))!;
-  expect(await said("og:url")).toBe(home);
-  expect(picture).toContain(home);
+  expect(await said("og:url")).toBe(home + part);
+  expect(picture).toContain(home + part);
   expect(await size(picture.replace(home, baseURL!))).toBe(`${await said("og:image:width")}x${await said("og:image:height")}`);
 
   expect(await size((await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"))!)).toBe("180x180");

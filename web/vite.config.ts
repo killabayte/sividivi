@@ -6,7 +6,7 @@ const policy = "default-src 'self'; img-src 'self' data: blob:; style-src 'self'
 export default defineConfig({
   // Works under github.io/sividivi/ and under an own domain.
   base: "./",
-  build: { assetsInlineLimit: 0 },
+  build: { assetsInlineLimit: 0, rollupOptions: { input: ["index.html", "biorhythms/index.html"] } },
   plugins: [
     {
       name: "content-policy",
