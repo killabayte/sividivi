@@ -26,8 +26,8 @@ test.beforeEach(({ context }) => context.addInitScript(() => {
   Object.assign(window, { heard, awake: () => outputs.some(({ state }) => state === "running") });
   const { start, stop } = AudioBufferSourceNode.prototype;
   AudioBufferSourceNode.prototype.start = function (when = 0, offset = 0) {
-    const from = Math.max(when, this.context.currentTime);
-    const long = this.buffer!.duration, at = performance.now() - offset * 1000;
+    const now = this.context.currentTime, from = Math.max(when, now);
+    const long = this.buffer!.duration, at = performance.now() + (from - now - offset) * 1000;
     mine.set(this, this.loop ? { at, from, to: Infinity, long, round: [this.loopStart, this.loopEnd] } : { at, from, to: from + long - offset, long });
     heard.push(mine.get(this)!);
     start.call(this, when, offset);
@@ -211,6 +211,26 @@ test("a piece without its fire is given up, and a broken fire is not asked for t
   await page.waitForTimeout(300);
   expect(names).toEqual([]);
   expect(await heard(page)).toEqual([]);
+});
+
+test("whoever leaves while the stones fall hears them no longer", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await withoutMusic(page);
+  await page.goto("./");
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => {
+    const { heard } = window as unknown as { heard: Heard[] };
+    const watch = setInterval(() => {
+      if (!heard.length) return;
+      clearInterval(watch);
+      setTimeout(() => (location.hash = "#/about"), 200);
+    }, 20);
+  });
+  await button(page, "Cast the runes").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("About SiviDivi");
+  const [fall, ...more] = await heard(page);
+  expect(fall!.to - fall!.from).toBeLessThan(fall!.long - 0.3);
+  expect(more).toEqual([]);
 });
 
 test("without motion the stones lie there at once, with one short knock", async ({ page }) => {

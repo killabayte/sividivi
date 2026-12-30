@@ -72,9 +72,10 @@ export function Cloth({ bag, touched, title, places, label, name, onTouch, onTur
   }, []);
   useLayoutEffect(() => {
     if (state !== "falling") return;
-    // Without motion they lie there at once, and one knock is enough.
-    play(casting.current!.firstElementChild!.getAnimations().length ? "fall" : "stone");
     still(casting.current!).then(() => setState("landed"));
+    // A fall that is cut short is silent at once. Without motion they lie there from the start, and one knock is enough.
+    if (casting.current!.firstElementChild!.getAnimations().length) return play("fall");
+    play("stone");
   }, [state]);
 
   // The reading follows the last turn. It also follows when the turn is cut short or there is none.

@@ -110,14 +110,21 @@ const source = (buffer: AudioBuffer, to: AudioNode) => {
 
 /** All sounds of the stones go through here. A page that nobody looks at drops them at once. */
 let table: GainNode | undefined;
-/** A sound that is a little late joins in where it should be by now, a very late one is left out. */
+/** A sound that is a little late joins in where it should be by now, a very late one is left out. What comes back ends it early. */
 export function play(name: Effect) {
   if (!output || away()) return;
   const mine = (table ??= level(1)), asked = performance.now();
+  let sound: AudioBufferSourceNode | undefined, over = false;
   ready.get(name)?.then((buffer) => {
     const late = (performance.now() - asked) / 1000;
-    if (mine === table && late < 0.4) source(buffer, mine).start(0, late);
+    if (over || mine !== table || late >= 0.4) return;
+    sound = source(buffer, mine);
+    sound.start(0, late);
   }, () => {});
+  return () => {
+    over = true;
+    sound?.stop();
+  };
 }
 
 /** The music is quiet, and a fire burns beside the players. */
