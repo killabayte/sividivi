@@ -58,6 +58,9 @@ function gather() {
 if (stones) gather();
 
 let output: AudioContext | undefined;
+/** Of several windows only the one that was touched or shown last is heard. */
+let windows: BroadcastChannel | undefined, elsewhere = false;
+const away = () => document.hidden || elsewhere;
 /** A browser lets a page sound only after a touch. */
 function wake() {
   if (music === "none" && !stones) return;
@@ -66,22 +69,30 @@ function wake() {
   } catch {
     return;
   }
+  windows ??= Object.assign(new BroadcastChannel("sividivi:sound"), {
+    onmessage: () => {
+      elsewhere = true;
+      rest();
+    },
+  });
+  windows.postMessage("mine");
+  elsewhere = false;
   if (stones) gather();
   hum();
   rest();
 }
 /** Nothing plays from a page that nobody looks at, and only the chosen tune goes on when they come back. */
 function rest() {
-  if (document.hidden) {
+  if (away()) {
     hush();
     leaving?.disconnect();
     leaving = undefined;
   }
-  const quiet = document.hidden || (music === "none" && !stones && !leaving);
+  const quiet = away() || (music === "none" && !stones && !leaving);
   (quiet ? output?.suspend() : output?.resume())?.catch(() => {});
 }
 document.addEventListener("click", wake, true);
-document.addEventListener("visibilitychange", rest);
+document.addEventListener("visibilitychange", () => (document.hidden || !output ? rest() : wake()));
 
 const level = (gain: number) => {
   const node = output!.createGain();
@@ -104,7 +115,7 @@ function hush() {
 }
 /** A sound that is a little late joins in where it should be by now, a very late one is left out. */
 export function play(name: Effect) {
-  if (!stones || !output || document.hidden) return;
+  if (!stones || !output || away()) return;
   const mine = (table ??= level(1)), asked = performance.now();
   ready.get(name)?.then((buffer) => {
     const late = (performance.now() - asked) / 1000;
@@ -138,8 +149,8 @@ function hum() {
   if (music === "none") return;
   const mine: Playing = { tune: music, loading: new AbortController(), level: level(loudness), begins: 0 };
   current = mine;
-  setTimeout(() => mine.loading.abort(), patience);
-  fetched(music, mine.loading.signal).then((buffer) => {
+  const limit = setTimeout(() => mine.loading.abort(), patience);
+  fetched(music, mine.loading.signal).finally(() => clearTimeout(limit)).then((buffer) => {
     const begin = (after: number) => {
       mine.sound = source(buffer, mine.level);
       mine.sound.onended = () => {

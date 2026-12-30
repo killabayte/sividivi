@@ -31,6 +31,10 @@ const scattered = places.map(([x, y, turn, wideX, wideY, wideTurn]) => ({
 /** When everything inside lies still, also when the motion was cut short or there is none. */
 const still = (element: Element) => Promise.allSettled(element.getAnimations({ subtree: true }).map((motion) => motion.finished));
 
+const wooden: Piece[] = ["oak", "yew", "ash", "driftwood", "birch"];
+/** A drawn stone lies in its place. The blank rune is always on Odin's stone. */
+const land = ({ piece, rune }: Pick<Drawn, "piece" | "rune">) => play(wooden.includes(piece) && rune !== "blank" ? "wood" : "stone");
+
 /** The stones face down, `bag` holds the rune of each. One touch turns one of them. */
 export function Cloth({ bag, title, label, onTouch, onTurned }: {
   bag: Side[]; title: string; label: string;
@@ -63,7 +67,11 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
     if (touched === undefined) return;
     let gone = false;
     const flip = casting.current!.querySelector(".picked .flip")!;
-    const turned = (place: DOMRect | null) => gone || onTurned(place);
+    const turned = (place: DOMRect | null) => {
+      if (gone) return;
+      if (!place) land({ ...bag[touched]!, piece: pieces[touched]! });
+      onTurned(place);
+    };
     const turn = flip.getAnimations()[0];
     play("touch");
     if (turn) turn.finished.then(() => turned(flip.querySelector(".front .stone > :first-child")!.getBoundingClientRect()), () => turned(null));
@@ -106,10 +114,8 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
   );
 }
 
-const wooden: Piece[] = ["oak", "yew", "ash", "driftwood", "birch"];
-
-/** A drawn stone comes to its place from where it was turned, it is heard there, and the words rise around it. */
-export function useArrival(from: DOMRect | null | undefined, { piece, rune }: Pick<Drawn, "piece" | "rune">) {
+/** A drawn stone comes to its place from where it was turned, and the words rise around it. */
+export function useArrival(from: DOMRect | null | undefined, drawn: Parameters<typeof land>[0]) {
   const heading = useRef<HTMLHeadingElement>(null);
   const specimen = useRef<HTMLDivElement>(null);
   const [fresh, setFresh] = useState(from !== undefined);
@@ -118,12 +124,9 @@ export function useArrival(from: DOMRect | null | undefined, { piece, rune }: Pi
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
     still(specimen.current!.closest("main")!).then(() => setFresh(false));
-    // The blank rune is always on Odin's stone.
-    const land = () => play(wooden.includes(piece) && rune !== "blank" ? "wood" : "stone");
-    const way = specimen.current!.getAnimations()[0];
-    if (way) way.finished.then(land, () => {});
-    else land();
     if (from === null) return;
+    const way = specimen.current!.getAnimations()[0]?.finished ?? Promise.resolve();
+    way.then(() => land(drawn), () => {});
     const { style } = specimen.current!;
     const to = specimen.current!.querySelector(".stone > :first-child")!.getBoundingClientRect();
     style.setProperty("--across", `${from.x + from.width / 2 - to.x - to.width / 2}px`);

@@ -13,9 +13,9 @@ const asked = (page: Page) => {
 type Heard = { at: number; from: number; to: number };
 const heard = (page: Page) => page.evaluate(() => (window as unknown as { heard: Heard[] }).heard);
 
-test.beforeEach(({ page }) => page.addInitScript(() => {
+test.beforeEach(({ context }) => context.addInitScript(() => {
   const heard: Heard[] = [], mine = new Map<AudioBufferSourceNode, Heard>();
-  Object.assign(window, { heard });
+  Object.assign(window, { heard, awake: () => [...mine.keys()].some(({ context }) => context.state === "running") });
   const { start, stop } = AudioBufferSourceNode.prototype;
   AudioBufferSourceNode.prototype.start = function (when = 0, offset = 0) {
     const from = Math.max(when, this.context.currentTime);
@@ -73,6 +73,21 @@ test("the music stays after a reload, and no tune begins after it was switched o
   const [only, ...more] = await heard(page);
   expect(only!.to).toBeLessThanOrEqual(only!.from);
   expect(more).toEqual([]);
+});
+
+test("of two windows only the one touched last is heard", async ({ page, context }) => {
+  const awake = (window: Page) => window.evaluate(() => (globalThis as unknown as { awake: () => boolean }).awake());
+  const other = await context.newPage();
+  for (const window of [page, other]) await window.goto("./");
+  await button(page, "Sound").click();
+  await tune(page, "Fjord").check();
+  await expect.poll(() => awake(page)).toBe(true);
+  await button(other, "Sound").click();
+  await expect.poll(() => awake(other)).toBe(true);
+  await expect.poll(() => awake(page)).toBe(false);
+  await tune(page, "Tavern").check();
+  await expect.poll(() => awake(other)).toBe(false);
+  await expect.poll(() => awake(page)).toBe(true);
 });
 
 test("the stones are heard when they fall and when one lies in its place", async ({ page }) => {
