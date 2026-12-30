@@ -35,15 +35,21 @@ const wooden: Piece[] = ["oak", "yew", "ash", "driftwood", "birch"];
 /** A drawn stone lies in its place. The blank rune is always on Odin's stone. */
 const land = ({ piece, rune }: Pick<Drawn, "piece" | "rune">) => play(wooden.includes(piece) && rune !== "blank" ? "wood" : "stone");
 
-/** The stones face down, `bag` holds the rune of each. One touch turns one of them. */
-export function Cloth({ bag, title, label, onTouch, onTurned }: {
-  bag: Side[]; title: string; label: string;
-  onTouch: (drawn: Drawn) => boolean; onTurned: (place: DOMRect | null) => void;
+/**
+ * The stones face down, `bag` holds the rune of each. A touch turns one of them. A single one rises and comes nearer,
+ * several turn where they lie, one after another. `places` says what each is drawn for, `touched` which were taken.
+ */
+export function Cloth({ bag, touched, title, places, label, name, onTouch, onTurned }: {
+  bag: Side[]; touched: number[]; title: string; places: string[]; label: string; name: (side: Side) => string;
+  onTouch: (touched: number[], drawn: Drawn[]) => boolean; onTurned: (place: DOMRect | null) => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const casting = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"coming" | "falling" | "landed">("coming");
-  const [touched, setTouched] = useState<number>();
+  // How many lie face up. The next stone can be taken when the last one has turned.
+  const [open, setOpen] = useState(touched.length);
+  const gone = useRef(false);
+  const alone = places.length === 1, full = touched.length === places.length;
 
   // The stones fall when they are all here, or when it has taken too long. They can be touched when they have landed.
   useLayoutEffect(() => {
@@ -54,7 +60,10 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
       clearTimeout(late);
       setState((now) => (now === "coming" ? "falling" : now));
     });
-    return () => clearTimeout(late);
+    return () => {
+      clearTimeout(late);
+      gone.current = true;
+    };
   }, []);
   useLayoutEffect(() => {
     if (state !== "falling") return;
@@ -62,53 +71,61 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
     still(casting.current!).then(() => setState("landed"));
   }, [state]);
 
-  // The reading follows the turn. It also follows when the turn is cut short or there is none.
+  // The reading follows the last turn. It also follows when the turn is cut short or there is none.
   useLayoutEffect(() => {
-    if (touched === undefined) return;
-    let gone = false;
-    const flip = casting.current!.querySelector(".picked .flip")!;
+    if (touched.length === open) return;
+    const index = touched.at(-1)!;
+    const flip = casting.current!.children[index]!.querySelector(".flip")!;
     const turned = (place: DOMRect | null) => {
-      if (gone) return;
-      if (!place) land({ ...bag[touched]!, piece: pieces[touched]! });
-      onTurned(place);
+      if (gone.current) return;
+      setOpen(touched.length);
+      if (!place) land({ ...bag[index]!, piece: pieces[index]! });
+      if (alone) onTurned(place);
+      // The last of several is seen for a moment too.
+      else if (full) setTimeout(() => gone.current || onTurned(null), 1100);
     };
     const turn = flip.getAnimations()[0];
     play("touch");
-    if (turn) turn.finished.then(() => turned(flip.querySelector(".front .stone > :first-child")!.getBoundingClientRect()), () => turned(null));
+    if (turn) turn.finished.then(() => turned(alone ? flip.querySelector(".front .stone > :first-child")!.getBoundingClientRect() : null), () => turned(null));
     else turned(null);
-    return () => {
-      gone = true;
-    };
   }, [touched]);
 
   const touch = (index: number, button: HTMLElement) => {
-    if (!onTouch({ ...bag[index]!, piece: pieces[index]! })) return;
+    const next = [...touched, index];
+    if (open < touched.length || touched.includes(index)) return;
+    if (!onTouch(next, next.map((i) => ({ ...bag[i]!, piece: pieces[i]! }))) || !alone) return;
     const [cloth, here] = [casting.current!, button].map((element) => element.getBoundingClientRect());
     button.style.setProperty("--dx", `${cloth!.x + cloth!.width / 2 - here!.x - here!.width / 2}px`);
     button.style.setProperty("--dy", `${cloth!.y + cloth!.height / 2 - here!.y - here!.height / 2}px`);
-    setTouched(index);
   };
 
   return (
-    <main class={`scatter${touched === undefined ? "" : " turned"}`}>
-      <h1 ref={heading} tabIndex={-1}>{title}</h1>
+    <main class={`scatter${alone ? "" : " several"}${full ? " turned" : ""}`}>
+      <div class="ask">
+        <h1 ref={heading} tabIndex={-1} aria-describedby={alone ? undefined : "place"}>{title}</h1>
+        {!alone && <p id="place" aria-live="polite">{places[Math.min(open, places.length - 1)]}</p>}
+      </div>
       <div class={`casting${state === "landed" ? "" : ` ${state}`}`} ref={casting}>
-        {scattered.map((style, i) => (
-          <button
-            class={i === touched ? "cast picked" : "cast"}
-            aria-label={`${label} ${i + 1}`}
-            disabled={state !== "landed" || touched !== undefined}
-            style={{ ...style, "--late": `${((i * 7) % bag.length) * 20}ms` }}
-            onClick={(event) => touch(i, event.currentTarget)}
-          >
-            <span class="lift">
-              <span class="flip">
-                <span class="face"><Stone piece={pieces[i]!} number={i + 1} /></span>
-                {i === touched && <span class="face front"><Stone piece={pieces[i]!} {...bag[i]!} turn={tilt} /></span>}
+        {scattered.map((style, i) => {
+          const picked = touched.includes(i);
+          return (
+            <button
+              class={picked ? "cast picked" : "cast"}
+              aria-label={picked ? name(bag[i]!) : `${label} ${i + 1}`}
+              aria-disabled={picked}
+              disabled={state !== "landed" || full}
+              style={{ ...style, "--late": `${((i * 7) % bag.length) * 20}ms` }}
+              onClick={(event) => touch(i, event.currentTarget)}
+            >
+              <span class="lift">
+                <span class="flip">
+                  <span class="face"><Stone piece={pieces[i]!} number={i + 1} /></span>
+                  {picked && <span class="face front"><Stone piece={pieces[i]!} {...bag[i]!} number={i + 1} turn={tilt} /></span>}
+                </span>
               </span>
-            </span>
-          </button>
-        ))}
+            </button>
+          );
+        })}
       </div>
     </main>
   );
