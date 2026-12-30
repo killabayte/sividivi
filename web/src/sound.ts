@@ -24,13 +24,17 @@ export function follow() {
   rest();
 }
 
+/** In milliseconds. */
+const patience = 60_000;
 /** What this browser can't decode it won't decode later either. A file that did not come is asked for again after the next touch. */
 const unreadable = new Set<string>();
-async function fetched(name: Effect | Tune | "fire", signal: AbortSignal) {
+async function fetched(name: Effect | Tune | "fire", loading: AbortController) {
   if (unreadable.has(name)) throw new Error(name);
-  const answer = await fetch(addresses[`./art/sounds/${name}.m4a`]!, { signal });
-  if (!answer.ok) throw new Error(name);
-  const data = await answer.arrayBuffer();
+  const limit = setTimeout(() => loading.abort(), patience);
+  const data = await fetch(addresses[`./art/sounds/${name}.m4a`]!, { signal: loading.signal }).then((answer) => {
+    if (!answer.ok) throw new Error(name);
+    return answer.arrayBuffer();
+  }).finally(() => clearTimeout(limit));
   try {
     // A sound can be decoded before the first touch, but not played.
     return await new OfflineAudioContext(1, 1, 48000).decodeAudioData(data);
@@ -39,14 +43,12 @@ async function fetched(name: Effect | Tune | "fire", signal: AbortSignal) {
     throw error;
   }
 }
-/** In milliseconds. */
-const patience = 60_000;
 const ready = new Map<Effect, Promise<AudioBuffer>>();
 /** All of them every time, so the host learns nothing about the draw. */
 function gather() {
   for (const name of effects) {
     if (ready.has(name) || unreadable.has(name)) continue;
-    const sound = fetched(name, AbortSignal.timeout(patience));
+    const sound = fetched(name, new AbortController());
     ready.set(name, sound);
     sound.catch(() => ready.delete(name));
   }
@@ -84,8 +86,9 @@ function wake() {
 function rest() {
   if (away()) {
     table?.disconnect();
-    leaving?.disconnect();
-    table = leaving = undefined;
+    table = undefined;
+    for (const last of leaving) last.disconnect();
+    leaving.clear();
   }
   (away() ? output?.suspend() : output?.resume())?.catch(() => {});
 }
@@ -126,17 +129,19 @@ const loudness = 0.55;
 const rounds = { fire: 39.4, company: 105, road: 78, hearth: 119 };
 type Playing = { tune: Tune; loading: AbortController; level: GainNode; sounds: AudioBufferSourceNode[] };
 let current: Playing | undefined;
-/** The tune before, while it fades out. */
-let leaving: GainNode | undefined;
+/** The tunes before, while they fade out. */
+const leaving = new Set<GainNode>();
 function hum() {
   if ((current?.tune ?? "none") === music) return;
-  leaving?.disconnect();
-  leaving = undefined;
   if (current) {
     const now = output!.currentTime, { loading, level: last, sounds } = current;
     loading.abort();
     if (sounds.length) {
-      leaving = last;
+      leaving.add(last);
+      sounds[0]!.onended = () => {
+        last.disconnect();
+        leaving.delete(last);
+      };
       last.gain.setTargetAtTime(0, now, 0.4);
       for (const sound of sounds) sound.stop(now + 2);
     } else last.disconnect();
@@ -146,10 +151,8 @@ function hum() {
   if (music === "none" || away() || unreadable.has(music) || unreadable.has("fire")) return;
   const mine: Playing = { tune: music, loading: new AbortController(), level: level(loudness), sounds: [] };
   current = mine;
-  const limit = setTimeout(() => mine.loading.abort(), patience);
-  const { signal } = mine.loading;
   const names = ["fire", music] as const;
-  Promise.all(names.map((name) => fetched(name, signal))).finally(() => clearTimeout(limit)).then((buffers) => {
+  Promise.all(names.map((name) => fetched(name, mine.loading))).then((buffers) => {
     if (current !== mine) return;
     mine.sounds = buffers.map((buffer, i) => Object.assign(source(buffer, mine.level), { loop: true, loopStart: 1, loopEnd: rounds[names[i]!] }));
     const [fire, piece] = mine.sounds;

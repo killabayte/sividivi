@@ -19,9 +19,9 @@ export function Sounds({ words }: { words: Words }) {
   }, []);
   return (
     <>
-      <button class="sound" popovertarget="sounds" aria-label={words.sound}>
+      <button class="sound" popovertarget="sounds" aria-label={words.music}>
         <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-          <path d={`M5 12v8h5l7 6V6l-7 6Z${music !== "none" ? "M21 12q3 4 0 8M25 8.500q6 7.500 0 15" : "M22 13l6 6M28 13l-6 6"}`} />
+          <path d={`M12 23V9l13-3v14M12 23a3.500 3 0 1 1-7 0 3.500 3 0 0 1 7 0ZM25 20a3.500 3 0 1 1-7 0 3.500 3 0 0 1 7 0Z${music !== "none" ? "" : "M5 5l22 22"}`} />
         </svg>
       </button>
       <div class="sounds" id="sounds" popover="auto">

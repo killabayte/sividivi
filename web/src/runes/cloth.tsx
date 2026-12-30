@@ -72,7 +72,8 @@ export function Cloth({ bag, touched, title, places, label, name, onTouch, onTur
   }, []);
   useLayoutEffect(() => {
     if (state !== "falling") return;
-    play("fall");
+    // Without motion they lie there at once, and one knock is enough.
+    play(casting.current!.firstElementChild!.getAnimations().length ? "fall" : "stone");
     still(casting.current!).then(() => setState("landed"));
   }, [state]);
 
