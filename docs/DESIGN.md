@@ -16,7 +16,7 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 
 ## 2. Runes
 
-24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. A stone can fall upside down, also the owner's choice and a modern custom: 15 runes do. Eight look the same either way, the blank one has no top, and Sowilo, which was cut both ways round, always falls upright. Uncertain names and meanings, for example Perthro, are marked as uncertain.
+24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. A stone can fall upside down, also the owner's choice and a modern custom: 15 runes do. Eight look the same either way, the blank one has no top, and Sowilo, which was cut both ways round, always falls upright. In Russian and Ukrainian the names are the ones that books on divination use, for example Перт and Тейваз. Uncertain names and meanings, for example Perthro, are marked as uncertain.
 
 | Mode | Positions | Label |
 | --- | --- | --- |
