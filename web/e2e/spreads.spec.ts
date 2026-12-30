@@ -16,14 +16,14 @@ test("three runes turn one after another, and each speaks of its own time", asyn
   await page.goto("./");
   await spread(page, "Three runes").check();
   await button(page, "Cast the runes").click();
-  for (const [place, number] of [["What was", 8], ["What is", 1], ["What may come", 3]] as const) {
+  for (const [place, number] of [["What was", 8], ["What is", 1], ["What will be", 3]] as const) {
     await expect(page.getByText(place, { exact: true })).toBeVisible();
     await button(page, `Rune ${number}`).click();
   }
   await expect(names(page)).toHaveText(["Hagalaz", "Uruz", "Ansuz"]);
   const closings = [en.hagalaz.past, en.uruz.now, en.ansuz.ahead];
   await expect(page.locator(".closing")).toHaveText(closings);
-  await expect(page.locator(".row .kind")).toHaveText(["What was", "What is", "What may come"]);
+  await expect(page.locator(".row .kind")).toHaveText(["What was", "What is", "What will be"]);
   await page.reload();
   await expect(page.locator(".closing")).toHaveText(closings);
   await page.getByRole("combobox", { name: "Language" }).selectOption("СНГ");
@@ -40,7 +40,7 @@ test("the next stone waits until the last one has turned, and a turned one is no
   await expect(page.locator(".picked")).toHaveCount(1);
   await expect(page.getByText("What is", { exact: true })).toBeVisible();
   await page.locator(".picked").evaluate((stone) => stone.getAnimations({ subtree: true }).forEach((motion) => motion.finish()));
-  await expect(page.getByText("What may come", { exact: true })).toBeVisible();
+  await expect(page.getByText("What will be", { exact: true })).toBeVisible();
   // Here the turned sixteenth find lies over the edge of the twenty-first.
   const cloth = (await page.locator(".casting").boundingBox())!;
   await page.mouse.click(cloth.x + (cloth.width * 215) / 366, cloth.y + (cloth.height * 311) / 434);
@@ -59,7 +59,7 @@ test("a spread that was left halfway goes on where it was", async ({ page }) => 
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("About SiviDivi");
   await page.goForward();
-  await expect(page.getByText("What may come", { exact: true })).toBeVisible();
+  await expect(page.getByText("What will be", { exact: true })).toBeVisible();
   await expect(button(page, "Uruz")).toBeDisabled();
   await button(page, "Rune 2").click();
   await expect(names(page)).toHaveText(["Uruz", "Thurisaz"]);
