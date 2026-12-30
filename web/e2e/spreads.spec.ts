@@ -43,7 +43,7 @@ test("the next stone waits until the last one has turned, and a turned one is no
   await expect(page.getByText("What may come", { exact: true })).toBeVisible();
   // Here the turned sixteenth find lies over the edge of the twenty-first.
   const cloth = (await page.locator(".casting").boundingBox())!;
-  for (const [x, y] of [[215, 308], [221, 306]] as const) await page.mouse.click(cloth.x + (cloth.width * x) / 366, cloth.y + (cloth.height * y) / 434);
+  await page.mouse.click(cloth.x + (cloth.width * 215) / 366, cloth.y + (cloth.height * 311) / 434);
   await expect(page.locator(".picked")).toHaveCount(1);
   await button(page, "Rune 3").click();
   await expect(names(page)).toHaveCount(2);

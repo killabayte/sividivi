@@ -1,7 +1,7 @@
 import { load, save } from "./store.ts";
 
 const addresses = import.meta.glob<string>("./art/sounds/*.m4a", { eager: true, query: "?url", import: "default" });
-export const tunes = ["none", "tavern", "oldTavern", "fjord", "campfire"] as const;
+export const tunes = ["none", "mugs", "road", "hearth", "fiddler"] as const;
 export type Tune = (typeof tunes)[number];
 const effects = ["fall", "touch", "stone", "wood"] as const;
 export type Effect = (typeof effects)[number];
@@ -30,7 +30,7 @@ export function follow() {
 
 /** What this browser can't decode it won't decode later either. A file that did not come is asked for again after the next touch. */
 const unreadable = new Set<string>();
-async function fetched(name: Effect | Tune, signal: AbortSignal) {
+async function fetched(name: Effect | Tune | "fire", signal: AbortSignal) {
   if (unreadable.has(name)) throw new Error(name);
   const answer = await fetch(addresses[`./art/sounds/${name}.m4a`]!, { signal });
   if (!answer.ok) throw new Error(name);
@@ -92,7 +92,7 @@ function rest() {
     leaving?.disconnect();
     leaving = undefined;
   }
-  const quiet = away() || (music === "none" && !stones && !leaving);
+  const quiet = away() || (!current && !stones && !leaving);
   (quiet ? output?.suspend() : output?.resume())?.catch(() => {});
 }
 document.addEventListener("click", wake, true);
@@ -127,9 +127,11 @@ export function play(name: Effect) {
   }, () => {});
 }
 
-/** The music is quiet. When a piece is over, it is silent for a while and then begins again. */
-const loudness = 0.55, silence = 8;
-type Playing = { tune: Tune; loading: AbortController; level: GainNode; sound?: AudioBufferSourceNode; begins: number };
+/** The music is quiet. When a piece is over, the players rest a little and then begin again. The fire beside them never stops. */
+const loudness = 0.55, pause = 5;
+/** The fire goes round between these seconds of its file. What lies outside them is the same sound, so no seam is heard. */
+const round = { loop: true, loopStart: 1, loopEnd: 39.4 };
+type Playing = { tune: Tune; loading: AbortController; level: GainNode; fire?: AudioBufferSourceNode; sound?: AudioBufferSourceNode; begins: number };
 let current: Playing | undefined;
 /** The tune before, while it fades out. */
 let leaving: GainNode | undefined;
@@ -138,34 +140,46 @@ function hum() {
   leaving?.disconnect();
   leaving = undefined;
   if (current) {
-    const now = output!.currentTime, { loading, level: last, sound, begins } = current;
+    const now = output!.currentTime, { loading, level: last, fire, sound, begins } = current;
     loading.abort();
-    if (sound && begins <= now) {
+    if (fire) {
       leaving = last;
       last.gain.setTargetAtTime(0, now, 0.4);
-      sound.stop(now + 2);
-    } else {
-      last.disconnect();
-      sound?.stop();
-    }
+      fire.stop(now + 2);
+      // A piece that has not begun never will.
+      sound!.stop(begins <= now ? now + 2 : 0);
+    } else last.disconnect();
   }
   current = undefined;
-  if (music === "none") return;
+  // `wake` comes here again when somebody returns to this window.
+  if (music === "none" || away() || unreadable.has(music) || unreadable.has("fire")) return;
   const mine: Playing = { tune: music, loading: new AbortController(), level: level(loudness), begins: 0 };
   current = mine;
   const limit = setTimeout(() => mine.loading.abort(), patience);
-  fetched(music, mine.loading.signal).finally(() => clearTimeout(limit)).then((buffer) => {
+  const { signal } = mine.loading;
+  Promise.all([fetched(music, signal), fetched("fire", signal)]).finally(() => clearTimeout(limit)).then(([buffer, burning]) => {
+    if (current !== mine) return;
     const begin = (after: number) => {
       mine.sound = source(buffer, mine.level);
-      mine.sound.onended = () => {
-        if (current === mine) return begin(silence);
-        if (leaving === mine.level) leaving = undefined;
-        rest();
-      };
+      mine.sound.onended = () => current === mine && begin(pause);
       mine.sound.start((mine.begins = output!.currentTime + after));
     };
-    if (current === mine) begin(0.5);
+    mine.fire = Object.assign(source(burning, mine.level), round, {
+      onended() {
+        if (leaving !== mine.level) return;
+        leaving.disconnect();
+        leaving = undefined;
+        rest();
+      },
+    });
+    mine.fire.start();
+    begin(1.5);
   }).catch(() => {
-    if (current === mine) current = undefined;
+    // One of the two did not come, so the other isn't needed.
+    mine.loading.abort();
+    if (current !== mine) return;
+    mine.level.disconnect();
+    current = undefined;
+    rest();
   });
 }

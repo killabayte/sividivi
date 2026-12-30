@@ -8,7 +8,7 @@ Three old ways of asking a question, laid out as real objects on one table: **ru
 
 - **Close to the sources.** Yarrow stalks are counted the way Zhu Xi describes it, scattered lots follow Tacitus, and what is a modern custom is labelled as one.
 - **Easy for the person.** A touch for each rune, a well-written story for each. All the counting stays under the hood.
-- **Yours.** Themes to choose from, no account needed to play, no analytics. A free account will carry saved readings to other devices.
+- **Yours.** No account needed to play, no analytics. A free account will carry saved readings to other devices.
 
 It is a game with old signs. It tells you a legend and hints at your day. Fifteen runes can also fall upside down and then tell another one, after the Eddas and the sagas. It does not know your future.
 
