@@ -37,3 +37,24 @@ test("a chosen language stays after a reload", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Віщування" })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Мова" })).toHaveValue("uk");
 });
+
+test("a messenger finds the picture of the link, and a phone its icon", async ({ page, request, baseURL }) => {
+  await page.goto("./");
+  const said = (name: string) => page.locator(`meta[property="${name}"]`).getAttribute("content");
+  /** The width and the height of a picture that the site really serves. */
+  const size = (address: string) => page.evaluate(async (address) => {
+    const picture = await createImageBitmap(await (await fetch(address)).blob());
+    return `${picture.width}x${picture.height}`;
+  }, address);
+
+  const home = (await said("og:url"))!, picture = (await said("og:image"))!;
+  expect(home).toMatch(/^https:.*\/$/);
+  expect(picture.startsWith(home)).toBe(true);
+  expect(await size(picture.replace(home, baseURL!))).toBe(`${await said("og:image:width")}x${await said("og:image:height")}`);
+
+  expect(await size((await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"))!)).toBe("180x180");
+  const manifest = await page.locator('link[rel="manifest"]').evaluate((link: HTMLLinkElement) => link.href);
+  const { start_url, icons } = await (await request.get(manifest)).json() as { start_url: string; icons: { src: string; sizes: string }[] };
+  expect(new URL(start_url, manifest).href).toBe(new URL("./", page.url()).href);
+  for (const { src, sizes } of icons) expect(await size(new URL(src, manifest).href)).toBe(sizes);
+});
