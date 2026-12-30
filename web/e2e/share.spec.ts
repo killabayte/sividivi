@@ -6,8 +6,17 @@ const button = (page: Page, name: string) => page.getByRole("button", { name });
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 /** The button that every language has: cast or share. */
 const first = (page: Page) => page.locator(".primary");
-/** With nothing but zeros the shuffle moves every rune one place back: stone 8 holds the ninth rune, Hagalaz. */
-const known = (page: Page) => page.addInitScript(() => (crypto.getRandomValues = (values) => values));
+/**
+ * With nothing but zeros the shuffle moves every rune one place back, and all lie upright: stone 8 holds the ninth rune,
+ * Hagalaz. With nothing but ones every rune that can lies upside down.
+ */
+const known = (page: Page, value = 0) =>
+  page.addInitScript((value) => {
+    crypto.getRandomValues = (values) => {
+      if (values instanceof Uint32Array) values.fill(value);
+      return values;
+    };
+  }, value);
 
 type Answer = "taken" | "closed" | "refused";
 /** `texts` is everything written on a picture since the last one that was shared. */
@@ -156,7 +165,7 @@ test("a picture that did not come out can be tried again, and one in the old lan
 test("the host cannot tell the rune or the language from what the page asks for", async ({ browser, baseURL }) => {
   const files = readdirSync("dist/assets").map((name) => `${baseURL}assets/${name}`);
   const traces = await Promise.all(
-    ([["en", 8], ["uk", 3], ["cis", 24]] as const).map(async ([language, mine]) => {
+    ([["en", 8, "Rune of the day"], ["uk", 3, "Руна дня, перевернута"], ["cis", 24, "Руна дня"]] as const).map(async ([language, mine, kind]) => {
       const context = await browser.newContext({ baseURL, locale: "en-US", reducedMotion: "reduce" });
       const page = await context.newPage();
       // Each once: how often a file is asked for again depends on when the browser tidies its memory.
@@ -173,13 +182,14 @@ test("the host cannot tell the rune or the language from what the page asks for"
         asked.add([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
       });
       await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
-      await known(page);
+      await known(page, language === "uk" ? 1 : 0);
       await menu(page);
       await context.addInitScript((language) => localStorage.setItem("sividivi:1:language", JSON.stringify(language)), language);
       await page.goto("./");
       await step();
       await first(page).click();
       await draw(page, mine);
+      await expect(page.locator(".kind")).toHaveText(kind);
       await first(page).click();
       await expect.poll(() => shared(page)).toHaveLength(1);
       await step();

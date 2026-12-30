@@ -150,10 +150,9 @@ export async function day({ kind, name, sign, legend, closing, date, address, ..
     return { size, tale, last, height: (tale.flat().length + last.length) * size * 1.21 + (tale.length - 1) * gap + 24 };
   };
   // A longer legend takes its space from the stone before the type gets smaller. A whole story makes the picture taller.
-  let text = set(50);
-  while (text.height > 640 && text.size > 36) text = set(text.size - 1);
-  const long = text.height > 640;
-  if (long) text = set(42);
+  const long = set(36).height > 640;
+  let text = set(long ? 42 : 50);
+  while (!long && text.height > 640) text = set(text.size - 1);
   const { size, tale, last, height } = text;
   const H = long ? Math.ceil(height) + 710 : 1350;
   const top = H - 132 - height;

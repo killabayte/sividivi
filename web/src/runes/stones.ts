@@ -47,7 +47,7 @@ const addresses = import.meta.glob<string>("../art/stones/*.avif", { eager: true
 
 /** The light falls from the same side on a reversed rune, so its carving is another picture. */
 const groove = ({ rune, reversed }: Side) => (reversed ? `${rune}-reversed` : rune);
-const grooves = ids.flatMap((rune) => (rune === "blank" ? [] : canReverse(rune) ? [rune, `${rune}-reversed`] : [rune]));
+const grooves = ids.flatMap((rune) => (rune === "blank" ? [] : canReverse(rune) ? [false, true] : [false]).map((reversed) => groove({ rune, reversed })));
 
 /** Every picture in one order, those of the first page before the others. */
 const names = [...new Set(["driftwood", "granite", "quartz", "algiz", "raido", "ansuz", ...pieces, "odin", ...grooves])];
