@@ -22,14 +22,14 @@ test("the candle is lit on 31 December and goes out after 14 January, on an open
   await expect(page.locator(".pouch")).toBeVisible();
 });
 
-// Thurisaz has the longest sign, the blank rune the longest name.
+// Othala upside down has the longest sign, the blank rune the longest name.
 for (const [width, height, rune, name] of [
-  [390, 750, "blank", "The blank rune"], [390, 844, "thurisaz", "Thurisaz"], [768, 1024, "thurisaz", "Thurisaz"], [1440, 900, "thurisaz", "Thurisaz"],
+  [390, 750, "blank", "The blank rune"], [390, 844, "othala", "Othala"], [768, 1024, "othala", "Othala"], [1440, 900, "othala", "Othala"],
 ] as const)
   test(`the candle lies on no word of a reading, ${width} by ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.clock.setFixedTime(new Date(2027, 0, 14, 12));
-    await page.addInitScript((rune) => localStorage.setItem("sividivi:1:runes.day", JSON.stringify({ day: "2027-01-14", rune, piece: "slate" })), rune);
+    await page.addInitScript((rune) => localStorage.setItem("sividivi:1:runes.day", JSON.stringify({ day: "2027-01-14", rune, reversed: rune === "othala", piece: "slate" })), rune);
     await page.goto("./");
     await expect(page.getByRole("heading", { name })).toBeVisible();
     await expect(page.locator(".reading .eve")).toHaveCount(1);

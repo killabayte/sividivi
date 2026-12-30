@@ -1,12 +1,22 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import en from "../src/runes/en.json" with { type: "json" };
 
 const button = (page: Page, name: string) => page.getByRole("button", { name });
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 /** The button that every language has: cast or share. */
 const first = (page: Page) => page.locator(".primary");
-/** With nothing but zeros the shuffle moves every rune one place back: stone 8 holds the ninth rune, Hagalaz. */
-const known = (page: Page) => page.addInitScript(() => (crypto.getRandomValues = (values) => values));
+/**
+ * With nothing but zeros the shuffle moves every rune one place back, and all lie upright: stone 8 holds the ninth rune,
+ * Hagalaz. With nothing but ones every rune that can lies upside down.
+ */
+const known = (page: Page, value = 0) =>
+  page.addInitScript((value) => {
+    crypto.getRandomValues = (values) => {
+      if (values instanceof Uint32Array) values.fill(value);
+      return values;
+    };
+  }, value);
 
 type Answer = "taken" | "closed" | "refused";
 /** `texts` is everything written on a picture since the last one that was shared. */
@@ -66,6 +76,25 @@ test("a phone gets one JPEG of the right rune in its share menu", async ({ page 
   expect(picture).toMatchObject({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] });
   expect(picture!.texts).toContain("Hagalaz");
   expect(await sizeOf(page, picture!.address)).toEqual([1080, 1350]);
+});
+
+test("the picture of a reversed rune says so and carries its whole story", async ({ page }) => {
+  // With nothing but ones the first stone is Fehu, upside down.
+  await page.addInitScript(() => (crypto.getRandomValues = (values) => (new Uint8Array(values!.buffer).forEach((_, i, all) => (all[i] = Number(i % 4 === 0))), values)));
+  await menu(page);
+  await page.goto("./");
+  await first(page).click();
+  await draw(page, 1);
+  await button(page, "Share the picture").click();
+  await expect.poll(() => shared(page)).toHaveLength(1);
+  const written = (await shared(page))[0]!.texts.join(" ");
+  expect(written).toContain("Rune of the day, reversed Fehu");
+  expect(written).toContain(`${en.fehu.reversed.legend.replace(/\s+/g, " ")} ${en.fehu.reversed.now}`);
+  expect(written).not.toContain(en.fehu.now);
+  // The story is too long for the usual picture, so this one is taller.
+  const [width, height] = await sizeOf(page, (await shared(page))[0]!.address);
+  expect(width).toBe(1080);
+  expect(height).toBeGreaterThan(1500);
 });
 
 test("a closed menu is an answer, a refused one offers to save", async ({ page }) => {
@@ -136,7 +165,7 @@ test("a picture that did not come out can be tried again, and one in the old lan
 test("the host cannot tell the rune or the language from what the page asks for", async ({ browser, baseURL }) => {
   const files = readdirSync("dist/assets").map((name) => `${baseURL}assets/${name}`);
   const traces = await Promise.all(
-    ([["en", 8], ["uk", 3], ["cis", 24]] as const).map(async ([language, mine]) => {
+    ([["en", 8, "Rune of the day"], ["uk", 3, "Руна дня, перевернута"], ["cis", 24, "Руна дня"]] as const).map(async ([language, mine, kind]) => {
       const context = await browser.newContext({ baseURL, locale: "en-US", reducedMotion: "reduce" });
       const page = await context.newPage();
       // Each once: how often a file is asked for again depends on when the browser tidies its memory.
@@ -153,13 +182,14 @@ test("the host cannot tell the rune or the language from what the page asks for"
         asked.add([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
       });
       await page.clock.setFixedTime(new Date(2026, 10, 15, 12));
-      await known(page);
+      await known(page, language === "uk" ? 1 : 0);
       await menu(page);
       await context.addInitScript((language) => localStorage.setItem("sividivi:1:language", JSON.stringify(language)), language);
       await page.goto("./");
       await step();
       await first(page).click();
       await draw(page, mine);
+      await expect(page.locator(".kind")).toHaveText(kind);
       await first(page).click();
       await expect.poll(() => shared(page)).toHaveLength(1);
       await step();

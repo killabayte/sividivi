@@ -10,7 +10,7 @@ Three old ways of asking a question, laid out as real objects on one table: **ru
 - **Easy for the person.** One gesture, one well-written text. All the counting stays under the hood.
 - **Yours.** Three themes for each tab, no account needed to play, no analytics. A free account will carry saved readings to other devices.
 
-It is a game with old signs. It tells you a legend and hints at your day. It does not know your future.
+It is a game with old signs. It tells you a legend and hints at your day. Fifteen runes can also fall upside down and then tell another one, after the Eddas and the sagas. It does not know your future.
 
 | Document | What is in it |
 | --- | --- |

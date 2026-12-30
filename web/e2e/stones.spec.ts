@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
-const nameOf = (address: string) => address.match(/assets\/([a-z]+)-[^/]*\.avif$/)?.[1];
+const nameOf = (address: string) => address.match(/assets\/([a-z]+(-reversed)?)-[^/]*\.avif$/)?.[1];
 /** Every stone and carving the page asks for, in this order and as often as it does. */
 function listen(page: Page) {
   const asked: string[] = [];
@@ -14,13 +14,13 @@ function listen(page: Page) {
 const remember = (page: Page, value: unknown) =>
   page.addInitScript((value) => localStorage.setItem("sividivi:1:runes.day", value), JSON.stringify(value));
 const today = new Date(2026, 11, 31, 12);
-const mine = (rune: string, piece?: string) => ({ day: "2026-12-31", rune, piece });
+const mine = (rune: string, piece?: string, reversed?: boolean) => ({ day: "2026-12-31", rune, piece, reversed });
 
 test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: "reduce" }));
 
 test("a reading that is already there asks for the stones in the same order as an empty table", async ({ browser, baseURL }) => {
   const traces = await Promise.all(
-    [null, mine("raido", "oak"), mine("blank", "yew")].map(async (value) => {
+    [null, mine("raido", "oak"), mine("raido", "oak", true), mine("blank", "yew")].map(async (value) => {
       const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
       const page = await context.newPage();
       const asked = listen(page);
@@ -33,13 +33,14 @@ test("a reading that is already there asks for the stones in the same order as a
       return asked;
     }),
   );
-  expect(traces[0]).toHaveLength(50);
+  expect(traces[0]).toHaveLength(65);
   for (const trace of traces) expect(trace).toEqual(traces[0]);
 });
 
 test("carvings that did not come are asked for together, whichever of them is on the page", async ({ browser, baseURL }) => {
+  // Both sides of two runes are missed at first.
   const traces = await Promise.all(
-    ["fehu", "raido", "algiz"].map(async (rune) => {
+    ([["fehu", false], ["raido", true], ["algiz", false]] as const).map(async ([rune, reversed]) => {
       const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
       const page = await context.newPage();
       const asked = listen(page), failed = new Set<string>();
@@ -50,9 +51,9 @@ test("carvings that did not come are asked for together, whichever of them is on
         return route.abort();
       });
       await page.clock.setFixedTime(today);
-      await remember(page, mine(rune, "slate"));
+      await remember(page, mine(rune, "slate", reversed));
       await page.goto("./");
-      await expect.poll(() => asked.length).toBe(52);
+      await expect.poll(() => asked.length).toBe(69);
       // The one that was missed takes its place in the reading, and nothing else is asked for.
       await expect(page.locator(".specimen b")).toHaveCount(0);
       await expect(page.locator(".specimen canvas")).toBeVisible();
@@ -61,7 +62,7 @@ test("carvings that did not come are asked for together, whichever of them is on
       return asked;
     }),
   );
-  expect(traces[0]!.slice(50).sort()).toEqual(["fehu", "raido"]);
+  expect(traces[0]!.slice(65).sort()).toEqual(["fehu", "fehu-reversed", "raido", "raido-reversed"]);
   for (const trace of traces) expect(trace).toEqual(traces[0]);
 });
 
@@ -90,7 +91,7 @@ test("a picture that hangs does not keep the others from being asked for again",
   const asked = listen(page);
   let missed = false;
   await page.route(/\/oak-[^/]*\.avif$/, () => {});
-  await page.route(/\/raido-[^/]*\.avif$/, (route) => {
+  await page.route(/\/raido-(?!reversed)[^/]*\.avif$/, (route) => {
     if (missed) return route.continue();
     missed = true;
     return route.abort();
@@ -105,13 +106,13 @@ test("a picture that hangs does not keep the others from being asked for again",
   });
   await remember(page, mine("raido", "slate"));
   await page.goto("./");
-  // Time stands still until the other 48 are here.
-  await expect.poll(() => page.evaluate(() => (window as unknown as { ready: { count: number } }).ready.count)).toBe(48);
+  // Time stands still until the other 63 are here.
+  await expect.poll(() => page.evaluate(() => (window as unknown as { ready: { count: number } }).ready.count)).toBe(63);
   await expect(page.locator(".specimen b")).toHaveText("ᚱ");
   await page.clock.runFor(33_000);
   await expect(page.locator(".specimen canvas")).toBeVisible();
   await expect(page.locator(".specimen b")).toHaveCount(0);
-  expect(asked.slice(50)).toEqual(["raido", "oak"]);
+  expect(asked.slice(65)).toEqual(["raido", "oak"]);
 });
 
 test("a rune from before the stones lies on its usual one", async ({ browser, baseURL }) => {
