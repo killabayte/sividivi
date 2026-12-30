@@ -9,9 +9,7 @@ import { tabs } from "../src/tabs.ts";
 const texts: Record<string, Record<Rune, Text>> = { en, uk, cis };
 /** They retell an old story or borrow its beginning. The others are our own, and the site says so. */
 const borrowed: string[] = ["ansuz", "raido", "perthro", "tiwaz", "ehwaz", "mannaz"];
-const short = { name: 14, sign: 36, legend: 530, past: 125, now: 125, ahead: 125, origin: 155, source: 62 };
-/** A carved rune that always falls upright has a whole story, in which something comes out the same from either side. */
-const whole = { ...short, legend: 1350, past: 180, now: 180, ahead: 180 };
+const upright = { name: 14, sign: 36, legend: 1350, past: 180, now: 180, ahead: 180, origin: 155, source: 62 };
 /** What a rune says when it lies upside down. It is always an old story told anew. */
 const turned = { sign: 36, legend: 1350, past: 180, now: 180, ahead: 180, source: 70 };
 
@@ -36,9 +34,10 @@ test("every rune has complete texts of a readable length in every language of th
           assert.ok(said.trim() && said.length <= limit && said !== words[field], `${language}: ${rune}, reversed ${field}`);
         }
       }
-      const longest = reversed || rune === "blank" ? short : whole;
-      assert.deepEqual(Object.keys(words), Object.keys(longest), `${language}: ${rune}`);
-      for (const [field, limit] of Object.entries(longest) as [keyof typeof short, number][]) {
+      // No rune tells a story that is short beside the others.
+      for (const { legend } of [words, reversed ?? words]) assert.ok(legend.length > 800, `${language}: ${rune}, ${legend.length} letters`);
+      assert.deepEqual(Object.keys(words), Object.keys(upright), `${language}: ${rune}`);
+      for (const [field, limit] of Object.entries(upright) as [keyof typeof upright, number][]) {
         const where = `${language}: ${rune}.${field}`, said = words[field]!;
         assert.ok(said.length <= limit, where);
         assert.equal(Boolean(said.trim()), field !== "source" || borrowed.includes(rune), where);

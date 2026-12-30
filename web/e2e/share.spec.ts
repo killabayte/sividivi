@@ -74,9 +74,12 @@ test("a phone gets one JPEG of the right rune in its share menu", async ({ page 
   const [picture] = await shared(page);
   // The name of the file says no rune: it stays in the list of downloads.
   expect(picture).toMatchObject({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] });
-  // Wunjo has a short legend, and the picture keeps its usual height.
   expect(picture!.texts).toContain("Wunjo");
-  expect(await sizeOf(page, picture!.address)).toEqual([1080, 1350]);
+  expect(picture!.texts.join(" ")).toContain(`${en.wunjo.legend.replace(/\s+/g, " ")} ${en.wunjo.now}`);
+  // The story decides how tall it is.
+  const [width, height] = await sizeOf(page, picture!.address);
+  expect(width).toBe(1080);
+  expect(height).toBeGreaterThan(1500);
 });
 
 test("the picture of a reversed rune says so and carries its whole story", async ({ page }) => {
@@ -92,10 +95,6 @@ test("the picture of a reversed rune says so and carries its whole story", async
   expect(written).toContain("Rune of the day, reversed Fehu");
   expect(written).toContain(`${en.fehu.reversed.legend.replace(/\s+/g, " ")} ${en.fehu.reversed.now}`);
   expect(written).not.toContain(en.fehu.now);
-  // The story is too long for the usual picture, so this one is taller.
-  const [width, height] = await sizeOf(page, (await shared(page))[0]!.address);
-  expect(width).toBe(1080);
-  expect(height).toBeGreaterThan(1500);
 });
 
 test("a closed menu is an answer, a refused one offers to save", async ({ page }) => {
@@ -124,7 +123,7 @@ test("a browser without the menu saves the picture", async ({ page }) => {
   await draw(page, 7);
   const [saved] = await Promise.all([page.waitForEvent("download"), button(page, "Save the picture").click()]);
   expect(saved.suggestedFilename()).toBe("SiviDivi-2026-11-15.jpg");
-  expect(await sizeOf(page, `data:image/jpeg;base64,${readFileSync(await saved.path()).toString("base64")}`)).toEqual([1080, 1350]);
+  expect((await sizeOf(page, `data:image/jpeg;base64,${readFileSync(await saved.path()).toString("base64")}`))[0]).toBe(1080);
 });
 
 test("a picture that did not come out can be tried again, and one in the old language cannot be shared", async ({ page }) => {
