@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `mugs.m4a` | a small concertina, a lute and a plucked bass |
+| `company.m4a` | a small concertina, a lute and a plucked bass |
 | `road.m4a` | fiddle, guitar, wooden flute and frame drum |
 | `hearth.m4a` | two lutes and a soft frame drum |
 

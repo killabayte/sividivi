@@ -109,7 +109,7 @@ test("of two windows only the one touched last is heard", async ({ page, context
   await expect(tune(page, "Road to the inn")).toBeChecked();
   await expect.poll(() => others).toContain("road");
   expect(names).toEqual([]);
-  await tune(page, "Full mugs").check();
+  await tune(page, "Good company").check();
   await expect.poll(() => awake(other)).toBe(false);
   await expect.poll(() => awake(page)).toBe(true);
 });
@@ -143,7 +143,7 @@ test("a sound that can't be loaded stops nothing", async ({ page }) => {
   await page.route("**/*.m4a", (route) => route.abort());
   await page.goto("./");
   await button(page, "Sound").click();
-  await tune(page, "Full mugs").check();
+  await tune(page, "Good company").check();
   await page.keyboard.press("Escape");
   await button(page, "Cast the runes").click();
   await button(page, "Rune 8").click();
@@ -171,11 +171,11 @@ test("a piece without its fire is given up, and a broken fire is not asked for t
   let answer = { status: 404, body: "" };
   await page.route("**/fire-*.m4a", (route) => route.fulfill(answer));
   // The piece itself is still on its way.
-  await page.route("**/mugs-*.m4a", () => {});
+  await page.route("**/company-*.m4a", () => {});
   await page.goto("./");
   await button(page, "Sound").click();
-  await tune(page, "Full mugs").check();
-  await expect.poll(() => given.filter((address) => address.includes("mugs")).length).toBeGreaterThan(0);
+  await tune(page, "Good company").check();
+  await expect.poll(() => given.filter((address) => address.includes("company")).length).toBeGreaterThan(0);
 
   answer = { status: 200, body: "not a sound" };
   await page.keyboard.press("Escape");

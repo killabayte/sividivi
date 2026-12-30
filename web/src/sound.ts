@@ -1,7 +1,7 @@
 import { load, save } from "./store.ts";
 
 const addresses = import.meta.glob<string>("./art/sounds/*.m4a", { eager: true, query: "?url", import: "default" });
-export const tunes = ["none", "mugs", "road", "hearth"] as const;
+export const tunes = ["none", "company", "road", "hearth"] as const;
 export type Tune = (typeof tunes)[number];
 const effects = ["fall", "touch", "stone", "wood"] as const;
 export type Effect = (typeof effects)[number];
@@ -123,7 +123,7 @@ const loudness = 0.55;
  * The fire and every piece go round between the first second of their file and this one. What lies outside is the same
  * sound, so no seam is heard. A piece grows softer at the end of its round and comes back slowly.
  */
-const rounds = { fire: 39.4, mugs: 105, road: 78, hearth: 119 };
+const rounds = { fire: 39.4, company: 105, road: 78, hearth: 119 };
 type Playing = { tune: Tune; loading: AbortController; level: GainNode; sounds: AudioBufferSourceNode[] };
 let current: Playing | undefined;
 /** The tune before, while it fades out. */
