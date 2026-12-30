@@ -50,8 +50,9 @@ export type Side = { rune: Rune; reversed: boolean };
  */
 type Story = Record<"sign" | "legend" | "now" | "source", string>;
 /**
- * What a rune says in one language: its legend and three closings, one for each time the rune can stand for, then where
- * its name comes from. A rune that can lie upside down stands for something else then and has a story of its own.
+ * What a rune says in one language: its story, then where its name comes from. A rune that can lie upside down stands for
+ * something else then and has a story of its own. `past` and `ahead` close a short legend when the rune stands for another
+ * time; the carved runes that always fall upright have none yet.
  */
-export type Text = Story & Record<"name" | "past" | "ahead" | "origin", string> & { reversed?: Story };
+export type Text = Story & Record<"name" | "origin", string> & { past?: string; ahead?: string; reversed?: Story };
 export const story = (text: Text, reversed: boolean): Story => (reversed && text.reversed) || text;
