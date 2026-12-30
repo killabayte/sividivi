@@ -59,8 +59,6 @@ test("a rune can fall upside down, and it stays so in every tab", async ({ page,
   await stone(page, 1).click();
   await expect(rune(page)).toHaveText("Fehu");
   expect(JSON.parse((await kept(page))!)).toMatchObject({ rune: "fehu", reversed: true });
-  await other.bringToFront();
-  await stone(other, 3).click();
   for (const tab of [page, other, page, other]) {
     await expect(rune(tab)).toHaveText("Fehu");
     await expect(rune(tab)).toHaveAccessibleDescription("Rune of the day, reversed");
@@ -119,8 +117,8 @@ test("two tabs give one rune", async ({ page, context }) => {
   await stone(page, 2).click();
   await expect(page.getByText("Rune of the day")).toBeVisible();
   const mine = await rune(page).innerText();
-  await other.bringToFront();
-  await stone(other, 3).click();
+  // The other tab has the answer at once, and its stones are gone.
+  await expect(other.locator(".cast")).toHaveCount(0);
   for (const tab of [other, page]) {
     await expect(rune(tab)).toHaveText(mine);
     await tab.reload();

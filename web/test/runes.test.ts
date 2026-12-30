@@ -11,9 +11,9 @@ const texts: Record<string, Record<Rune, Text>> = { en, uk, cis };
 const borrowed: string[] = ["ansuz", "raido", "perthro", "tiwaz", "ehwaz", "mannaz"];
 const short = { name: 14, sign: 36, legend: 530, past: 125, now: 125, ahead: 125, origin: 155, source: 62 };
 /** A carved rune that always falls upright has a whole story, in which something comes out the same from either side. */
-const whole = { name: 14, sign: 36, legend: 1350, now: 180, origin: 155, source: 62 };
+const whole = { ...short, legend: 1350, past: 180, now: 180, ahead: 180 };
 /** What a rune says when it lies upside down. It is always an old story told anew. */
-const turned = { sign: 36, legend: 1350, now: 180, source: 70 };
+const turned = { sign: 36, legend: 1350, past: 180, now: 180, ahead: 180, source: 70 };
 
 test("the 24 runes stand in the order of the Elder Futhark, the blank one is the last", () => {
   assert.equal(Object.values(runes).join(""), "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ");

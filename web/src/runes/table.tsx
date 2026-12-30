@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { About } from "../about.tsx";
 import type { Words } from "../language.ts";
 import { load, save } from "../store.ts";
@@ -6,25 +6,33 @@ import { Candle } from "./candle.tsx";
 import { Cloth, tilt, useArrival, type Drawn } from "./cloth.tsx";
 import { cast, today } from "./draw.ts";
 import { day as draw } from "./picture.ts";
-import { canReverse, isRune, story, type Rune, type Side, type Text } from "./runes.ts";
+import { canReverse, isRune, spreads, story, type Count, type Place, type Rune, type Side, type Text } from "./runes.ts";
 import { address, Share, usePicture } from "./share.tsx";
 import { Origin } from "./origin.tsx";
 import { Still } from "./still.tsx";
 import { Stone } from "./stone.tsx";
 import { isPiece, usual } from "./stones.ts";
 
-type Kept = Drawn & { day: string };
-const isKept = (value: unknown): value is { day: string; rune: Rune; reversed?: unknown; piece?: unknown } => {
-  const { day, rune } = (value ?? {}) as Partial<Kept>;
-  return typeof day === "string" && isRune(rune);
+type Kept = { day: string; drawn: Drawn[] };
+const counts = [1, 2, 3] as const;
+const isCount = (value: unknown): value is Count => counts.some((count) => count === value);
+/** One rune is kept as it was kept before there were several. */
+const keys = { 1: "runes.day", 2: "runes.two", 3: "runes.three" } as const;
+type Loose = { rune: Rune; reversed?: unknown; piece?: unknown };
+const isLoose = (value: unknown): value is Loose => isRune((value as Partial<Loose> | null)?.rune);
+const isKept = (value: unknown): value is { day: string; drawn?: unknown } => typeof (value as Partial<Kept> | null)?.day === "string";
+/** The last runes of a spread, also when their day is over: only the next draw writes over them, so an open tab does not erase those of another. */
+const last = (count: Count): Kept | null => {
+  const kept = load(keys[count], null, isKept);
+  const drawn = count === 1 ? [kept] : kept?.drawn;
+  if (!kept || !Array.isArray(drawn) || drawn.length !== count || !drawn.every(isLoose) || new Set(drawn.map(({ rune }) => rune)).size !== count) return null;
+  return {
+    day: kept.day,
+    drawn: drawn.map(({ rune, reversed, piece }) => ({ rune, reversed: reversed === true && canReverse(rune), piece: isPiece(piece) ? piece : usual(rune) })),
+  };
 };
-/** The last rune, also when its day is over: only the next draw writes over it, so no tab can erase the rune of another. */
-const recall = (): Kept | null => {
-  const kept = load("runes.day", null, isKept);
-  if (!kept) return null;
-  const { day, rune, reversed, piece } = kept;
-  return { day, rune, reversed: reversed === true && canReverse(rune), piece: isPiece(piece) ? piece : usual(rune) };
-};
+
+const recall = () => ({ 1: last(1), 2: last(2), 3: last(3) });
 
 /** 31 December 2026, in the words of the reader and without the short "year" that some languages add. */
 const written = (day: string, tag: string) =>
@@ -33,20 +41,30 @@ const written = (day: string, tag: string) =>
 
 type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text> };
 
-/** The rune of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
+/** The runes of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
 export function Runes({ day, look, about, words, tag, texts }: Saying & { look: () => void; about: boolean }) {
+  // Each spread answers once a day.
+  const [count, setCount] = useState(() => load("runes.spread", 1, isCount));
   const [kept, setKept] = useState(recall);
-  // What the stones on the cloth hold, while they lie there.
+  // What the stones on the cloth hold, while they lie there, and which of them were touched.
   const [bag, setBag] = useState<Side[]>();
+  const [touched, setTouched] = useState<number[]>([]);
   // Where the stone lay when it was turned, so that the reading can take it over from there. Null without motion.
   const [from, setFrom] = useState<DOMRect | null>();
-  const mine = kept?.day === day ? kept : undefined;
+  const mine = kept[count]?.day === day ? kept[count].drawn : undefined;
 
   useEffect(() => {
     const follow = () => setKept(recall());
     addEventListener("storage", follow);
     return () => removeEventListener("storage", follow);
   }, []);
+
+  // The oracle answers once: when another tab has the answer, this cloth is over.
+  useLayoutEffect(() => {
+    if (!mine || !bag || touched.length === count) return;
+    setFrom(null);
+    setBag(undefined);
+  }, [mine]);
 
   // A stone that was turning when About came has turned, and it does not fly in afterwards.
   useLayoutEffect(() => {
@@ -55,33 +73,52 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     if (mine) setBag(undefined);
   }, [about, mine]);
 
-  /** Says whether the touched stone may turn. */
-  const touch = (stone: Drawn): boolean => {
+  // The switch stands elsewhere on a table with a reading, so the keyboard follows it there.
+  const changed = useRef(false);
+  useLayoutEffect(() => {
+    if (changed.current) document.querySelector<HTMLElement>(".spreads :checked")?.focus({ preventScroll: true });
+    changed.current = false;
+  }, [count]);
+  const spill = () => {
+    setTouched([]);
+    setBag(cast());
+  };
+  const change = (next: Count) => {
+    changed.current = true;
+    save("runes.spread", next);
+    setCount(next);
+    setFrom(undefined);
+  };
+  /** Says whether the touched stone may turn. The last one completes the spread. */
+  const touch = (next: number[], drawn: Drawn[]): boolean => {
     if (today() !== day) {
       look();
       return false;
     }
-    // Another tab may have drawn since. The oracle answers once.
-    const before = recall();
-    if (before?.day === day) {
-      setKept(before);
-      setFrom(null);
-      setBag(undefined);
+    // Another tab may have drawn a moment ago.
+    if (last(count)?.day === day) {
+      setKept(recall());
       return false;
     }
-    const drawn = { day, ...stone };
-    save("runes.day", drawn);
-    setKept(drawn);
+    setTouched(next);
+    if (drawn.length === count) {
+      save(keys[count], count === 1 ? { day, ...drawn[0] } : { day, drawn });
+      setKept({ ...kept, [count]: { day, drawn } });
+    }
     return true;
   };
 
   if (about) return <About words={words} />;
+  const places = spreads[count];
   if (bag)
     return (
       <Cloth
         bag={bag}
+        touched={touched}
         title={words.touch}
+        places={places.map((place) => words[place])}
         label={words.runeLabel}
+        name={(side) => title(side, texts, words)}
         onTouch={touch}
         onTurned={(place) => {
           setFrom(place);
@@ -89,19 +126,53 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
         }}
       />
     );
-  if (mine) return <Reading drawn={mine} text={texts[mine.rune]} {...{ from, day, words, tag }} />;
+  const spread = <Spread count={count} words={words} onChange={change} />;
+  if (mine)
+    return (
+      <>
+        {spread}
+        {count === 1
+          ? <Reading drawn={mine[0]!} text={texts[mine[0]!.rune]} {...{ from, day, words, tag }} />
+          : <Several key={count} drawn={mine} places={places} {...{ from, words, texts }} />}
+      </>
+    );
   return (
     <main class="table">
       <Still day={day} />
       <section class="welcome">
         <h1 tabIndex={-1}>{words.title}</h1>
-        <p>{words.opening}</p>
+        <p>{words[openings[count]]}</p>
         <div class="choices">
-          <button class="primary" onClick={() => setBag(cast())}>{words.cast}</button>
+          {spread}
+          <button class="primary" onClick={spill}>{words.cast}</button>
           <a class="quiet" href="#/about">{words.about}</a>
         </div>
       </section>
     </main>
+  );
+}
+const amounts = { 1: "one", 2: "two", 3: "three" } as const;
+const openings = { 1: "opening", 2: "openingTwo", 3: "openingThree" } as const;
+/** How many runes the person draws. */
+const Spread = ({ count, words, onChange }: { count: Count; words: Words; onChange: (count: Count) => void }) => (
+  <fieldset class="spreads" aria-label={words.spread}>
+    {counts.map((one) => (
+      <label><input type="radio" name="spread" checked={one === count} onChange={() => onChange(one)} /><span>{words[amounts[one]]}</span></label>
+    ))}
+  </fieldset>
+);
+/** The name of a rune as it lies. */
+const title = ({ rune, reversed }: Side, texts: Record<Rune, Text>, words: Words) => (reversed ? `${texts[rune].name}, ${words.reversed}` : texts[rune].name);
+
+/** The story of a rune and what it says about the time it was drawn for. */
+function Tale({ rune, reversed, text, place, words }: Side & { text: Text; place: Place; words: Words }) {
+  const { legend, source, [place]: closing } = story(text, reversed);
+  return (
+    <article>
+      {legend.split("\n\n").map((part) => <p key={part}>{part}</p>)}
+      <p class="closing">{closing}</p>
+      <Origin key={rune} origin={text.origin} source={source} words={words} />
+    </article>
   );
 }
 
@@ -109,7 +180,7 @@ function Reading({ drawn: { rune, reversed, piece }, text, day, words, tag, from
   drawn: Drawn; text: Text; day: string; words: Words; tag: string; from?: DOMRect | null;
 }) {
   const { heading, specimen, fresh } = useArrival(from, { piece, rune });
-  const { sign, legend, now, source } = story(text, reversed);
+  const { sign, legend, now } = story(text, reversed);
   const kind = reversed ? `${words.day}, ${words.reversed}` : words.day;
   // Nothing moves any more when the picture is drawn, so it cannot hold up a motion.
   const picture = usePicture(`SiviDivi-${day}.jpg`, fresh ? undefined : `${day} ${rune} ${reversed} ${piece} ${tag}`, () =>
@@ -126,17 +197,49 @@ function Reading({ drawn: { rune, reversed, piece }, text, day, words, tag, from
         <p class="sign">{sign}</p>
         <Candle day={day} />
       </div>
-      <article>
-        {legend.split("\n\n").map((part) => <p key={part}>{part}</p>)}
-        <p class="closing">{now}</p>
-        <Origin origin={text.origin} source={source} words={words} />
-      </article>
+      <Tale {...{ rune, reversed, text, words }} place="now" />
       <div class="actions">
         <Share picture={picture} words={words} />
         <div class="foot">
           <p class="until">{words.until}</p>
           <a class="quiet" href="#/about">{words.about}</a>
         </div>
+      </div>
+    </main>
+  );
+}
+
+/** Two or three runes: all stones side by side, then what each of them says in its place. */
+function Several({ drawn, places, words, texts, from }: {
+  drawn: Drawn[]; places: readonly Place[]; words: Words; texts: Record<Rune, Text>; from?: DOMRect | null;
+}) {
+  const { heading, specimen, fresh } = useArrival(from, drawn[0]!);
+  return (
+    <main class={fresh ? "reading several fresh" : "reading several"}>
+      <h1 class="unseen" ref={heading} tabIndex={-1}>{words[amounts[drawn.length as Count]]}</h1>
+      <div class="row" ref={specimen} aria-hidden="true">
+        {drawn.map((one, i) => (
+          <div>
+            <p class="kind">{words[places[i]!]}</p>
+            <div class="specimen"><Stone {...one} turn={tilt} /></div>
+            <p class="name">{texts[one.rune].name}</p>
+          </div>
+        ))}
+      </div>
+      {drawn.map((one, i) => {
+        const text = texts[one.rune];
+        return (
+          <section>
+            <p class="kind">{words[places[i]!]}</p>
+            <h2>{title(one, texts, words)}</h2>
+            <p class="sign">{story(text, one.reversed).sign}</p>
+            <Tale {...one} {...{ text, words }} place={places[i]!} />
+          </section>
+        );
+      })}
+      <div class="actions foot">
+        <p class="until">{words.untilSeveral}</p>
+        <a class="quiet" href="#/about">{words.about}</a>
       </div>
     </main>
   );
