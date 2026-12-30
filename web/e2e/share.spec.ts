@@ -68,13 +68,14 @@ test("a phone gets one JPEG of the right rune in its share menu", async ({ page 
   await menu(page);
   await page.goto("./");
   await first(page).click();
-  await draw(page, 8);
+  await draw(page, 7);
   await button(page, "Share the picture").click();
   await expect.poll(() => shared(page)).toHaveLength(1);
   const [picture] = await shared(page);
   // The name of the file says no rune: it stays in the list of downloads.
   expect(picture).toMatchObject({ name: "SiviDivi-2026-11-15.jpg", type: "image/jpeg", keys: ["files"] });
-  expect(picture!.texts).toContain("Hagalaz");
+  // Wunjo has a short legend, and the picture keeps its usual height.
+  expect(picture!.texts).toContain("Wunjo");
   expect(await sizeOf(page, picture!.address)).toEqual([1080, 1350]);
 });
 
@@ -120,7 +121,7 @@ test("a browser without the menu saves the picture", async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, "canShare", { value: undefined }));
   await page.goto("./");
   await first(page).click();
-  await draw(page, 8);
+  await draw(page, 7);
   const [saved] = await Promise.all([page.waitForEvent("download"), button(page, "Save the picture").click()]);
   expect(saved.suggestedFilename()).toBe("SiviDivi-2026-11-15.jpg");
   expect(await sizeOf(page, `data:image/jpeg;base64,${readFileSync(await saved.path()).toString("base64")}`)).toEqual([1080, 1350]);

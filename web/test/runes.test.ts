@@ -8,8 +8,10 @@ import { tabs } from "../src/tabs.ts";
 
 const texts: Record<string, Record<Rune, Text>> = { en, uk, cis };
 /** They retell an old story or borrow its beginning. The others are our own, and the site says so. */
-const borrowed: string[] = ["ansuz", "raido", "perthro", "sowilo", "tiwaz", "ehwaz", "mannaz"];
-const longest = { name: 14, sign: 36, legend: 530, past: 125, now: 125, ahead: 125, origin: 155, source: 62 };
+const borrowed: string[] = ["ansuz", "raido", "perthro", "tiwaz", "ehwaz", "mannaz"];
+const short = { name: 14, sign: 36, legend: 530, past: 125, now: 125, ahead: 125, origin: 155, source: 62 };
+/** A carved rune that always falls upright has a whole story, in which something comes out the same from either side. */
+const whole = { name: 14, sign: 36, legend: 1350, now: 180, origin: 155, source: 62 };
 /** What a rune says when it lies upside down. It is always an old story told anew. */
 const turned = { sign: 36, legend: 1350, now: 180, source: 70 };
 
@@ -34,12 +36,12 @@ test("every rune has complete texts of a readable length in every language of th
           assert.ok(said.trim() && said.length <= limit && said !== words[field], `${language}: ${rune}, reversed ${field}`);
         }
       }
+      const longest = reversed || rune === "blank" ? short : whole;
       assert.deepEqual(Object.keys(words), Object.keys(longest), `${language}: ${rune}`);
-      for (const [field, limit] of Object.entries(longest) as [keyof typeof longest, number][]) {
-        const where = `${language}: ${rune}.${field}`;
-        assert.ok(words[field].length <= limit, where);
-        if (field === "source") assert.equal(Boolean(words.source.trim()), borrowed.includes(rune), where);
-        else assert.ok(words[field].trim(), where);
+      for (const [field, limit] of Object.entries(longest) as [keyof typeof short, number][]) {
+        const where = `${language}: ${rune}.${field}`, said = words[field]!;
+        assert.ok(said.length <= limit, where);
+        assert.equal(Boolean(said.trim()), field !== "source" || borrowed.includes(rune), where);
       }
     }
   }
