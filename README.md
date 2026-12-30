@@ -4,7 +4,7 @@ Three old ways of asking a question, laid out as real objects on one table: **ru
 
 > **Sivi** from Sivilla, the Sibyl who foretold in the ancient world, and **Divi** from divination. Depending on the selected language, the page is titled Divination, Віщування or Прорицания.
 
-**Status: the runes are open, in three spreads: one rune, two or three, each once a day. The rune of the day comes with a picture for the family chat.** The runes come first, then the biorhythms, then the Book of Changes. The site: <https://killabayte.github.io/sividivi/>.
+**Status: the runes are open, in three spreads: one rune, two or three, as often as you like. The rune of the day comes with a picture for the family chat.** The runes come first, then the biorhythms, then the Book of Changes. The site: <https://killabayte.github.io/sividivi/>.
 
 - **Close to the sources.** Yarrow stalks are counted the way Zhu Xi describes it, scattered lots follow Tacitus, and what is a modern custom is labelled as one.
 - **Easy for the person.** A touch for each rune, a well-written story for each. All the counting stays under the hood.

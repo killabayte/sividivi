@@ -65,7 +65,7 @@ test("a spread that was left halfway goes on where it was", async ({ page }) => 
   await expect(names(page)).toHaveText(["Uruz", "Thurisaz"]);
 });
 
-test("each spread answers once a day and keeps its own runes", async ({ page }) => {
+test("each spread keeps its own runes until midnight or until somebody casts again", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await button(page, "Cast the runes").click();
@@ -87,15 +87,63 @@ test("each spread answers once a day and keeps its own runes", async ({ page }) 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hagalaz");
   await spread(page, "Two runes").check();
   await expect(names(page)).toHaveText(["Uruz", "Thurisaz"]);
+
+  await button(page, "Cast again").click();
+  await button(page, "Cast the runes").click();
+  await button(page, "Rune 3").click();
+  // About comes in between, and the cast goes on where it was.
+  await page.goto("./#/about");
+  await page.getByRole("link", { name: "Back to the table" }).click();
+  await button(page, "Rune 4").click();
+  await expect(names(page)).toHaveText(["Ansuz", "Raido"]);
+  await spread(page, "One rune").check();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hagalaz");
+  // Another spread is a way back to the reading too.
+  await button(page, "Cast again").click();
+  await spread(page, "Two runes").check();
+  await expect(names(page)).toHaveText(["Ansuz", "Raido"]);
+  await spread(page, "One rune").check();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hagalaz");
+  await spread(page, "Two runes").check();
   await page.clock.setFixedTime(new Date(2026, 10, 16, 0, 1));
   await page.reload();
   await expect(button(page, "Cast the runes")).toBeVisible();
   await expect(spread(page, "Two runes")).toBeChecked();
 });
 
-test("two tabs give the same three runes", async ({ page, context }) => {
+for (const [name, count] of [["Two runes", 2], ["Three runes", 3]] as const)
+  test(`${name.toLowerCase()} can be cast again, and a cast left halfway leaves the old ones alone`, async ({ page }) => {
+    const first = ["Uruz", "Thurisaz", "Ansuz"].slice(0, count), second = ["Hagalaz", "Naudiz", "Isa"].slice(0, count);
+    /** Turns some stones in a row. */
+    const take = async (from: number, many: number) => {
+      for (let i = 0; i < many; i++) await button(page, `Rune ${from + i}`).click();
+    };
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("./");
+    await spread(page, name).check();
+    await button(page, "Cast the runes").click();
+    await take(1, count);
+    await expect(names(page)).toHaveText(first);
+
+    await button(page, "Cast again").click();
+    await button(page, "Cast the runes").click();
+    await take(8, count - 1);
+    await expect(page.locator(".picked")).toHaveCount(count - 1);
+    await page.reload();
+    await expect(names(page)).toHaveText(first);
+
+    await button(page, "Cast again").click();
+    await button(page, "Cast the runes").click();
+    await take(8, count);
+    await expect(names(page)).toHaveText(second);
+    await page.reload();
+    await expect(names(page)).toHaveText(second);
+  });
+
+test("a cast in one tab goes on when another tab has cast, and both show the last reading", async ({ page, context }) => {
   const other = await context.newPage();
   await other.clock.setFixedTime(new Date(2026, 10, 15, 12));
+  await other.addInitScript(() => (crypto.getRandomValues = (values) => values));
   for (const tab of [page, other]) {
     await tab.emulateMedia({ reducedMotion: "reduce" });
     await tab.goto("./");
@@ -104,10 +152,10 @@ test("two tabs give the same three runes", async ({ page, context }) => {
   }
   await button(other, "Rune 20").click();
   for (const number of [1, 2, 3]) await button(page, `Rune ${number}`).click();
-  await expect(names(page)).toHaveCount(3);
-  const drawn = await names(page).allInnerTexts();
-  // The half-drawn spread of the other tab gives way to the answer.
-  await expect(names(other)).toHaveText(drawn);
+  await expect(names(page)).toHaveText(["Uruz", "Thurisaz", "Ansuz"]);
+  await expect(other.locator(".picked")).toHaveCount(1);
+  for (const number of [21, 22]) await button(other, `Rune ${number}`).click();
+  for (const tab of [page, other]) await expect(names(tab)).toHaveText(["Laguz", "Ingwaz", "Dagaz"]);
 });
 
 test("a carving that does not come shows its letter while the stone lies open", async ({ page }) => {

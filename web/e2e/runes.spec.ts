@@ -52,10 +52,9 @@ test("a rune can fall upside down, and it stays so in every tab", async ({ page,
   for (const tab of [page, other]) {
     await tab.emulateMedia({ reducedMotion: "reduce" });
     await tab.goto("./");
-    await button(tab, "Cast the runes").click();
-    await expect(stone(tab, 1)).toBeEnabled();
   }
   await page.bringToFront();
+  await button(page, "Cast the runes").click();
   await stone(page, 1).click();
   await expect(rune(page)).toHaveText("Fehu");
   expect(JSON.parse((await kept(page))!)).toMatchObject({ rune: "fehu", reversed: true });
@@ -67,7 +66,7 @@ test("a rune can fall upside down, and it stays so in every tab", async ({ page,
   }
 });
 
-test("the rune stays until midnight", async ({ page }) => {
+test("the rune stays until midnight when nobody casts again", async ({ page }) => {
   await page.clock.install({ time: new Date(2026, 10, 30, 22) });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
@@ -78,7 +77,7 @@ test("the rune stays until midnight", async ({ page }) => {
   const before = await kept(page);
   await page.reload();
   await expect(rune(page)).toHaveText(mine);
-  await expect(page.locator("main").getByRole("button")).toHaveText(/the picture$/);
+  await expect(page.locator("main").getByRole("button")).toHaveText([/the picture$/, "Cast again"]);
 
   // Midnight comes while the person is reading. Only the next draw writes over the old rune.
   await page.clock.fastForward("02:00:00");
@@ -106,24 +105,31 @@ test("midnight clears an open cloth and a turning stone", async ({ page }) => {
   await expect(button(page, "Cast the runes")).toBeVisible();
 });
 
-test("two tabs give one rune", async ({ page, context }) => {
-  const other = await context.newPage();
-  for (const tab of [page, other]) {
-    await tab.goto("./");
-    await button(tab, "Cast the runes").click();
-    await expect(stone(tab, 1)).toBeEnabled();
-  }
-  await page.bringToFront();
-  await stone(page, 2).click();
-  await expect(page.getByText("Rune of the day")).toBeVisible();
-  const mine = await rune(page).innerText();
-  // The other tab has the answer at once, and its stones are gone.
-  await expect(other.locator(".cast")).toHaveCount(0);
-  for (const tab of [other, page]) {
-    await expect(rune(tab)).toHaveText(mine);
-    await tab.reload();
-    await expect(rune(tab)).toHaveText(mine);
-  }
+test("whoever casts again starts at the pouch, and the old rune stays until the new one is drawn", async ({ page }) => {
+  await upsideDown(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await button(page, "Cast the runes").click();
+  await stone(page, 1).click();
+  await expect(rune(page)).toHaveText("Fehu");
+  await button(page, "Cast again").click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await button(page, "Cast the runes").click();
+  await expect(stone(page, 1)).toBeEnabled();
+  // Whoever changes their mind finds it again.
+  await page.reload();
+  await expect(rune(page)).toHaveText("Fehu");
+  await expect(rune(page)).toHaveAccessibleDescription("Rune of the day, reversed");
+
+  // The same stone holds another rune this time, and it lies upright.
+  await button(page, "Cast again").click();
+  await button(page, "Cast the runes").click();
+  await stone(page, 1).click();
+  await expect(rune(page)).toHaveText("Uruz");
+  await page.reload();
+  await expect(rune(page)).toHaveText("Uruz");
+  await expect(rune(page)).toHaveAccessibleDescription("Rune of the day");
 });
 
 test("the keyboard draws, and nothing moves for a person who asked for calm", async ({ page }) => {

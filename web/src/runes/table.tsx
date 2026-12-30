@@ -43,7 +43,7 @@ type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text
 
 /** The runes of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
 export function Runes({ day, look, about, words, tag, texts }: Saying & { look: () => void; about: boolean }) {
-  // Each spread answers once a day.
+  // Each spread keeps its last runes until midnight.
   const [count, setCount] = useState(() => load("runes.spread", 1, isCount));
   const [kept, setKept] = useState(recall);
   // What the stones on the cloth hold, while they lie there, and which of them were touched.
@@ -51,7 +51,9 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
   const [touched, setTouched] = useState<number[]>([]);
   // Where the stone lay when it was turned, so that the reading can take it over from there. Null without motion.
   const [from, setFrom] = useState<DOMRect | null>();
-  const mine = kept[count]?.day === day ? kept[count].drawn : undefined;
+  // Somebody went back to the pouch. The reading is still there until the last of the new runes has been touched.
+  const [anew, setAnew] = useState(false);
+  const mine = !anew && kept[count]?.day === day ? kept[count].drawn : undefined;
 
   useEffect(() => {
     const follow = () => setKept(recall());
@@ -59,19 +61,12 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     return () => removeEventListener("storage", follow);
   }, []);
 
-  // The oracle answers once: when another tab has the answer, this cloth is over.
-  useLayoutEffect(() => {
-    if (!mine || !bag || touched.length === count) return;
-    setFrom(null);
-    setBag(undefined);
-  }, [mine]);
-
   // A stone that was turning when About came has turned, and it does not fly in afterwards.
   useLayoutEffect(() => {
     if (!about) return;
     setFrom(undefined);
-    if (mine) setBag(undefined);
-  }, [about, mine]);
+    if (touched.length === count) setBag(undefined);
+  }, [about]);
 
   // The switch stands elsewhere on a table with a reading, so the keyboard follows it there.
   const changed = useRef(false);
@@ -79,6 +74,20 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     if (changed.current) document.querySelector<HTMLElement>(".spreads :checked")?.focus({ preventScroll: true });
     changed.current = false;
   }, [count]);
+  // The way back to the pouch starts at the top, like every page.
+  const returning = useRef(false);
+  useLayoutEffect(() => {
+    if (returning.current) {
+      scrollTo(0, 0);
+      document.querySelector<HTMLElement>("main h1")!.focus({ preventScroll: true });
+    }
+    returning.current = false;
+  }, [anew]);
+  const again = () => {
+    returning.current = true;
+    setAnew(true);
+    setFrom(undefined);
+  };
   const spill = () => {
     setTouched([]);
     setBag(cast());
@@ -87,6 +96,7 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     changed.current = true;
     save("runes.spread", next);
     setCount(next);
+    setAnew(false);
     setFrom(undefined);
   };
   /** Says whether the touched stone may turn. The last one completes the spread. */
@@ -95,15 +105,11 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
       look();
       return false;
     }
-    // Another tab may have drawn a moment ago.
-    if (last(count)?.day === day) {
-      setKept(recall());
-      return false;
-    }
     setTouched(next);
     if (drawn.length === count) {
       save(keys[count], count === 1 ? { day, ...drawn[0] } : { day, drawn });
       setKept({ ...kept, [count]: { day, drawn } });
+      setAnew(false);
     }
     return true;
   };
@@ -132,8 +138,8 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
       <>
         {spread}
         {count === 1
-          ? <Reading drawn={mine[0]!} text={texts[mine[0]!.rune]} {...{ from, day, words, tag }} />
-          : <Several key={count} drawn={mine} places={places} {...{ from, words, texts }} />}
+          ? <Reading drawn={mine[0]!} text={texts[mine[0]!.rune]} {...{ from, day, words, tag, again }} />
+          : <Several key={count} drawn={mine} places={places} {...{ from, words, texts, again }} />}
       </>
     );
   return (
@@ -176,8 +182,8 @@ function Tale({ rune, reversed, text, place, words }: Side & { text: Text; place
   );
 }
 
-function Reading({ drawn: { rune, reversed, piece }, text, day, words, tag, from }: {
-  drawn: Drawn; text: Text; day: string; words: Words; tag: string; from?: DOMRect | null;
+function Reading({ drawn: { rune, reversed, piece }, text, day, words, tag, from, again }: {
+  drawn: Drawn; text: Text; day: string; words: Words; tag: string; from?: DOMRect | null; again: () => void;
 }) {
   const { heading, specimen, fresh } = useArrival(from, { piece, rune });
   const { sign, legend, now } = story(text, reversed);
@@ -200,18 +206,16 @@ function Reading({ drawn: { rune, reversed, piece }, text, day, words, tag, from
       <Tale {...{ rune, reversed, text, words }} place="now" />
       <div class="actions">
         <Share picture={picture} words={words} />
-        <div class="foot">
-          <p class="until">{words.until}</p>
-          <a class="quiet" href="#/about">{words.about}</a>
-        </div>
+        <button class="again" onClick={again}>{words.again}</button>
+        <a class="quiet" href="#/about">{words.about}</a>
       </div>
     </main>
   );
 }
 
 /** Two or three runes: all stones side by side, then what each of them says in its place. */
-function Several({ drawn, places, words, texts, from }: {
-  drawn: Drawn[]; places: readonly Place[]; words: Words; texts: Record<Rune, Text>; from?: DOMRect | null;
+function Several({ drawn, places, words, texts, from, again }: {
+  drawn: Drawn[]; places: readonly Place[]; words: Words; texts: Record<Rune, Text>; from?: DOMRect | null; again: () => void;
 }) {
   const { heading, specimen, fresh } = useArrival(from, drawn[0]!);
   return (
@@ -237,8 +241,8 @@ function Several({ drawn, places, words, texts, from }: {
           </section>
         );
       })}
-      <div class="actions foot">
-        <p class="until">{words.untilSeveral}</p>
+      <div class="actions">
+        <button class="again" onClick={again}>{words.again}</button>
         <a class="quiet" href="#/about">{words.about}</a>
       </div>
     </main>
