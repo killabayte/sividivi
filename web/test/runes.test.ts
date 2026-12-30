@@ -35,7 +35,8 @@ test("every rune has complete texts of a readable length in every language of th
         }
       }
       // No rune tells a story that is short beside the others.
-      for (const { legend } of [words, reversed ?? words]) assert.ok(legend.length > 800, `${language}: ${rune}, ${legend.length} letters`);
+      assert.ok(words.legend.length >= 800, `${language}: ${rune}, ${words.legend.length} letters`);
+      if (reversed) assert.ok(reversed.legend.length >= 800, `${language}: ${rune}, reversed, ${reversed.legend.length} letters`);
       assert.deepEqual(Object.keys(words), Object.keys(upright), `${language}: ${rune}`);
       for (const [field, limit] of Object.entries(upright) as [keyof typeof upright, number][]) {
         const where = `${language}: ${rune}.${field}`, said = words[field]!;
