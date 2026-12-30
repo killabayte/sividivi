@@ -1,13 +1,12 @@
 # Sounds
 
-**The music** was generated for this site with the Sound plugin of OpenAI Codex on 30 December 2026, from captions that name no artist, game or existing tune. Each piece is the best stretch of a longer take. Only its beginning and its end were softened.
+**The music** was generated for this site with the Sound plugin of OpenAI Codex on 30 December 2026, from captions that name no artist, game or existing tune. Each piece was generated in two parts: the tune, and a continuation in which the same players settle down. It rises slowly, grows quiet at its end and goes round without a stop.
 
 | File | What it is |
 |---|---|
-| `mugs.m4a` | accordion, fiddle and guitar with stomps |
+| `company.m4a` | a small concertina, a lute and a plucked bass |
 | `road.m4a` | fiddle, guitar, wooden flute and frame drum |
 | `hearth.m4a` | two lutes and a soft frame drum |
-| `fiddler.m4a` | a quick jig for a fiddle and a guitar |
 
 **The fire** (`fire.m4a`) burns beside every piece and goes round without a seam. It is joined from several takes of the same plugin.
 
