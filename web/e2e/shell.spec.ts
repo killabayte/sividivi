@@ -38,23 +38,28 @@ test("a chosen language stays after a reload", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "Мова" })).toHaveValue("uk");
 });
 
-test("a messenger finds the picture of the link, and a phone its icon", async ({ page, request, baseURL }) => {
+test("a messenger finds the picture of the link, and a phone its icons", async ({ page, context, baseURL }) => {
   await page.goto("./");
   const said = (name: string) => page.locator(`meta[property="${name}"]`).getAttribute("content");
-  /** The width and the height of a picture that the site really serves. */
+  /** The width and the height of a picture, loaded by the page under its own policy. */
   const size = (address: string) => page.evaluate(async (address) => {
-    const picture = await createImageBitmap(await (await fetch(address)).blob());
-    return `${picture.width}x${picture.height}`;
+    const picture = new Image();
+    picture.src = address;
+    await picture.decode();
+    return `${picture.naturalWidth}x${picture.naturalHeight}`;
   }, address);
 
-  const home = (await said("og:url"))!, picture = (await said("og:image"))!;
-  expect(home).toMatch(/^https:.*\/$/);
-  expect(picture.startsWith(home)).toBe(true);
+  // The address of the site is written here a second time on purpose: a messenger has no other way to the picture.
+  const home = "https://killabayte.github.io/sividivi/", picture = (await said("og:image"))!;
+  expect(await said("og:url")).toBe(home);
+  expect(picture).toContain(home);
   expect(await size(picture.replace(home, baseURL!))).toBe(`${await said("og:image:width")}x${await said("og:image:height")}`);
 
   expect(await size((await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"))!)).toBe("180x180");
-  const manifest = await page.locator('link[rel="manifest"]').evaluate((link: HTMLLinkElement) => link.href);
-  const { start_url, icons } = await (await request.get(manifest)).json() as { start_url: string; icons: { src: string; sizes: string }[] };
-  expect(new URL(start_url, manifest).href).toBe(new URL("./", page.url()).href);
-  for (const { src, sizes } of icons) expect(await size(new URL(src, manifest).href)).toBe(sizes);
+  const { url, data, errors } = await (await context.newCDPSession(page)).send("Page.getAppManifest");
+  expect(errors).toEqual([]);
+  const { start_url, icons } = JSON.parse(data!) as { start_url: string; icons: { src: string; sizes: string }[] };
+  expect(new URL(start_url, url).href).toBe(new URL("./", page.url()).href);
+  expect(new Set(icons.map(({ sizes }) => sizes))).toEqual(new Set(["192x192", "512x512"]));
+  for (const { src, sizes } of icons) expect(await size(new URL(src, url).href)).toBe(sizes);
 });

@@ -83,7 +83,7 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 
 From 31 December to 14 January, by the date of the device, Linen lies in candlelight with a candle, a mandarin and a twig of spruce on it. It is a look and nothing else: words, buttons and the draw stay as they are.
 
-One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link in a messenger shows the pouch and three stones on the linen, the icon on a phone is one stone on red cloth.
+One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link in a messenger shows the pouch and three carved runes on the linen, the icon on a phone is one stone on red cloth.
 
 DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. The music plays from the first touch, "Road to the inn" for a new visitor, and the sound of the stones is off until switched on. Each has its own switch, and with both off no sound file is requested. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
 
