@@ -37,3 +37,29 @@ test("a chosen language stays after a reload", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Віщування" })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Мова" })).toHaveValue("uk");
 });
+
+test("a messenger finds the picture of the link, and a phone its icons", async ({ page, context, baseURL }) => {
+  await page.goto("./");
+  const said = (name: string) => page.locator(`meta[property="${name}"]`).getAttribute("content");
+  /** The width and the height of a picture, loaded by the page under its own policy. */
+  const size = (address: string) => page.evaluate(async (address) => {
+    const picture = new Image();
+    picture.src = address;
+    await picture.decode();
+    return `${picture.naturalWidth}x${picture.naturalHeight}`;
+  }, address);
+
+  // The address of the site is written here a second time on purpose: a messenger has no other way to the picture.
+  const home = "https://killabayte.github.io/sividivi/", picture = (await said("og:image"))!;
+  expect(await said("og:url")).toBe(home);
+  expect(picture).toContain(home);
+  expect(await size(picture.replace(home, baseURL!))).toBe(`${await said("og:image:width")}x${await said("og:image:height")}`);
+
+  expect(await size((await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"))!)).toBe("180x180");
+  const { url, data, errors } = await (await context.newCDPSession(page)).send("Page.getAppManifest");
+  expect(errors).toEqual([]);
+  const { start_url, icons } = JSON.parse(data!) as { start_url: string; icons: { src: string; sizes: string }[] };
+  expect(new URL(start_url, url).href).toBe(new URL("./", page.url()).href);
+  expect(new Set(icons.map(({ sizes }) => sizes))).toEqual(new Set(["192x192", "512x512"]));
+  for (const { src, sizes } of icons) expect(await size(new URL(src, url).href)).toBe(sizes);
+});

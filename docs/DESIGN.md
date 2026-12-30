@@ -6,6 +6,8 @@ Three old ways of asking a question, laid out as real objects on one table: rune
 
 The owner's order: runes, then biorhythms, then the Book of Changes, in the end one product with a free account.
 
+**One family, separate pages.** Each part is a page of its own, with its own look, title, picture for the link, icon for the phone and script. The runes stay at the main address, the biorhythms get `/biorhythms/`, the Book of Changes `/changes/`. They share one site, one project, the language, the sound and later the account. Ordinary links lead from one to another, and a part that is not ready is not mentioned. The owner decided so on 30 December 2026, before the second part began. Until then the page had been planned with tabs.
+
 ## 1. Principles
 
 1. **One gesture, one answer.** The rune of the day takes a minute or so, three runes a few minutes. The rest is for the curious.
@@ -32,11 +34,11 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 
 ## 3. Biorhythms
 
-`100 * sin(2 * pi * d / P)`, where `P` is 23 days (physical), 28 (emotional) and 33 (intellectual), and `d` is the number of whole calendar days from the birth date to the chosen date. Both dates become day numbers without time zones. "Today" is the local date of the device. Overall is the mean of the three, which is a convention. A curve crosses on day `d` when there is a whole number `k` with `2d <= k * P < 2(d + 1)`: whole numbers only, and a zero exactly at midnight belongs to the day which begins there. About says that the theory was tested and did not hold, and that this tab is a retro toy.
+`100 * sin(2 * pi * d / P)`, where `P` is 23 days (physical), 28 (emotional) and 33 (intellectual), and `d` is the number of whole calendar days from the birth date to the chosen date. Both dates become day numbers without time zones. "Today" is the local date of the device. Overall is the mean of the three, which is a convention. A curve crosses on day `d` when there is a whole number `k` with `2d <= k * P < 2(d + 1)`: whole numbers only, and a zero exactly at midnight belongs to the day which begins there. About says that the theory was tested and did not hold, and that this part is a retro toy.
 
 The avatar is a **cat** on the same table. Physical sets its pose, emotional the tail and the warmth of colour, intellectual the eyes and ears, overall the weather in the window behind it. On a crossing day it balances on the edge of the table. A low cat sleeps, it is never ill or sad. One geometry is drawn three ways: a pen doodle, a glowing line, a chunky LCD pet.
 
-To do on this tab: drag the paper through time and watch the cat, see how many days old you are and your next round day (the next multiple of 1,000), compare with a friend's birthday, share the cat. Birth dates stay on the device, also after login, and a shared picture never shows them.
+To do on this page: drag the paper through time and watch the cat, see how many days old you are and your next round day (the next multiple of 1,000), compare with a friend's birthday, share the cat. Birth dates stay on the device, also after login, and a shared picture never shows them.
 
 ## 4. Book of Changes
 
@@ -71,9 +73,9 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 
 ## 5. Look
 
-**Objects on a table in daylight.** Each tab looks like the thing it physically is: stones and cloth, instruments of the 1970s, ink and bamboo. One light source, visible material, asymmetry, much empty space. Forbidden: purple gradients, gold serifs, stars, particles, blurred glass, fake runic letters.
+**Objects on a table in daylight.** Each part looks like the thing it physically is: stones and cloth, instruments of the 1970s, ink and bamboo. One light source, visible material, asymmetry, much empty space. Forbidden: purple gradients, gold serifs, stars, particles, blurred glass, fake runic letters.
 
-| Tab | Themes (the first is the default) | Signature moment |
+| Part | Themes (the first is the default) | Signature moment |
 | --- | --- | --- |
 | Runes | Linen (stones from a shore, daylight), Hearth (oak, firelight), Frost (plum stone, a lamp indoors, frost on the window), Grove (a spring morning among plants, in green tones) | The stones fall, and the one you touch turns over |
 | Biorhythms | Plotter (graph paper, pens), Phosphor (oscilloscope), LCD-75 (pocket calculator) | The pen races through your whole life up to today, and the cat puts a paw on the paper |
@@ -81,7 +83,7 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 
 From 31 December to 14 January, by the date of the device, Linen lies in candlelight with a candle, a mandarin and a twig of spruce on it. It is a look and nothing else: words, buttons and the draw stay as they are.
 
-One excellent theme for each tab comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. Tabs which are not ready are not shown.
+One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link in a messenger shows the pouch and three carved runes on the linen, the icon on a phone is one stone on red cloth.
 
 DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. The music plays from the first touch, "Road to the inn" for a new visitor, and the sound of the stones is off until switched on. Each has its own switch, and with both off no sound file is requested. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
 
@@ -93,8 +95,8 @@ Stored: name, argon2id hash of the password, hash of the recovery code, settings
 
 ## 7. Architecture
 
-- **Web client:** Preact, TypeScript, Vite. The three oracles are pure modules without screen code. Texts are JSON files per tab and language, loaded when the tab opens. Everything works without a server.
-- **Languages:** one list of interface languages, and for each tab a list of the languages in which its texts are complete. A test guards both. Every new feature brings its words, also in About, in all interface languages. If a tab lacks the chosen language, it says so, shows the one it has, and keeps the choice for the other tabs. One reading never mixes languages.
+- **Web client:** Preact, TypeScript, Vite. The three oracles are pure modules without screen code. Texts are JSON files per part and language, loaded with the page of the part. Everything works without a server.
+- **Languages:** one list of interface languages, and for each part a list of the languages in which its texts are complete. A test guards both. Every new feature brings its words, also in About, in all interface languages. If a part lacks the chosen language, it says so, shows the one it has, and keeps the choice for the other parts. One reading never mixes languages.
 - **First release:** the client alone, as static files on GitHub Pages: relative asset paths, addresses after `#`, storage keys with a prefix. All sites under one `github.io` name share one storage: the prefix prevents mix-ups, it does not isolate.
 - **The address is state.** What a browser stored under one address does not follow a redirect to another one. So the own domain is attached to Pages before people build up a history, and if the holiday release has to use the Pages address, About says so. The later server takes over exactly the same scheme, host and storage keys.
 - **With accounts:** one Go binary with the embedded client, SQLite, Caddy for HTTPS, Docker Compose on one DigitalOcean server in Frankfurt.
