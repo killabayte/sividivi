@@ -83,7 +83,7 @@ From 31 December to 14 January, by the date of the device, Linen lies in candlel
 
 One excellent theme for each tab comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. Tabs which are not ready are not shown.
 
-DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. Sounds are synthesised in the browser and off until switched on. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
+DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. Sound is off until switched on, the music and the stones each on its own, and with both off no sound file is requested. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
 
 ## 6. Accounts
 
@@ -110,7 +110,7 @@ One issue, one pull request each. The issues hold the details.
 | Milestone | Issues | What a person can do after it |
 | --- | --- | --- |
 | **1. New Year: runes for everybody** (31 December 2026) | shell and publishing; rune drawings and daily texts; rune of the day; sharing and a short About | Open a public address on a phone, draw, and send the picture to the family chat |
-| **2. Runes complete** | own domain; library; three runes; two runes; themes Hearth, Frost and Grove with sound; further languages | Ask a question, read about every rune, choose a theme |
+| **2. Runes complete** | own domain; library; three runes; two runes; themes Hearth, Frost and Grove; sound; further languages | Ask a question, read about every rune, choose a theme |
 | **3. Biorhythms** (14 January 2027, Old New Year) | engine, chart and Plotter; the cat; round days and a friend; Phosphor, LCD-75 and sound | Drag the paper through their life and send the cat |
 | **4. Accounts** | server, registration and sessions; recovery, export and deletion; readings on every device; production server and backup | Sign in for free and find the saved readings on another device |
 | **5. Book of Changes** (6 February 2027, Chinese New Year) | engine; glossary and hexagrams 1 to 8; the other 56 in four parts; coins and Ink; library, saving and sharing; stalks; two more themes; more languages | Consult the book the way Zhu Xi describes it |

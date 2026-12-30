@@ -30,4 +30,4 @@ npm run dev
 
 `npm run check`, `npm test`, `npm run build` and then `npm run e2e` are the checks of every pull request.
 
-License: [Apache 2.0](LICENSE). The fonts Source Serif 4 and Golos Text are under the SIL Open Font License.
+License: [Apache 2.0](LICENSE). The fonts Source Serif 4 and Golos Text are under the SIL Open Font License. Where the sounds come from is written in [`web/src/art/sounds/README.md`](web/src/art/sounds/README.md).

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { lay, play } from "../sound.ts";
 import type { Side } from "./runes.ts";
 import { Stone } from "./stone.tsx";
 import { gathered, pieces, type Piece } from "./stones.ts";
@@ -52,7 +53,9 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
     return () => clearTimeout(late);
   }, []);
   useLayoutEffect(() => {
-    if (state === "falling") still(casting.current!).then(() => setState("landed"));
+    if (state !== "falling") return;
+    play("fall");
+    still(casting.current!).then(() => setState("landed"));
   }, [state]);
 
   // The reading follows the turn. It also follows when the turn is cut short or there is none.
@@ -62,6 +65,9 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
     const flip = casting.current!.querySelector(".picked .flip")!;
     const turned = (place: DOMRect | null) => gone || onTurned(place);
     const turn = flip.getAnimations()[0];
+    play("touch");
+    // It turns for 920 ms and lies in its place 560 ms later.
+    lay(pieces[touched]!, turn ? 1440 : 0);
     if (turn) turn.finished.then(() => turned(flip.querySelector(".front .stone > :first-child")!.getBoundingClientRect()), () => turned(null));
     else turned(null);
     return () => {

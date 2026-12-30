@@ -14,7 +14,7 @@ test("the candle is lit on 31 December and goes out after 14 January, on an open
   await expect(page.locator(".candlelight")).toHaveCount(1);
   await expect(page.locator(".still .candle")).toBeVisible();
   await expect.poll(() => new Set(asked).size).toBe(3);
-  await expect(page.getByRole("button")).toHaveText(["Cast the runes"]);
+  await expect(page.locator("main").getByRole("button")).toHaveText(["Cast the runes"]);
 
   await page.clock.setSystemTime(new Date(2027, 0, 14, 23));
   await page.clock.fastForward("24:00:00");

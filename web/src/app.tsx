@@ -8,6 +8,7 @@ import type { Rune, Text } from "./runes/runes.ts";
 import { Runes } from "./runes/table.tsx";
 import { useToday } from "./runes/today.ts";
 import uk from "./runes/uk.json" with { type: "json" };
+import { Sounds } from "./sounds.tsx";
 import { load, save } from "./store.ts";
 import { ready, tabOf } from "./tabs.ts";
 
@@ -48,6 +49,7 @@ export function App() {
           <img class="mark" src={mark} alt="" width="40" height="40" />
           SiviDivi
         </a>
+        <Sounds words={words} />
         <label class="language">
           <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM4 16h24M16 4c-7 7-7 17 0 24M16 4c7 7 7 17 0 24" />

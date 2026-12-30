@@ -80,7 +80,7 @@ test("the rune stays until midnight", async ({ page }) => {
   const before = await kept(page);
   await page.reload();
   await expect(rune(page)).toHaveText(mine);
-  await expect(page.getByRole("button")).toHaveText(/the picture$/);
+  await expect(page.locator("main").getByRole("button")).toHaveText(/the picture$/);
 
   // Midnight comes while the person is reading. Only the next draw writes over the old rune.
   await page.clock.fastForward("02:00:00");
