@@ -108,7 +108,7 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
 function Reading({ drawn: { rune, reversed, piece }, text, day, words, tag, from }: {
   drawn: Drawn; text: Text; day: string; words: Words; tag: string; from?: DOMRect | null;
 }) {
-  const { heading, specimen, fresh } = useArrival(from);
+  const { heading, specimen, fresh } = useArrival(from, { piece, rune });
   const { sign, legend, now, source } = story(text, reversed);
   const kind = reversed ? `${words.day}, ${words.reversed}` : words.day;
   // Nothing moves any more when the picture is drawn, so it cannot hold up a motion.

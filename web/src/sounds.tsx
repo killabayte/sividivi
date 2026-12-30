@@ -1,6 +1,6 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { Words } from "./language.ts";
-import { choose, chosen, tunes } from "./sound.ts";
+import { choose, chosen, follow, tunes } from "./sound.ts";
 
 /** The button in the header and the small panel it opens: the music and, on its own, the sound of the stones. */
 export function Sounds({ words }: { words: Words }) {
@@ -9,6 +9,14 @@ export function Sounds({ words }: { words: Words }) {
     choose(next);
     show(chosen());
   };
+  useEffect(() => {
+    const other = () => {
+      follow();
+      show(chosen());
+    };
+    addEventListener("storage", other);
+    return () => removeEventListener("storage", other);
+  }, []);
   return (
     <>
       <button class="sound" popovertarget="sounds" aria-label={words.sound}>

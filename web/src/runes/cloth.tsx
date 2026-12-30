@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import { lay, play } from "../sound.ts";
+import { play } from "../sound.ts";
 import type { Side } from "./runes.ts";
 import { Stone } from "./stone.tsx";
 import { gathered, pieces, type Piece } from "./stones.ts";
@@ -66,8 +66,6 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
     const turned = (place: DOMRect | null) => gone || onTurned(place);
     const turn = flip.getAnimations()[0];
     play("touch");
-    // It turns for 920 ms and lies in its place 560 ms later.
-    lay(pieces[touched]!, turn ? 1440 : 0);
     if (turn) turn.finished.then(() => turned(flip.querySelector(".front .stone > :first-child")!.getBoundingClientRect()), () => turned(null));
     else turned(null);
     return () => {
@@ -108,8 +106,10 @@ export function Cloth({ bag, title, label, onTouch, onTurned }: {
   );
 }
 
-/** A drawn stone comes to its place from where it was turned, and the words rise around it. */
-export function useArrival(from: DOMRect | null | undefined) {
+const wooden: Piece[] = ["oak", "yew", "ash", "driftwood", "birch"];
+
+/** A drawn stone comes to its place from where it was turned, it is heard there, and the words rise around it. */
+export function useArrival(from: DOMRect | null | undefined, { piece, rune }: Pick<Drawn, "piece" | "rune">) {
   const heading = useRef<HTMLHeadingElement>(null);
   const specimen = useRef<HTMLDivElement>(null);
   const [fresh, setFresh] = useState(from !== undefined);
@@ -118,6 +118,11 @@ export function useArrival(from: DOMRect | null | undefined) {
     scrollTo(0, 0);
     heading.current!.focus({ preventScroll: true });
     still(specimen.current!.closest("main")!).then(() => setFresh(false));
+    // The blank rune is always on Odin's stone.
+    const land = () => play(wooden.includes(piece) && rune !== "blank" ? "wood" : "stone");
+    const way = specimen.current!.getAnimations()[0];
+    if (way) way.finished.then(land, () => {});
+    else land();
     if (from === null) return;
     const { style } = specimen.current!;
     const to = specimen.current!.querySelector(".stone > :first-child")!.getBoundingClientRect();

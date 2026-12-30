@@ -1,57 +1,94 @@
-import type { Piece } from "./runes/stones.ts";
 import { load, save } from "./store.ts";
 
 const addresses = import.meta.glob<string>("./art/sounds/*.m4a", { eager: true, query: "?url", import: "default" });
 export const tunes = ["none", "tavern", "oldTavern", "fjord", "campfire"] as const;
 export type Tune = (typeof tunes)[number];
 const effects = ["fall", "touch", "stone", "wood"] as const;
-type Effect = (typeof effects)[number];
+export type Effect = (typeof effects)[number];
+type Choice = { music: Tune; stones: boolean };
 
 /** Silent until somebody switches it on. The music and the stones don't depend on each other, the device keeps both choices. */
-let music = load<Tune>("music", "none", (value): value is Tune => tunes.some((tune) => tune === value));
-let stones = load("stones", false, (value) => typeof value === "boolean");
-export const chosen = () => ({ music, stones });
-export function choose(next: Partial<ReturnType<typeof chosen>>) {
-  ({ music, stones } = { music, stones, ...next });
-  save("music", music);
-  save("stones", stones);
+const read = (): Choice => ({
+  music: load<Tune>("music", "none", (value): value is Tune => tunes.some((tune) => tune === value)),
+  stones: load("stones", false, (value) => typeof value === "boolean"),
+});
+let { music, stones } = read();
+export const chosen = (): Choice => ({ music, stones });
+export function choose(next: Partial<Choice>) {
+  for (const [key, value] of Object.entries(next)) save(key, value);
+  follow();
   wake();
 }
+/** Another tab may have chosen since. */
+export function follow() {
+  ({ music, stones } = read());
+  if (!stones) hush();
+  if (output) hum();
+  if (stones) gather();
+  rest();
+}
 
-// A sound can be decoded before the first touch, but not played.
-const fetched = (name: Effect | Tune) =>
-  fetch(addresses[`./art/sounds/${name}.m4a`]!)
-    .then((answer) => answer.arrayBuffer())
-    .then((data) => new OfflineAudioContext(1, 1, 48000).decodeAudioData(data));
+/** What this browser can't decode it won't decode later either. A file that did not come is asked for again after the next touch. */
+const unreadable = new Set<string>();
+async function fetched(name: Effect | Tune, signal: AbortSignal) {
+  if (unreadable.has(name)) throw new Error(name);
+  const answer = await fetch(addresses[`./art/sounds/${name}.m4a`]!, { signal });
+  if (!answer.ok) throw new Error(name);
+  const data = await answer.arrayBuffer();
+  try {
+    // A sound can be decoded before the first touch, but not played.
+    return await new OfflineAudioContext(1, 1, 48000).decodeAudioData(data);
+  } catch (error) {
+    unreadable.add(name);
+    throw error;
+  }
+}
+/** In milliseconds. */
+const patience = 60_000;
 const ready = new Map<Effect, Promise<AudioBuffer>>();
-/** All of them every time, so the host learns nothing about the draw. What failed is asked for again after the next touch. */
-const gather = () => effects.forEach((name) => {
-  if (ready.has(name)) return;
-  const sound = fetched(name);
-  ready.set(name, sound);
-  sound.catch(() => ready.delete(name));
-});
+/** All of them every time, so the host learns nothing about the draw. */
+function gather() {
+  for (const name of effects) {
+    if (ready.has(name) || unreadable.has(name)) continue;
+    const sound = fetched(name, AbortSignal.timeout(patience));
+    ready.set(name, sound);
+    sound.catch(() => ready.delete(name));
+  }
+}
 if (stones) gather();
 
 let output: AudioContext | undefined;
 /** A browser lets a page sound only after a touch. */
 function wake() {
-  const silent = music === "none" && !stones;
-  if (silent && !output) return;
-  output ??= new AudioContext();
+  if (music === "none" && !stones) return;
+  try {
+    output ??= new AudioContext();
+  } catch {
+    return;
+  }
   if (stones) gather();
   hum();
-  if (silent) setTimeout(rest, 2500);
-  else rest();
+  rest();
 }
-/** Nothing plays from a page that nobody looks at. */
+/** Nothing plays from a page that nobody looks at, and only the chosen tune goes on when they come back. */
 function rest() {
-  const quiet = document.hidden || (music === "none" && !stones);
+  if (document.hidden) {
+    hush();
+    leaving?.disconnect();
+    leaving = undefined;
+  }
+  const quiet = document.hidden || (music === "none" && !stones && !leaving);
   (quiet ? output?.suspend() : output?.resume())?.catch(() => {});
 }
 document.addEventListener("click", wake, true);
 document.addEventListener("visibilitychange", rest);
 
+const level = (gain: number) => {
+  const node = output!.createGain();
+  node.gain.value = gain;
+  node.connect(output!.destination);
+  return node;
+};
 const source = (buffer: AudioBuffer, to: AudioNode) => {
   const sound = output!.createBufferSource();
   sound.buffer = buffer;
@@ -59,41 +96,60 @@ const source = (buffer: AudioBuffer, to: AudioNode) => {
   return sound;
 };
 
-/** `after` is in milliseconds. A sound that is a little late joins in where it should be by now, a very late one is left out. */
-export function play(name: Effect, after = 0) {
-  if (!stones) return;
-  const due = performance.now() + after;
+/** All sounds of the stones go through here, so they can be silenced at once. */
+let table: GainNode | undefined;
+function hush() {
+  table?.disconnect();
+  table = undefined;
+}
+/** A sound that is a little late joins in where it should be by now, a very late one is left out. */
+export function play(name: Effect) {
+  if (!stones || !output || document.hidden) return;
+  const mine = (table ??= level(1)), asked = performance.now();
   ready.get(name)?.then((buffer) => {
-    const wait = (due - performance.now()) / 1000;
-    if (stones && output && wait > -0.4) source(buffer, output.destination).start(output.currentTime + Math.max(0, wait), Math.max(0, -wait));
+    const late = (performance.now() - asked) / 1000;
+    if (mine === table && late < 0.4) source(buffer, mine).start(0, late);
   }, () => {});
 }
-const wooden: Piece[] = ["oak", "yew", "ash", "driftwood", "birch"];
-export const lay = (piece: Piece, after: number) => play(wooden.includes(piece) ? "wood" : "stone", after);
 
 /** The music is quiet. When a piece is over, it is silent for a while and then begins again. */
 const loudness = 0.55, silence = 8;
-type Playing = { tune: Tune; level: GainNode; sound?: AudioBufferSourceNode };
+type Playing = { tune: Tune; loading: AbortController; level: GainNode; sound?: AudioBufferSourceNode; begins: number };
 let current: Playing | undefined;
+/** The tune before, while it fades out. */
+let leaving: GainNode | undefined;
 function hum() {
   if ((current?.tune ?? "none") === music) return;
-  const now = output!.currentTime;
-  current?.level.gain.setTargetAtTime(0, now, 0.4);
-  current?.sound?.stop(now + 2);
+  leaving?.disconnect();
+  leaving = undefined;
+  if (current) {
+    const now = output!.currentTime, { loading, level: last, sound, begins } = current;
+    loading.abort();
+    if (sound && begins <= now) {
+      leaving = last;
+      last.gain.setTargetAtTime(0, now, 0.4);
+      sound.stop(now + 2);
+    } else {
+      last.disconnect();
+      sound?.stop();
+    }
+  }
   current = undefined;
   if (music === "none") return;
-  const mine: Playing = { tune: music, level: output!.createGain() };
+  const mine: Playing = { tune: music, loading: new AbortController(), level: level(loudness), begins: 0 };
   current = mine;
-  mine.level.gain.value = loudness;
-  mine.level.connect(output!.destination);
-  fetched(music).then((buffer) => {
+  setTimeout(() => mine.loading.abort(), patience);
+  fetched(music, mine.loading.signal).then((buffer) => {
     const begin = (after: number) => {
-      if (current !== mine) return;
       mine.sound = source(buffer, mine.level);
-      mine.sound.onended = () => begin(silence);
-      mine.sound.start(output!.currentTime + after);
+      mine.sound.onended = () => {
+        if (current === mine) return begin(silence);
+        if (leaving === mine.level) leaving = undefined;
+        rest();
+      };
+      mine.sound.start((mine.begins = output!.currentTime + after));
     };
-    begin(0.5);
+    if (current === mine) begin(0.5);
   }).catch(() => {
     if (current === mine) current = undefined;
   });
