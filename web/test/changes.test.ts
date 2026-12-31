@@ -23,7 +23,7 @@ test("every hexagram and every trigram has a name of its own in each language", 
 });
 
 /** The texts come in parts, see #21 to #25. */
-const written = 36;
+const written = 50;
 type Text = { title: string; you: string; book: string; then: string; parable: string[] };
 const texts = Object.fromEntries(order.map((language) => {
   const folder = new URL(`../src/changes/texts/${language}/`, import.meta.url);
