@@ -23,7 +23,7 @@ test("every hexagram and every trigram has a name of its own in each language", 
 });
 
 /** The texts come in parts, see #21 to #25. */
-const written = 22;
+const written = 36;
 type Text = { title: string; you: string; book: string; then: string; parable: string[] };
 const texts = Object.fromEntries(order.map((language) => {
   const folder = new URL(`../src/changes/texts/${language}/`, import.meta.url);
@@ -34,6 +34,10 @@ const texts = Object.fromEntries(order.map((language) => {
 }));
 /** Every text with its Chinese original; `at` is its place in the book: 5.0 is a Judgment, 5.1 a first line. */
 const all = (language: string) => texts[language]!.flatMap((hexagram, i) => Object.entries(hexagram).map(([place, text]) => ({ at: `${i + 1}.${place}`, text, original: chinese[i]![Number(place)]! })));
+
+/** In 23.1 and 23.2 steadfastness is destroyed, in the other places it brings the misfortune, the danger or the shame itself: there the two signs are compared one by one. */
+const cause = ["23.1", "23.2", "32.1", "32.3", "34.3", "35.4"];
+const expected = (at: string, original: string) => inChinese(original).flatMap((formula) => (cause.includes(at) && /^貞[凶厲吝]$/u.test(formula) ? [...formula] : [formula]));
 
 for (const language of order) {
   test(`${language}: every place of a hexagram has its texts, each short enough for the page, and a panda in its parable`, () => {
@@ -55,7 +59,7 @@ for (const language of order) {
   });
 
   test(`${language}: the formulas of the Chinese book stand in the translation, each said in its one way and in the same order`, () => {
-    for (const { at, text, original } of all(language)) assert.deepEqual(translated(text.book, language), inChinese(original), `${at}: ${original} ${text.book}`);
+    for (const { at, text, original } of all(language)) assert.deepEqual(translated(text.book, language), expected(at, original), `${at}: ${original} ${text.book}`);
   });
 }
 
