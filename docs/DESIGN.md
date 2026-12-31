@@ -75,7 +75,7 @@ The cut itself is our modern simulation. The size of the left heap is drawn unif
 
 The row for three lines was disputed and checked in the source: Hu Fangping's commentary (*Yixue qimeng tongshi*, part 2) lists the first ten results for hexagram 1 as "from Pi to Heng", and in all of them line 1 changes.
 
-**Texts.** 64 Judgments, 384 lines and 2 extra texts: 450 pieces in each language, translated by us from the classical Chinese and shown beside the original, with a separate plain-words layer. A glossary fixes one rendering for each recurring formula (吉, 凶, 无咎). Checked against Legge (1882, public domain). About says that the translation was made with AI help and that no sinologist has reviewed it. The 64 Great Images can follow later.
+**Texts.** The complete book will have 64 Judgments, 384 lines and two extra texts, making 450 pieces in each language. The first eight hexagrams account for 58 of them. We translate from classical Chinese and will show each translation beside the original. Our own words stand apart from the translation. Each piece has a title, two sentences for the reader, a note on what the passage once meant and a parable with a panda, invented for this site. A glossary fixes one rendering for each recurring formula (吉, 凶, 无咎). The Chinese is the received text with modern punctuation, compared passage by passage across editions on Wikisource. An independent reviewer checks each completed batch against the Chinese and the commentaries of Wang Bi, Kong Yingda, Cheng Yi and Zhu Xi. About will say that the translation was made with AI help and that no sinologist has reviewed it. The 64 Great Images can follow later.
 
 ## 5. Look
 

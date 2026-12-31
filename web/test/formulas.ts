@@ -1,0 +1,51 @@
+import type { Language } from "../src/language.ts";
+
+type Formula = { zh: string } & Record<Language, string>;
+const formula = (zh: string, cis: string, uk: string, en: string): Formula => ({ zh, cis, uk, en });
+
+/**
+ * The words that come back again and again in the Chinese book, and the one way each language says them. `~` stands for
+ * the ending of a word. A longer formula goes before the shorter one inside it.
+ */
+export const formulas = [
+  formula("吉", "(?<!(?<!\\p{L})(?:нет|не) )счасть~(?! нет)", "(?<!(?<!\\p{L})(?:немає|не) )щаст~(?! немає)", "(?<!(?<!\\p{L})(?:no|not) )good fortune"),
+  formula("元吉", "велико~ счасть~", "найвищ~ щаст~", "supreme good fortune"),
+  formula("大吉", "большо~ счасть~", "велик~ щаст~", "great good fortune"),
+  formula("凶", "бед(?:а|ы|е|у|ой)", "бід(?:а|и|і|у|ою)", "misfortune"),
+  formula("无咎", "вины (?:нет|не будет)|ни вины|не в вину", "провини (?:немає|не буде)|ні провини|не на провину", "no blame"),
+  formula("吝", "стыд~", "сором~", "shame"),
+  formula("厲", "опасн~", "небезпе~", "danger~"),
+  formula("亨", "успех~", "успіх~", "success"),
+  formula("元亨", "велик~ успех~", "найвищ~ успіх~", "supreme success"),
+  formula("貞", "стойк~", "стійк~", "steadfast~"),
+  formula("貞凶", "(?:даже|и) при стойкости беда", "навіть за стійкості біда", "even with steadfastness, misfortune"),
+  formula("貞厲", "храни стойкость[.] опасно", "зберігай стійкість[.] небезпечно", "stay steadfast[.] dangerous"),
+  formula("利貞", "стойкость на пользу", "стійкість на користь", "steadfastness helps"),
+  formula("利永貞", "долгая стойкость на пользу", "довга стійкість на користь", "lasting steadfastness helps"),
+  formula("孚", "вер(?:а|ы|е|у|ой|ь|ят|ить|но)", "вір(?:а|и|і|у|ою|ь|ять|ити|но)", "trust(?:s|ed|ing)?"),
+  formula("悔", "сожалени~", "жалкува~", "regret~"),
+  formula("君子", "благородн~ (?:человек~|люд~)", "шляхетн~ люд~", "noble (?:person|people)"),
+  formula("小人", "мелк~ (?:человек~|люд~)", "дрібн~ люд~", "petty (?:person|people)"),
+  formula("大人", "велик~ человек~", "велик~ людин~", "great person"),
+  formula("利涉大川", "хорошо переправиться через большую реку", "добре переправитися через велику річку", "it is good to cross the great river"),
+  formula("不利涉大川", "не стоит переправляться через большую реку", "не варто переправлятися через велику річку", "it is not good to cross the great river"),
+  formula("利見大人", "хорошо увидеться с великим человеком", "добре побачитися з великою людиною", "it helps to see the great person"),
+  formula("有攸往", "отправ~ в путь|есть куда идти", "вируш~ в дорогу|є куди йти", "set out|has somewhere to go"),
+  formula("利有攸往", "хорошо отправиться в путь", "добре вирушити в дорогу", "it is good to set out"),
+  formula("不利有攸往", "не стоит отправляться в путь", "не варто вирушати в дорогу", "it is not good to set out"),
+  formula("勿用有攸往", "отправляться в путь не надо", "вирушати в дорогу не треба", "do not set out"),
+  formula("勿用", "действовать не надо", "діяти не треба", "do not act"),
+  formula("小人勿用", "мелких людей к делу брать не надо", "дрібних людей до діла брати не треба", "do not employ petty people"),
+  formula("勿用取女", "брать её в жёны не надо", "брати її за дружину не треба", "do not take this woman as a wife"),
+  formula("无攸利", "ничего хорошего не выйдет", "нічого доброго не вийде", "nothing good will come of it"),
+  formula("无不利", "вс[её] выйдет хорошо", "усе вийде на добре", "everything will turn out well"),
+].sort((a, b) => b.zh.length - a.zh.length);
+
+/** The formulas in the order in which a text has them, by their Chinese signs. */
+const find = (text: string, language: "zh" | Language) => {
+  const ways = formulas.map((formula) => `(${formula[language].replaceAll("~", "\\p{L}*")})`).join("|");
+  const whole = language === "zh" ? ways : `(?<!\\p{L})(?:${ways})(?!\\p{L})`;
+  return [...text.toLowerCase().matchAll(new RegExp(whole, "gu"))].map((found) => formulas[found.slice(1).findIndex(Boolean)]!.zh);
+};
+export const inChinese = (text: string) => find(text, "zh");
+export const translated = (text: string, language: Language) => find(text, language);
