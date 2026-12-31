@@ -1,4 +1,4 @@
-import { $, all, clamp, move, path } from "./dom.ts";
+import { $, all, clamp, move, path } from "../dom.ts";
 import { dateOf, height as rhythm, latest, names, total, waves } from "./waves.ts";
 
 /** From here on the machine spans the window, see style.css. */

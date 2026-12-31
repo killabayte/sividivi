@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a7aaa0">
+  <title>SiviDivi · Book of Changes</title>
+  <meta name="description" content="Toss three coins by quiet water · Киньте три монети біля тихої води · Бросьте три монеты у тихой воды">
+  <!-- Messengers read these lines without running the page, and they need the full address of the picture. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://killabayte.github.io/sividivi/changes/">
+  <meta property="og:title" content="SiviDivi · Book of Changes · Книга змін · Книга перемен">
+  <meta property="og:description" content="Toss three coins by quiet water · Киньте три монети біля тихої води · Бросьте три монеты у тихой воды">
+  <meta property="og:image" content="https://killabayte.github.io/sividivi/changes/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A panda leans on a wooden table by a misty lake and looks at three old coins on a sheet of paper">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/src/art/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/changes/icon-180.png">
+  <link rel="manifest" href="/changes/manifest.webmanifest">
+  <script type="module" src="/src/changes/main.ts"></script>
+</head>
+<body>
+  <header class="head">
+    <a class="brand" href="../">
+      <img src="/src/art/mark.svg" width="35" height="35" alt="">SiviDivi
+    </a>
+    <nav class="others">
+      <a class="quiet" href="../" data-word="runes"></a>
+      <a class="quiet" href="../biorhythms/" data-word="biorhythms"></a>
+    </nav>
+    <button id="music" class="note" popovertarget="tunes">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M12 23V9l13-3v14M12 23a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM25 20a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/>
+        <path id="mute" d="M5 5l22 22"/>
+      </svg>
+    </button>
+    <div id="tunes" class="tunes" popover>
+      <fieldset>
+        <legend data-word="music"></legend>
+        <label><input type="radio" name="music" value="none" checked><span data-word="none"></span></label>
+        <label><input type="radio" name="music" value="water"><span data-word="water"></span></label>
+      </fieldset>
+    </div>
+    <label class="language">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM4 16h24M16 4c-7 7-7 17 0 24M16 4c7 7 7 17 0 24"/>
+      </svg>
+      <select id="lang"></select>
+    </label>
+  </header>
+
+  <main>
+    <div class="scene">
+      <div class="camera">
+        <div class="plate">
+          <div class="sky"><i></i></div>
+          <div class="wood"></div>
+          <div class="pool" aria-hidden="true">
+            <div class="mist"></div>
+            <div class="current"></div>
+            <div class="ripples"><i></i><i></i><i></i></div>
+          </div>
+          <div class="panda" data-pose="watch" role="img">
+            <i class="watch"></i><i class="look"></i><i class="lean"></i><i class="ear"></i><i class="blink"></i>
+          </div>
+        </div>
+      </div>
+      <div class="intro">
+        <h1 data-word="title"></h1>
+        <p></p>
+      </div>
+      <div class="reading-view" aria-hidden="true">
+        <div class="bank"></div>
+        <div class="shore"><div class="breakfast" role="img"></div></div>
+      </div>
+      <div class="passing-mist" aria-hidden="true"></div>
+      <div class="table-layer">
+        <section id="ritual">
+          <div class="paper-shadow"></div>
+          <div class="leaf left">
+            <div class="leaf-contact"></div>
+            <div class="stock"></div>
+            <div class="progress" aria-hidden="true">
+              <span id="hint"></span>
+              <div class="figure" id="source"></div>
+              <div class="pencil" id="trigram"></div>
+            </div>
+          </div>
+          <div class="leaf right" id="leaf">
+            <div class="leaf-contact"></div>
+            <div class="stock"></div>
+            <div class="turn-shadow"></div>
+            <div class="impression" aria-hidden="true"><div class="figure transfer" id="print"></div></div>
+          </div>
+          <div class="casting">
+            <div class="sum" aria-hidden="true"></div>
+            <div class="coins" aria-hidden="true"></div>
+            <button id="throw"><span class="swash"><b data-word="toss"></b></span></button>
+          </div>
+          <div class="captions">
+            <span class="name first"></span><span class="name second"></span>
+            <p class="difference"></p>
+          </div>
+          <button id="unfold" hidden>
+            <span class="curl"></span>
+            <span class="open-label">
+              <span data-word="open"></span>
+              <svg viewBox="0 0 64 18" aria-hidden="true"><path d="M2 9Q29 7 61 10M51 2 62 10 50 16"/></svg>
+            </span>
+          </button>
+        </section>
+      </div>
+      <div class="glide" aria-hidden="true"><div class="travelling-paper"></div></div>
+      <div class="tools" aria-hidden="true"><div class="brush-shade"></div><div class="brush"></div></div>
+    </div>
+
+    <div class="booklet" inert>
+      <article id="answer" aria-labelledby="answer-title">
+        <section class="reading" data-text>
+          <div class="signs">
+            <div class="result"><div class="figure" aria-hidden="true"></div><span class="name first"></span></div>
+            <div class="result"><div class="figure transfer" aria-hidden="true"></div><span class="name second"></span></div>
+            <time class="date"></time>
+          </div>
+          <p class="difference"></p>
+          <h2 id="answer-title" tabindex="-1" data-of="0" data-field="title"></h2>
+          <p id="you" data-of="0" data-field="you"></p>
+          <h3 data-of="0" data-field="place"></h3>
+          <blockquote data-of="0" data-field="book"></blockquote>
+          <p class="original" lang="zh-Hant" data-of="0" data-field="original"></p>
+          <h3 data-word="then"></h3>
+          <p data-of="0" data-field="then"></p>
+        </section>
+        <section class="parable">
+          <h3 data-word="parable"></h3>
+          <div class="tale" data-of="0" data-field="parable"></div>
+          <details class="method">
+            <summary data-word="how"></summary>
+            <p data-word="method"></p>
+            <ol></ol>
+            <p data-word="rule"></p>
+          </details>
+        </section>
+        <section class="additional" data-text hidden>
+          <div class="second-lead">
+            <h3 id="second-title" data-of="1" data-field="title"></h3>
+            <p data-of="1" data-field="you"></p>
+            <h4 data-word="then"></h4>
+            <p data-of="1" data-field="then"></p>
+          </div>
+          <div class="second-book">
+            <h4 data-of="1" data-field="place"></h4>
+            <blockquote data-of="1" data-field="book"></blockquote>
+            <p class="original" lang="zh-Hant" data-of="1" data-field="original"></p>
+            <details class="second-story">
+              <summary data-word="secondParable"></summary>
+              <div class="tale" data-of="1" data-field="parable"></div>
+            </details>
+          </div>
+        </section>
+      </article>
+    </div>
+    <div class="sr" id="spoken" role="status" aria-atomic="true"></div>
+  </main>
+
+  <footer>
+    <nav class="others">
+      <a class="quiet" href="../" data-word="runes"></a>
+      <a class="quiet" href="../biorhythms/" data-word="biorhythms"></a>
+    </nav>
+    <button class="quiet" id="about" data-word="about"></button>
+  </footer>
+  <dialog id="story" aria-labelledby="about-title">
+    <form method="dialog">
+      <h2 id="about-title" data-word="aboutTitle" tabindex="-1" autofocus></h2>
+      <p data-word="old"></p>
+      <p data-word="game"></p>
+      <p data-word="texts"></p>
+      <p data-word="stays"></p>
+      <p data-word="made"></p>
+      <a class="quiet" href="https://github.com/killabayte/sividivi/issues" data-word="contact"></a>
+      <button class="quiet" data-word="close"></button>
+    </form>
+  </dialog>
+</body>
+</html>

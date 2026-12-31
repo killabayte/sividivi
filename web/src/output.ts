@@ -3,6 +3,16 @@ type Player = { wake(): void; leave(): void };
 let player: Player;
 
 export let output: AudioContext | undefined;
+/** To make one holds the page up for a sixth of a second, so that is done before the first touch, while nothing moves. */
+let spare: AudioContext | undefined;
+function make() {
+  try {
+    return new AudioContext();
+  } catch {
+    // No sound here, or too many pages have it already.
+    return undefined;
+  }
+}
 /** Of several windows only the one that was touched or shown last is heard. `claim` is the time of the latest one it knows. */
 let windows: BroadcastChannel | undefined, elsewhere = false, claim = 0, over = false;
 const me = Math.random();
@@ -11,11 +21,8 @@ export const away = () => document.hidden || elsewhere;
 /** A browser lets a page sound only after a touch. */
 export function wake() {
   if (over) return;
-  try {
-    output ??= new AudioContext();
-  } catch {
-    return;
-  }
+  output ??= spare ?? make();
+  if (!output) return;
   windows ??= Object.assign(new BroadcastChannel("sividivi:sound"), {
     onmessage: ({ data: [time, other] }: MessageEvent<[number, number]>) => {
       // Two windows shown together hear each other late, so the earlier claim gives way.
@@ -34,7 +41,7 @@ export function wake() {
 /** Ends all sound of this page for good. */
 export function silence() {
   over = true;
-  output?.close().catch(() => {});
+  (output ?? spare)?.close().catch(() => {});
 }
 
 /** Nothing plays from a page that nobody looks at. */
@@ -46,5 +53,8 @@ export function rest() {
 export function playFor(page: Player) {
   player = page;
   document.addEventListener("click", wake, true);
+  setTimeout(() => {
+    if (!output && !over) spare = make();
+  }, 1000);
   document.addEventListener("visibilitychange", () => (document.hidden || !output ? rest() : wake()));
 }

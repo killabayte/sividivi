@@ -278,7 +278,9 @@ dd > p { margin-top: 4px; font: 400 18px/1.39 var(--serif); color: var(--ink) }
 #caption { left: 8px; display: grid }
 #caption b { font-size: 1.12em; font-weight: 650; color: #29261e }
 #age { text-align: center; margin: 10px 0 12px }
-footer { gap: 22px }
+footer { flex-wrap: wrap; gap: 0 22px }
+/* Four links are too long for one line of a phone: the other pages get their own. */
+@media (max-width: 480px) { .has-date footer .others { flex-basis: 100% } }
 body.running .plotter::before { display: none }
 .running #prints { display: block }
 .running #work { position: absolute; width: 100%; background: #faf6ea }
