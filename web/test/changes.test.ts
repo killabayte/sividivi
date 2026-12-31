@@ -23,7 +23,7 @@ test("every hexagram and every trigram has a name of its own in each language", 
 });
 
 /** The texts come in parts, see #21 to #25. */
-const written = 8;
+const written = 22;
 type Text = { title: string; you: string; book: string; then: string; parable: string[] };
 const texts = Object.fromEntries(order.map((language) => {
   const folder = new URL(`../src/changes/texts/${language}/`, import.meta.url);
@@ -44,6 +44,8 @@ for (const language of order) {
       const { title, you, book, then, parable } = text;
       for (const part of [title, you, book, then, ...parable]) assert.match(part, /^\S(?:.*\S)?$/, at);
       assert.ok(title.length <= 60 && you.length <= 170 && then.length <= 250, at);
+      // Two sentences.
+      assert.match(you, /^(?:[^.!?…]*\p{L}[^.!?…]*[.!?…]+[»’”]?(?:\s+|$)){2}$/u, at);
       const length = parable.join("").length;
       assert.ok(length >= 500 && length <= 900, `${at}: ${length}`);
       assert.match(parable.join(" "), /panda|панд/i, at);
