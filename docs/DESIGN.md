@@ -12,13 +12,13 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 
 1. **One gesture, one answer.** The rune of the day takes a minute or so, three runes a few minutes. The rest is for the curious.
 2. **The oracle answers once.** There is no "again" button after a reading. Hexagram 4 says that the first question is answered and the repeated one is not, and Tacitus reports that after a "no" the lots were not asked about the same matter again that day. The rune of the day can be shared as a picture. Later each rune of a reading opens in the library.
-3. **Honest and still magical.** One sentence in About says that this is a game with old signs. Each custom is marked "from the sources" or "modern custom". Our own sentences to the person hint and never instruct: under the title "What will be" they still say "perhaps", and nobody is advised about health, death or money. Quotations and translations of the sources stand apart from them, name their source and keep the language of the original, also when it speaks of wealth, illness or lawsuits.
+3. **Honest and still magical.** One sentence in About says that this is a game with old signs. Each custom is marked "from the sources" or "modern custom". Our own sentences after a rune hint and never instruct: under the title "What will be" they still say "perhaps". The biorhythms do give advice, a light one for an ordinary day. Nobody is advised about health or death. Money comes up only as an everyday chore, such as comparing before a purchase or a look at what one spends, and nobody is told of a gain or a loss. Quotations and translations of the sources stand apart from them, name their source and keep the language of the original, also when it speaks of wealth, illness or lawsuits.
 4. **Play first.** Everything works without an account. An account is free and carries saved readings and settings to other devices.
-5. **Private by construction.** The host receives the ordinary requests for the site. Readings, settings and birth dates of guests stay in the browser. Only the choice of sound can be told from the requests: the browser asks for the piece of music that was chosen. After sign-in, settings and the readings which the person saves or imports go to our server. Birth dates are never part of an account. Sharing makes a picture on the device and hands it to the place the person chooses. There is no field for the question: it stays in the head. No analytics, no third-party requests, no AI service.
+5. **Private by construction.** The host receives the ordinary requests for the site. Readings, settings and birth dates of guests stay in the browser. Only choices of taste can be told from the requests: the piece of music that was chosen for the runes, and the companion of the biorhythms. After sign-in, settings and the readings which the person saves or imports go to our server. Birth dates are never part of an account. Sharing makes a picture on the device and hands it to the place the person chooses. There is no field for the question: it stays in the head. No analytics, no third-party requests, no AI service.
 
 ## 2. Runes
 
-24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. A stone can fall upside down, also the owner's choice and a modern custom: 15 runes do. Eight look the same either way, the blank one has no top, and Sowilo, which was cut both ways round, always falls upright. In Russian and Ukrainian the names are the ones that books on divination use, for example Перт and Тейваз. Uncertain names and meanings, for example Perthro, are marked as uncertain.
+24 runes of the Elder Futhark with reconstructed names, in plain historical forms drawn by us, and the blank rune of Odin, the owner's choice. It is known from a book of 1982, and the site says so. A stone can fall upside down, also the owner's choice and a modern custom: 15 runes do. Eight look the same either way, the blank one has no top, and Sowilo, which was cut both ways round, always falls upright. In Ukrainian and in СНГ the names are the ones that books on divination use, for example Перт and Тейваз. Uncertain names and meanings, for example Perthro, are marked as uncertain.
 
 | Mode | Positions | Label |
 | --- | --- | --- |
@@ -34,11 +34,17 @@ The owner's order: runes, then biorhythms, then the Book of Changes, in the end 
 
 ## 3. Biorhythms
 
-`100 * sin(2 * pi * d / P)`, where `P` is 23 days (physical), 28 (emotional) and 33 (intellectual), and `d` is the number of whole calendar days from the birth date to the chosen date. Both dates become day numbers without time zones. "Today" is the local date of the device. Overall is the mean of the three, which is a convention. A curve crosses on day `d` when there is a whole number `k` with `2d <= k * P < 2(d + 1)`: whole numbers only, and a zero exactly at midnight belongs to the day which begins there. About says that the theory was tested and did not hold, and that this part is a retro toy.
+**The numbers.** The charge of a wave is `50 + 50 * sin(2 * pi * d / P)`, rounded, from 0 to 100 like a battery. `P` is 23 days for the body, 28 for the feelings and 33 for the mind, and `d` is the number of whole calendar days from the birth date to the chosen day. Both dates become day numbers without time zones, "today" is the local date of the device. The overall rhythm is the mean of the three rounded numbers, so that anybody can check the sum on the page. That mean is a convention. About says who invented the theory, that it was tested and did not hold, and that this part is a toy.
 
-The avatar is a **cat** on the same table. Physical sets its pose, emotional the tail and the warmth of colour, intellectual the eyes and ears, overall the weather in the window behind it. On a crossing day it balances on the edge of the table. A low cat sleeps, it is never ill or sad. One geometry is drawn three ways: a pen doodle, a glowing line, a chunky LCD pet.
+**The page.** A pen plotter draws the three waves on paper, under it stands the sum, and under the sum a second sheet with the overall rhythm. The paper is pulled with a finger, a mouse or the arrow keys, from the day of birth on. Once a day the machine first runs through the whole life up to today. On a wide screen it spans the window and shows more days, and the texts lie in columns under it.
 
-To do on this page: drag the paper through time and watch the cat, see how many days old you are and your next round day (the next multiple of 1,000), compare with a friend's birthday, share the cat. Birth dates stay on the device, also after login, and a shared picture never shows them.
+**The companion.** A cat, a person or a robot, whichever the visitor chooses, has six states that follow the overall rhythm: asleep below 15, worn out from 15, sluggish from 28, steady from 40, lively from 60, full of energy from 82. On a phone it stands on the curve. On a wide screen the scale from 0 to 100 takes the whole second sheet, the space under the curve is filled like a battery, and the companion is a sticker in the corner. A low companion is tired or asleep, never ill or sad. From 40 to 60 is an ordinary working day and is spoken of as one.
+
+**The texts** are written in advance and say what the numbers mean. The title tells how much charge there is and where it goes: up, down, or hardly anywhere when three days change it by five percent or less. The main text explains the day by the combination of the three waves, each of them low, middle or high (27 combinations), and then says how much to take on and what the charge will be on a certain day: the day of the week within the next six days, after that the date. Each wave has a line of its own for its level and direction, for its top and its bottom. Where such a line speaks of a change, it names the day instead of saying "soon". "Today's task" belongs to the same combination, uses what is strong, avoids what is low and gives the reason. Neighbouring days get different texts, and a task for a working day or for a day off is shown only on such a day.
+
+**The music** has four steps, below 40, from 40, from 60 and from 82, from slow to fast. The page asks for all four pieces and for all six states of the companion at once, so the requests do not tell how somebody feels.
+
+The birth date stays on the device, also after login, and "Forget my birth date" removes it.
 
 ## 4. Book of Changes
 
@@ -78,12 +84,12 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 | Part | Themes (the first is the default) | Signature moment |
 | --- | --- | --- |
 | Runes | Linen (stones from a shore, daylight), Hearth (oak, firelight), Frost (plum stone, a lamp indoors, frost on the window), Grove (a spring morning among plants, in green tones) | The stones fall, and the one you touch turns over |
-| Biorhythms | Plotter (graph paper, pens), Phosphor (oscilloscope), LCD-75 (pocket calculator) | The pen races through your whole life up to today, and the cat puts a paw on the paper |
+| Biorhythms | Plotter (graph paper, pens), Phosphor (oscilloscope), LCD-75 (pocket calculator) | The pens race through your whole life up to today, and your companion wakes up |
 | Changes | Ink (paper, brush, seal), Bamboo (slips on indigo), Bronze (patina, coins) | Changing lines break or join, and one hexagram becomes the other |
 
 From 31 December to 14 January, by the date of the device, Linen lies in candlelight with a candle, a mandarin and a twig of spruce on it. It is a look and nothing else: words, buttons and the draw stay as they are.
 
-One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link in a messenger shows the pouch and three carved runes on the linen, the icon on a phone is one stone on red cloth.
+One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link to the runes shows the pouch and three carved runes on the linen in a messenger, the icon on a phone is one stone on red cloth. The biorhythms have a picture and an icon of their own.
 
 DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. The music plays from the first touch, "Road to the inn" for a new visitor. It rises slowly, settles down and rises again, and it never breaks off. The sound of the stones is always there and has no switch, and the stones land when a knock is heard. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
 
@@ -95,9 +101,9 @@ Stored: name, argon2id hash of the password, hash of the recovery code, settings
 
 ## 7. Architecture
 
-- **Web client:** Preact, TypeScript, Vite. The three oracles are pure modules without screen code. Texts are JSON files per part and language, loaded with the page of the part. Everything works without a server.
-- **Languages:** one list of interface languages, and for each part a list of the languages in which its texts are complete. A test guards both. Every new feature brings its words, also in About, in all interface languages. If a part lacks the chosen language, it says so, shows the one it has, and keeps the choice for the other parts. One reading never mixes languages.
-- **First release:** the client alone, as static files on GitHub Pages: relative asset paths, addresses after `#`, storage keys with a prefix. All sites under one `github.io` name share one storage: the prefix prevents mix-ups, it does not isolate.
+- **Web client:** TypeScript and Vite, two pages in one build. The runes use Preact, the biorhythms draw their SVG directly. The three oracles are pure modules without screen code. Texts are JSON files per part and language, loaded with the page of the part. Everything works without a server.
+- **Languages:** one list for all parts. A test checks that the texts of every part are complete in each of them. Every new feature brings its words, also in About, in all languages. One reading never mixes languages.
+- **First release:** the client alone, as static files on GitHub Pages: relative asset paths, a real address for each part, storage keys with a prefix. All sites under one `github.io` name share one storage: the prefix prevents mix-ups, it does not isolate.
 - **The address is state.** What a browser stored under one address does not follow a redirect to another one. So the own domain is attached to Pages before people build up a history, and if the holiday release has to use the Pages address, About says so. The later server takes over exactly the same scheme, host and storage keys.
 - **With accounts:** one Go binary with the embedded client, SQLite, Caddy for HTTPS, Docker Compose on one DigitalOcean server in Frankfurt.
 - **API:** `POST /api/register`, `/api/login`, `/api/recover`, `/api/logout`; `GET`, `PATCH`, `DELETE /api/me`; `GET /api/me/export`; `GET`, `POST`, `DELETE /api/readings`.
@@ -113,7 +119,7 @@ One issue, one pull request each. The issues hold the details.
 | --- | --- | --- |
 | **1. New Year: runes for everybody** (31 December 2026) | shell and publishing; rune drawings and daily texts; rune of the day; sharing and a short About | Open a public address on a phone, draw, and send the picture to the family chat |
 | **2. Runes complete** | own domain; library; three runes; two runes; themes Hearth, Frost and Grove; sound; further languages | Ask a question, read about every rune, choose a theme |
-| **3. Biorhythms** (14 January 2027, Old New Year) | engine, chart and Plotter; the cat; round days and a friend; Phosphor, LCD-75 and sound | Drag the paper through their life and send the cat |
+| **3. Biorhythms** (14 January 2027, Old New Year) | the page with Plotter, the companions and the music; Phosphor and LCD-75 | Drag the paper through their life and read what the day is good for |
 | **4. Accounts** | server, registration and sessions; recovery, export and deletion; readings on every device; production server and backup | Sign in for free and find the saved readings on another device |
 | **5. Book of Changes** (6 February 2027, Chinese New Year) | engine; glossary and hexagrams 1 to 8; the other 56 in four parts; coins and Ink; library, saving and sharing; stalks; two more themes; more languages | Consult the book the way Zhu Xi describes it |
 
@@ -126,6 +132,7 @@ Three advisers (GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon) proposed indepen
 | Meaning of two runes | The owner: what is and what will be, no advice | The council had proposed If I do / If I do not |
 | Texts of the runes | The owner: a legend about somebody else and a closing to the person | The council had proposed interpretations with a question to take along |
 | The blank rune and reversed runes | The owner: both belong to the game | The council had left them out as modern |
+| Biorhythms: periods, charge, companion | The owner: 0 to 100 like a battery, a companion of the visitor's choice, advice from the overall rhythm | The council had planned −100 to 100, a cat on the table, round days and a friend |
 | LCD-75 as a theme | Stays, judged again when it is drawn | Neon: three instruments are too cold for a holiday |
 | Great Images in the Book of Changes | Later | Neon: they are the clearest pictures in the book |
 | Languages of the first release | The owner: three from the start, in the order English, Ukrainian, СНГ | Fable: two languages on day one. Astra and Neon: one language first |

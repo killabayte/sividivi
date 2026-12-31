@@ -4,7 +4,7 @@ import cis from "../src/runes/cis.json" with { type: "json" };
 import en from "../src/runes/en.json" with { type: "json" };
 import { canReverse, runes, type Rune, type Text } from "../src/runes/runes.ts";
 import uk from "../src/runes/uk.json" with { type: "json" };
-import { tabs } from "../src/tabs.ts";
+import { order } from "../src/language.ts";
 
 const texts: Record<string, Record<Rune, Text>> = { en, uk, cis };
 /** They retell an old story or borrow its beginning. The others are our own, and the site says so. */
@@ -19,10 +19,9 @@ test("the 24 runes stand in the order of the Elder Futhark, the blank one is the
   assert.equal(Object.keys(runes).at(-1), "blank");
 });
 
-test("every rune has complete texts of a readable length in every language of the tab", () => {
-  const languages = tabs.find(({ id }) => id === "runes")!.texts;
-  assert.deepEqual(Object.keys(texts), languages);
-  for (const language of languages) {
+test("every rune has complete texts of a readable length in every language", () => {
+  assert.deepEqual(Object.keys(texts), order);
+  for (const language of order) {
     const text = texts[language]!;
     assert.deepEqual(Object.keys(text), Object.keys(runes), language);
     for (const [rune, { reversed, ...words }] of Object.entries(text)) {

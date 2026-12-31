@@ -8,6 +8,8 @@
 | `road.m4a` | fiddle, guitar, wooden flute and frame drum |
 | `hearth.m4a` | two lutes and a soft frame drum |
 
+**The music of the biorhythms** ([`src/biorhythms/music`](../../biorhythms/music)) comes from the same plugin and the same day: `slow.m4a` without drums, `sunny.m4a`, `dancing.m4a` and `full.m4a`, each livelier than the one before. Each begins once and then goes round inside its file.
+
 **The fire** (`fire.m4a`) burns beside every piece and goes round without a seam. It is joined from several takes of the same plugin.
 
 **The stones** are short cuts of real recordings, published on Freesound under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

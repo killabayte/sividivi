@@ -1,3 +1,4 @@
+import { away, output, playFor, rest, wake } from "./output.ts";
 import { load, save } from "./store.ts";
 
 const addresses = import.meta.glob<string>("./art/sounds/*.m4a", { eager: true, query: "?url", import: "default" });
@@ -55,45 +56,19 @@ function gather() {
 }
 gather();
 
-let output: AudioContext | undefined;
-/** Of several windows only the one that was touched or shown last is heard. `claim` is the time of the latest one it knows. */
-let windows: BroadcastChannel | undefined, elsewhere = false, claim = 0;
-const me = Math.random();
-const away = () => document.hidden || elsewhere;
-/** A browser lets a page sound only after a touch. */
-function wake() {
-  try {
-    output ??= new AudioContext();
-  } catch {
-    return;
-  }
-  windows ??= Object.assign(new BroadcastChannel("sividivi:sound"), {
-    onmessage: ({ data: [time, other] }: MessageEvent<[number, number]>) => {
-      // Two windows shown together hear each other late, so the earlier claim gives way.
-      if (time < claim || (time === claim && other < me)) return;
-      claim = time;
-      elsewhere = true;
-      rest();
-    },
-  });
-  windows.postMessage([(claim = Math.max(Date.now(), claim + 1)), me]);
-  elsewhere = false;
-  gather();
-  hum();
-  rest();
-}
-/** Nothing plays from a page that nobody looks at, and only the chosen tune goes on when they come back. */
-function rest() {
-  if (away()) {
+playFor({
+  wake() {
+    gather();
+    hum();
+  },
+  // Only the chosen tune goes on when they come back.
+  leave() {
     table?.disconnect();
     table = undefined;
     for (const last of leaving) last.disconnect();
     leaving.clear();
-  }
-  (away() ? output?.suspend() : output?.resume())?.catch(() => {});
-}
-document.addEventListener("click", wake, true);
-document.addEventListener("visibilitychange", () => (document.hidden || !output ? rest() : wake()));
+  },
+});
 
 const level = (gain: number) => {
   const node = output!.createGain();

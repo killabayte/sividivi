@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { isLanguage, languages, order, pick } from "../src/language.ts";
 import { load, save } from "../src/store.ts";
-import { tabOf } from "../src/tabs.ts";
 
 test("no word is empty in any language", () => {
   for (const [language, { words }] of Object.entries(languages))
@@ -17,10 +16,6 @@ test("the language follows the reader, English is the first and the last resort"
   assert.equal(pick([]), "en");
   assert.equal(isLanguage("cis"), true);
   assert.equal(isLanguage("toString"), false);
-});
-
-test("an unknown address and a tab that is not ready open the runes", () => {
-  for (const hash of ["", "#", "#/runes", "#/changes", "#/nonsense/1"]) assert.equal(tabOf(hash), "runes");
 });
 
 test("the store survives damaged values and a browser that refuses storage", () => {
