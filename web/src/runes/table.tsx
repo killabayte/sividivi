@@ -1,5 +1,5 @@
+import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { About } from "../about.tsx";
 import type { Words } from "../language.ts";
 import { load, save } from "../store.ts";
 import { Candle } from "./candle.tsx";
@@ -52,13 +52,14 @@ function Links({ words }: { words: Words }) {
   return (
     <div class="links">
       <Others words={words} />
+      <a class="quiet" href="#/runes">{words.library}</a>
       <a class="quiet" href="#/about">{words.about}</a>
     </div>
   );
 }
 
 /** The runes of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
-export function Runes({ day, look, about, words, tag, texts }: Saying & { look: () => void; about: boolean }) {
+export function Runes({ day, look, children, words, tag, texts }: Saying & { look: () => void; children?: ComponentChildren }) {
   // Each spread answers once a day.
   const [count, setCount] = useState(() => load("runes.spread", 1, isCount));
   const [kept, setKept] = useState(recall);
@@ -82,12 +83,13 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     setBag(undefined);
   }, [mine]);
 
-  // A stone that was turning when About came has turned, and it does not fly in afterwards.
+  // A stone that was turning when we left the table has turned, and it does not fly in afterwards.
+  const away = !!children;
   useLayoutEffect(() => {
-    if (!about) return;
+    if (!away) return;
     setFrom(undefined);
     if (mine) setBag(undefined);
-  }, [about, mine]);
+  }, [away, mine]);
 
   // The switch stands elsewhere on a table with a reading, so the keyboard follows it there.
   const changed = useRef(false);
@@ -124,7 +126,7 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     return true;
   };
 
-  if (about) return <><About words={words} /><Others words={words} /></>;
+  if (away) return <>{children}<Others words={words} /></>;
   const places = spreads[count];
   if (bag)
     return (

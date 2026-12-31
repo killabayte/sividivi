@@ -38,7 +38,7 @@ const still = (element: Element) => Promise.allSettled(element.getAnimations({ s
 
 const wooden: Piece[] = ["oak", "yew", "ash", "driftwood", "birch"];
 /** A drawn stone lies in its place. The blank rune is always on Odin's stone. */
-const land = ({ piece, rune }: Pick<Drawn, "piece" | "rune">) => play(wooden.includes(piece) && rune !== "blank" ? "wood" : "stone");
+export const land = ({ piece, rune }: Pick<Drawn, "piece" | "rune">) => play(wooden.includes(piece) && rune !== "blank" ? "wood" : "stone");
 
 /**
  * The stones face down, `bag` holds the rune of each. A touch turns one of them. A single one rises and comes nearer,

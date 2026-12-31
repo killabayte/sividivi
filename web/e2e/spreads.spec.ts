@@ -52,7 +52,7 @@ test("the next stone waits until the last one has turned, and a turned one is no
 test("a spread that was left halfway goes on where it was", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./#/about");
-  await page.getByRole("link", { name: "Back to the table" }).click();
+  await page.getByRole("link", { name: "Divination" }).click();
   await spread(page, "Two runes").check();
   await button(page, "Cast the runes").click();
   await button(page, "Rune 1").click();

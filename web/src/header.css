@@ -59,8 +59,8 @@
   .language svg { display: none }
   .language select { padding-left: 0 }
 }
-/* An upright phone has no room for the other pages up here. They stand at the bottom. */
-@media (max-width: 760px) and (orientation: portrait) {
+/* On a narrow phone the other pages stand at the bottom. */
+@media (max-width: 760px) and (orientation: portrait), (max-width: 559px) {
   .head .others { display: none }
   .others { display: flex }
 }

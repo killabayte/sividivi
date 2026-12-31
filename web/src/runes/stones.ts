@@ -89,12 +89,19 @@ export const gathered = Promise.all(pictures.values());
 
 type Pixels = { w: number; h: number; p: Uint8ClampedArray };
 
-function read(img: HTMLImageElement): Pixels {
+function read(img: HTMLImageElement | HTMLCanvasElement): Pixels {
   const canvas = document.createElement("canvas");
-  const w = (canvas.width = img.naturalWidth), h = (canvas.height = img.naturalHeight);
+  const w = (canvas.width = img.width), h = (canvas.height = img.height);
   const c = canvas.getContext("2d", { willReadFrequently: true })!;
   c.drawImage(img, 0, 0);
   return { w, h, p: c.getImageData(0, 0, w, h).data };
+}
+
+function paint({ w, h, p }: Pixels, canvas = document.createElement("canvas")) {
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d")!.putImageData(new ImageData(p as Uint8ClampedArray<ArrayBuffer>, w, h), 0, 0);
+  return canvas;
 }
 
 /**
@@ -149,6 +156,58 @@ function carve({ w, h, p }: Pixels, cut: Pixels, [dx, dy, height, stretch, angle
     }
 }
 
+// How strongly the light falls off towards the rim of each of the fifteen finds we can turn.
+const falloff: Partial<Record<Piece, number>> = {
+  chalk: 144, oak: 60, slate: 98, brick: 122, basalt: 80, yew: 52, dove: 118, flint: 102,
+  serpentine: 93, granite: 136, shale: 82, birch: 36, porphyry: 90, shell: 116, gneiss: 100,
+};
+
+/** The outline tells us which way the surface slopes. Measure both the round of the stone and its narrow rim. */
+function light({ w, h, p }: Pixels, high: Pixels, strength: number) {
+  // Summed area of the silhouette, so each rectangle costs four lookups whatever its size.
+  const area = new Int32Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0, row = 0; x < w; x++) {
+      const i = y * w + x;
+      row += p[4 * i + 3]!;
+      area[i] = row + (area[i - w] ?? 0);
+    }
+  const scales = [[56, 0.38], [202, 0.62]] as const;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const row = y * w, i = 4 * (row + x);
+      if (!p[i + 3]) continue;
+      let across = 0, down = 0;
+      for (const [r, weight] of scales) {
+        const left = Math.max(0, x - r), right = Math.min(w - 1, x + r);
+        const top = Math.max(0, y - r) * w, bottom = Math.min(h - 1, y + r) * w;
+        const nw = area[top + left]!, ne = area[top + right]!, sw = area[bottom + left]!, se = area[bottom + right]!;
+        const gain = strength * weight / (2 * r * r * 255);
+        across += (2 * (area[bottom + x]! - area[top + x]!) + nw + ne - sw - se) * gain;
+        down += (2 * (area[row + right]! - area[row + left]!) + nw - ne + sw - se) * gain;
+      }
+      // At a quarter turn the light has crossed the stone vertically. At a half turn it has crossed both ways.
+      for (let k = i; k < i + 3; k++) {
+        high.p[k] = high.p[k]! + down;
+        p[k] = p[k]! + down + across;
+      }
+    }
+}
+
+/** All three views line up grain for grain. Only the light and the lit wall of the cut change as the find turns. */
+export async function turning(piece: Piece, rune: Rune, quarter: HTMLCanvasElement, half: HTMLCanvasElement) {
+  const [front, back, cut] = await Promise.all([face(piece, { rune, reversed: false }), picture(piece), picture(`${rune}-reversed`)]);
+  const high = read(front), other = read(back);
+  light(other, high, falloff[piece]!);
+  // The reversed carving is already upside down. Align it with the grain before the whole find rotates.
+  const seat: Seat = [...finds[piece].seat];
+  seat[4] += 180;
+  carve(other, read(cut), seat);
+  paint(high, quarter);
+  paint(other, half);
+  return front;
+}
+
 const faces = new Map<string, Promise<HTMLCanvasElement>>();
 /** A find with its rune, or its back without one. The blank rune is a stone of its own. */
 export function face(piece: Piece, side?: Side): Promise<HTMLCanvasElement | HTMLImageElement> {
@@ -160,11 +219,7 @@ export function face(piece: Piece, side?: Side): Promise<HTMLCanvasElement | HTM
     one = Promise.all([picture(piece), picture(groove(side))]).then(([back, cut]) => {
       const pixels = read(back);
       carve(pixels, read(cut), finds[piece].seat);
-      const canvas = document.createElement("canvas");
-      canvas.width = pixels.w;
-      canvas.height = pixels.h;
-      canvas.getContext("2d")!.putImageData(new ImageData(pixels.p as Uint8ClampedArray<ArrayBuffer>, pixels.w, pixels.h), 0, 0);
-      return canvas;
+      return paint(pixels);
     });
     faces.set(key, one);
     one.catch(() => faces.delete(key));
