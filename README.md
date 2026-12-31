@@ -4,7 +4,7 @@ Three old ways of asking a question, laid out as real objects on one table: **ru
 
 > **Sivi** from Sivilla, the Sibyl who foretold in the ancient world, and **Divi** from divination. Depending on the selected language, the page is titled Divination, Віщування or Прорицания.
 
-**Status: two parts are open.** The [runes](https://killabayte.github.io/sividivi/) in three spreads, each once a day, with a picture of the rune of the day for the family chat. The [biorhythms](https://killabayte.github.io/sividivi/biorhythms/): a pen plotter draws your three rhythms, and a companion of your choice shows how much charge you have. The Book of Changes comes next.
+**Status: all three parts are open.** The [runes](https://killabayte.github.io/sividivi/) in three spreads, each once a day, with a picture of the rune of the day for the family chat. The [biorhythms](https://killabayte.github.io/sividivi/biorhythms/): a pen plotter draws your three rhythms, and a companion of your choice shows how much charge you have. The [Book of Changes](https://killabayte.github.io/sividivi/changes/): three coins fall six times by quiet water, a brush draws the lines, and the old book answers with its own words, two sentences for today and a parable with a panda.
 
 - **Close to the sources.** Yarrow stalks are counted the way Zhu Xi describes it, scattered lots follow Tacitus, and what is a modern custom is labelled as one.
 - **Easy for the person.** A touch for each rune, a well-written story for each. All the counting stays under the hood.

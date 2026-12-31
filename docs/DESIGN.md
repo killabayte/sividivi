@@ -75,7 +75,7 @@ The cut itself is our modern simulation. The size of the left heap is drawn unif
 
 The row for three lines was disputed and checked in the source: Hu Fangping's commentary (*Yixue qimeng tongshi*, part 2) lists the first ten results for hexagram 1 as "from Pi to Heng", and in all of them line 1 changes.
 
-**Texts.** The complete book will have 64 Judgments, 384 lines and two extra texts, making 450 pieces in each language. The first eight hexagrams account for 58 of them. We translate from classical Chinese and will show each translation beside the original. Our own words stand apart from the translation. Each piece has a title, two sentences for the reader, a note on what the passage once meant and a parable with a panda, invented for this site. A glossary fixes one rendering for each recurring formula (吉, 凶, 无咎). The Chinese is the received text with modern punctuation, compared passage by passage across editions on Wikisource. An independent reviewer checks each completed batch against the Chinese and the commentaries of Wang Bi, Kong Yingda, Cheng Yi and Zhu Xi. About will say that the translation was made with AI help and that no sinologist has reviewed it. The 64 Great Images can follow later.
+**Texts.** The book has 64 Judgments, 384 lines and two extra texts, 450 pieces in each language. We translate from classical Chinese and show each translation beside the original. Our own words stand apart from the translation. Each piece has a title, two sentences for the reader, a note on what the passage once meant and a parable with a panda, invented for this site. A glossary fixes one rendering for each recurring formula (吉, 凶, 无咎). The Chinese is the received text with modern punctuation, compared passage by passage across editions on Wikisource. An independent reviewer checked each batch against the Chinese and the commentaries of Wang Bi, Kong Yingda, Cheng Yi and Zhu Xi. About says that the translation was made with AI help and that no sinologist has reviewed it. The 64 Great Images can follow later.
 
 ## 5. Look
 
@@ -89,7 +89,7 @@ The row for three lines was disputed and checked in the source: Hu Fangping's co
 
 From 31 December to 14 January, by the date of the device, Linen lies in candlelight with a candle, a mandarin and a twig of spruce on it. It is a look and nothing else: words, buttons and the draw stay as they are.
 
-One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link to the runes shows the pouch and three carved runes on the linen in a messenger, the icon on a phone is one stone on red cloth. The biorhythms have a picture and an icon of their own.
+One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link to the runes shows the pouch and three carved runes on the linen in a messenger, the icon on a phone is one stone on red cloth. The other two pages have a picture and an icon of their own.
 
 DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. The music plays from the first touch, "Road to the inn" for a new visitor. It rises slowly, settles down and rises again, and it never breaks off. The sound of the stones is always there and has no switch, and the stones land when a knock is heard. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
 
@@ -101,7 +101,7 @@ Stored: name, argon2id hash of the password, hash of the recovery code, settings
 
 ## 7. Architecture
 
-- **Web client:** TypeScript and Vite, two pages in one build. The runes use Preact, the biorhythms draw their SVG directly. The three oracles are pure modules without screen code. Texts are JSON files per part and language, loaded with the page of the part. Everything works without a server.
+- **Web client:** TypeScript and Vite, three pages in one build. The runes use Preact, the biorhythms draw their SVG directly, the Book of Changes lays its pictures out itself. The three oracles are pure modules without screen code. Texts are JSON files per part and language, loaded with the page of the part. Everything works without a server.
 - **Languages:** one list for all parts. A test checks that the texts of every part are complete in each of them. Every new feature brings its words, also in About, in all languages. One reading never mixes languages.
 - **First release:** the client alone, as static files on GitHub Pages: relative asset paths, a real address for each part, storage keys with a prefix. All sites under one `github.io` name share one storage: the prefix prevents mix-ups, it does not isolate.
 - **The address is state.** What a browser stored under one address does not follow a redirect to another one. So the own domain is attached to Pages before people build up a history, and if the holiday release has to use the Pages address, About says so. The later server takes over exactly the same scheme, host and storage keys.

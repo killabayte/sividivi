@@ -37,7 +37,7 @@ test("a chosen language stays after a reload", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "Мова" })).toHaveValue("uk");
 });
 
-for (const part of ["", "biorhythms/"]) test(`a messenger finds the picture of the link, and a phone its icons: /${part}`, async ({ page, context, baseURL }) => {
+for (const part of ["", "biorhythms/", "changes/"]) test(`a messenger finds the picture of the link, and a phone its icons: /${part}`, async ({ page, context, baseURL }) => {
   await page.goto(`./${part}`);
   const said = (name: string) => page.locator(`meta[property="${name}"]`).getAttribute("content");
   /** The width and the height of a picture, loaded by the page under its own policy. */
@@ -67,7 +67,7 @@ for (const [width, height] of [[1440, 820], [1024, 768], [844, 390], [390, 844],
   test(`nothing in the header jumps on the way to another page: ${width} × ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     const upright = width < 761 && height > width;
-    /** The one link to `other` stands above on a wide window and below on an upright phone. */
+    /** The one link to `other`, the last of them, stands above on a wide window and below on an upright phone. */
     const way = async (other: string) => {
       const link = page.getByRole("link", { name: other, exact: true });
       await expect(link).toHaveCount(1);
@@ -84,11 +84,12 @@ for (const [width, height] of [[1440, 820], [1024, 768], [844, 390], [390, 844],
       }));
       return [...parts, ...(await way(other))];
     };
-    const runes = await header("", "Biorhythms");
-    expect(await header("biorhythms/", "Runes")).toEqual(runes);
+    const runes = await header("", "Book of Changes");
+    expect(await header("biorhythms/", "Book of Changes")).toEqual(runes);
     await page.evaluate(() => localStorage.setItem("sividivi:1:birth", '"1991-09-25"'));
-    expect(await header("biorhythms/", "Runes")).toEqual(runes);
+    expect(await header("biorhythms/", "Book of Changes")).toEqual(runes);
     await expect(page.locator(".has-date")).toHaveCount(1);
-    expect(await header("#/about", "Biorhythms")).toEqual(runes);
+    expect(await header("#/about", "Book of Changes")).toEqual(runes);
+    expect(await header("changes/", "Biorhythms")).toEqual(runes);
   });
 }

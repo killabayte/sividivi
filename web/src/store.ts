@@ -16,14 +16,17 @@ export function load<T>(key: string, fallback: T, valid: (value: unknown) => val
   }
 }
 
-export function save(key: string, value: unknown) {
+/** Says whether the browser has kept the value. */
+export function save(key: string, value: unknown): boolean {
   const text: string | undefined = JSON.stringify(value);
-  if (text === undefined) return;
+  if (text === undefined) return false;
   try {
     localStorage.setItem(prefix + key, text);
     refused.delete(key);
+    return true;
   } catch {
     refused.set(key, text);
+    return false;
   }
 }
 

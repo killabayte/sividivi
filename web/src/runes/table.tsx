@@ -43,7 +43,10 @@ type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text
 
 /** The other pages of the site: in the header, and on a phone below, see header.css. */
 export const Others = ({ words }: { words: Words }) => (
-  <nav class="others" aria-label={words.others}><a class="quiet" href="biorhythms/">{words.biorhythms}</a></nav>
+  <nav class="others" aria-label={words.others}>
+    <a class="quiet" href="biorhythms/">{words.biorhythms}</a>
+    <a class="quiet" href="changes/">{words.changes}</a>
+  </nav>
 );
 function Links({ words }: { words: Words }) {
   return (

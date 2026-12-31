@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cast, lineOf, numberOf, read, type Coin, type Line } from "../src/changes/book.ts";
+import { lineOf, numberOf, read, toss, type Coin, type Line } from "../src/changes/book.ts";
 
 const sides: Coin[] = [2, 3], kinds: Line[] = [6, 7, 8, 9];
 /** Every way in which `length` places can be filled. */
@@ -10,15 +10,16 @@ const all = every(kinds, 6);
 test("three coins give a changing line in one throw of eight, for yin as for yang", (context) => {
   const counted = every(sides, 3).map(lineOf);
   assert.deepEqual(counted, [6, 7, 7, 8, 7, 8, 8, 9]);
-  // An even byte is a 2, an odd one a 3. Six throws take the eight ways one after another.
+  // An even byte is a 2, an odd one a 3. Eight throws take the eight ways one after another.
   let n = 0;
   context.mock.method(crypto, "getRandomValues", (bytes: Uint8Array) => {
-    const way = n++ % 8;
-    return bytes.map((_, i) => 100 + 2 * i + ((way >> (2 - i)) & 1));
+    const way = n++;
+    bytes.forEach((_, i) => (bytes[i] = 100 + 2 * i + ((way >> (2 - i)) & 1)));
+    return bytes;
   });
-  assert.deepEqual([...cast(), ...cast()].slice(0, 8), every(sides, 3));
+  assert.deepEqual(Array.from({ length: 8 }, toss), every(sides, 3));
   context.mock.restoreAll();
-  const fallen = Array.from({ length: 200 }, cast).flat(2);
+  const fallen = Array.from({ length: 1200 }, toss).flat();
   assert.equal(fallen.length, 3600);
   assert.ok(sides.every((side) => fallen.includes(side)) && fallen.every((coin) => sides.includes(coin)));
   assert.throws(() => lineOf([3, 3]), RangeError);

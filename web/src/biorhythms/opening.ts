@@ -1,4 +1,4 @@
-import { $, all, clamp, move, path } from "./dom.ts";
+import { $, all, clamp, move, path } from "../dom.ts";
 import { carriage, chart, desktop, mesh, month, pointer, points, sheet, size } from "./paper.ts";
 import { height, names } from "./waves.ts";
 

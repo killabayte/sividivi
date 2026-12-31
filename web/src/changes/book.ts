@@ -3,8 +3,8 @@ export type Line = 6 | 7 | 8 | 9;
 /** The side of a coin that fell: they count 2 and 3. */
 export type Coin = 2 | 3;
 
-/** Six throws of three coins. Every side is equally likely, and no throw knows of another. */
-export const cast = (): Coin[][] => Array.from({ length: 6 }, () => Array.from(crypto.getRandomValues(new Uint8Array(3)), (byte) => (byte % 2 ? 3 : 2)));
+/** One throw of three coins. Every side is equally likely, and no throw knows of another. */
+export const toss = (): Coin[] => Array.from(crypto.getRandomValues(new Uint8Array(3)), (byte) => (byte % 2 ? 3 : 2));
 export function lineOf(coins: Coin[]): Line {
   if (coins.length !== 3) throw new RangeError("a line takes three coins");
   return coins.reduce((sum: number, coin) => sum + coin, 0) as Line;

@@ -10,6 +10,8 @@
 
 **The music of the biorhythms** ([`src/biorhythms/music`](../../biorhythms/music)) comes from the same plugin and the same day: `slow.m4a` without drums, `sunny.m4a`, `dancing.m4a` and `full.m4a`, each livelier than the one before. Each begins once and then goes round inside its file.
 
+**The Book of Changes** has five pieces ([`src/changes/music`](../../changes/music)) from the same plugin, of 31 December 2026: a guzheng alone or with a bamboo flute, a pipa, a hulusi, a yangqin with a zhongruan. One plays after another, with the water of a pond (`water.m4a`) under them. The coins, the brush and the paper ([`src/changes/sounds`](../../changes/sounds)) were generated in the same way.
+
 **The fire** (`fire.m4a`) burns beside every piece and goes round without a seam. It is joined from several takes of the same plugin.
 
 **The stones** are short cuts of real recordings, published on Freesound under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

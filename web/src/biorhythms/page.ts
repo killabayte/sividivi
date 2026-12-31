@@ -3,7 +3,7 @@ import { silence, wake } from "../output.ts";
 import { today as dateToday } from "../runes/draw.ts";
 import { forget, load, save } from "../store.ts";
 import { read as advise } from "./advice.ts";
-import { $, all, clamp, path, put } from "./dom.ts";
+import { $, all, clamp, path, put } from "../dom.ts";
 import * as music from "./music.ts";
 import { calm, finish, open } from "./opening.ts";
 import { chart, ink, layout, road, sheet, size } from "./paper.ts";
