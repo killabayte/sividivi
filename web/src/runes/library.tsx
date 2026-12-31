@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "preact/hooks";
+import { useLayoutEffect, useRef } from "preact/hooks";
 import type { Words } from "../language.ts";
 import { play } from "../sound.ts";
 import { Candle } from "./candle.tsx";
@@ -6,7 +6,7 @@ import { land } from "./cloth.tsx";
 import { Origin } from "./origin.tsx";
 import { ids, story, type Rune, type Side, type Text } from "./runes.ts";
 import { Stone } from "./stone.tsx";
-import { usual } from "./stones.ts";
+import { relight, usual, views, type Piece } from "./stones.ts";
 import "./library.css";
 
 type Book = { texts: Record<Rune, Text>; words: Words };
@@ -35,7 +35,7 @@ export function Library({ rune, reversed, day, texts, words }: Book & { day: str
             return (
               <li>
                 <a href={address(id)} style={{ left: `${across}%`, "--down": down / 100 }}>
-                  <Stone piece={usual(id)} rune={id} turn={turn} />
+                  <Stone piece={usual(id)} rune={id} turn={turn} small />
                   {texts[id].name}
                 </a>
               </li>
@@ -49,6 +49,19 @@ export function Library({ rune, reversed, day, texts, words }: Book & { day: str
       </a>
     </main>
   );
+}
+
+/** The light of a find that turns. Until its pictures are here the find turns with the light it has. */
+function Light({ piece, rune }: { piece: Piece; rune: Rune }) {
+  const quarter = useRef<HTMLCanvasElement>(null), half = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    let gone = false;
+    views(piece, rune).then((all) => gone || relight(piece, all, quarter.current!, half.current!)).catch(() => {});
+    return () => {
+      gone = true;
+    };
+  }, []);
+  return <><canvas class="quarter" ref={quarter} width="1" height="1" /><canvas class="half" ref={half} width="1" height="1" /></>;
 }
 
 function Entry({ rune, reversed, texts, words }: Book & Side) {
@@ -83,7 +96,11 @@ function Entry({ rune, reversed, texts, words }: Book & Side) {
     </nav>
   );
   // Turn the whole find, grain and all. Its shadow stays on the cloth.
-  const stone = <span class="held"><Stone piece={piece} rune={rune} turn={places[i]?.[2] ?? 13} turnable={!!text.reversed} /></span>;
+  const stone = (
+    <span class="held">
+      <Stone piece={piece} rune={rune} turn={places[i]?.[2] ?? 13}>{text.reversed && <Light piece={piece} rune={rune} />}</Stone>
+    </span>
+  );
   return (
     <main class="entry" tabIndex={-1} aria-labelledby="name" aria-describedby="meaning">
       <div class="study">
@@ -94,7 +111,8 @@ function Entry({ rune, reversed, texts, words }: Book & Side) {
             onClick={() => {
               play("touch");
               if (document.getElementById("name")!.getBoundingClientRect().top < 0) scrollTo(0, 0);
-              location.hash = address(rune) + (reversed ? "" : "/reversed");
+              // The address knows of a touch that this page has not heard of yet.
+              location.hash = address(rune) + (location.hash.endsWith("/reversed") ? "" : "/reversed");
             }}
             onTransitionEnd={(event) => {
               if (event.propertyName === "--spin") land({ piece, rune });

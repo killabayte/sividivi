@@ -3,35 +3,46 @@ import cis from "../src/runes/cis.json" with { type: "json" };
 import en from "../src/runes/en.json" with { type: "json" };
 import uk from "../src/runes/uk.json" with { type: "json" };
 import { ids, type Rune, type Text } from "../src/runes/runes.ts";
+import cisWords from "../src/words/cis.json" with { type: "json" };
+import enWords from "../src/words/en.json" with { type: "json" };
+import ukWords from "../src/words/uk.json" with { type: "json" };
 
 const all = (page: Page) => page.locator("main.library a[href^='#/runes/']");
 const name = (page: Page) => page.getByRole("heading", { level: 1 });
-const words = { "en-US": { library: "All runes", turn: "Turn the stone", texts: en }, "uk-UA": { library: "Усі руни", turn: "Перевернути руну", texts: uk }, "ru-RU": { library: "Все руны", turn: "Перевернуть руну", texts: cis } };
+const books: [string, typeof enWords, Record<Rune, Text>][] = [["en-US", enWords, en], ["uk-UA", ukWords, uk], ["ru-RU", cisWords, cis]];
 
 test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: "reduce" }));
 
-for (const [locale, { library, turn, texts }] of Object.entries(words))
+for (const [locale, words, texts] of books)
   test.describe(locale, () => {
     test.use({ locale });
     test("every rune opens with its own legend, and fifteen tell another one when they are turned", async ({ page }) => {
       await page.goto("./");
-      await page.getByRole("link", { name: library }).click();
-      await expect(page).toHaveTitle(`SiviDivi · ${library}`);
-      await expect(all(page)).toHaveText(ids.map((id) => (texts as Record<Rune, Text>)[id].name));
+      await page.getByRole("link", { name: words.library }).click();
+      await expect(page).toHaveTitle(`SiviDivi · ${words.library}`);
+      await expect(all(page)).toHaveText(ids.map((id) => texts[id].name));
+      expect(await all(page).evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(ids.map((id) => `#/runes/${id}`));
+      const button = page.getByRole("button", { name: words.turn });
+      const reads = async ({ sign, legend, source }: Pick<Text, "sign" | "legend" | "source">, origin: string) => {
+        await expect(name(page).locator("xpath=following-sibling::p")).toHaveText(sign);
+        await expect(page.locator("article > p")).toHaveText(legend.split("\n\n"));
+        await expect(page.locator("details > p")).toHaveText([origin, source || words.ours]);
+        await expect(page.locator(".closing")).toHaveCount(0);
+      };
       let turned = 0;
       for (const id of ids) {
-        const text: Text = (texts as Record<Rune, Text>)[id];
+        const text = texts[id];
         await page.goto(`./#/runes/${id}`);
         await expect(name(page)).toHaveText(text.name);
-        await expect(page.locator("article > p")).toHaveText(text.legend.split("\n\n"));
-        await expect(page.locator(".closing")).toHaveCount(0);
-        const button = page.getByRole("button", { name: turn });
+        await reads(text, text.origin);
         await expect(button).toHaveCount(text.reversed ? 1 : 0);
         if (!text.reversed) continue;
         turned++;
+        await expect(button).toHaveAttribute("aria-pressed", "false");
         await button.click();
         await expect(page).toHaveURL(new RegExp(`#/runes/${id}/reversed$`));
-        await expect(page.locator("article > p")).toHaveText(text.reversed.legend.split("\n\n"));
+        await expect(button).toHaveAttribute("aria-pressed", "true");
+        await reads(text.reversed, text.origin);
       }
       expect(turned).toBe(15);
     });
@@ -79,21 +90,74 @@ test("a look into the library disturbs neither the open cloth nor the rune of th
   await expect(name(page)).toHaveText(mine);
 });
 
-test("the host can't tell which rune is read", async ({ page }) => {
-  await page.goto("./#/runes");
-  await expect(page.locator(".library canvas")).toHaveCount(24);
-  await expect(page.locator(".library .late")).toHaveCount(0);
-  await page.goto("./#/runes/uruz");
+test("the host can't tell which rune is read", async ({ browser, baseURL }) => {
+  const traces = await Promise.all(["uruz", "fehu/reversed", "isa", "blank"].map(async (side) => {
+    const context = await browser.newContext({ baseURL: baseURL!, locale: "en-US", reducedMotion: "reduce" });
+    const page = await context.newPage(), asked = new Set<string>();
+    page.on("request", (request) => {
+      if (!/^(data|blob):/.test(request.url())) asked.add([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
+    });
+    await page.goto(`./#/runes/${side}`);
+    await expect(name(page)).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    const steps = [[...asked].sort()];
+    const turn = page.getByRole("button", { name: "Turn the stone" });
+    if (await turn.count()) await turn.click();
+    await page.keyboard.press("ArrowRight");
+    await page.getByRole("link", { name: "All runes" }).first().click();
+    await expect(all(page)).toHaveCount(25);
+    await page.waitForLoadState("networkidle");
+    steps.push([...asked].sort());
+    await context.close();
+    return steps;
+  }));
+  expect(traces[0]![0]!.length).toBeGreaterThan(60);
+  for (const trace of traces) expect(trace).toEqual(traces[0]);
+});
+
+test("a key pressed the moment a rune opens leads to the next one", async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, watch) => {
+      if (!document.querySelector(".entry")) return;
+      watch.disconnect();
+      dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", cancelable: true }));
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto("./#/runes/fehu");
+  await expect(page).toHaveURL(/#\/runes\/uruz$/);
   await expect(name(page)).toHaveText("Uruz");
-  await page.evaluate(() => document.fonts.ready);
-  const asked: string[] = [];
-  page.on("request", (request) => asked.push(request.url()));
-  for (const id of ids) {
-    await page.goto(`./#/runes/${id}`);
-    await expect(name(page)).toHaveText(en[id].name);
-  }
-  // The browser asks for the icon again at every address.
-  expect(asked.filter((url) => !url.includes("/icon-"))).toEqual([]);
+});
+
+test("two quick touches turn the stone and turn it back", async ({ page }) => {
+  await page.goto("./#/runes/fehu");
+  const turn = page.getByRole("button", { name: "Turn the stone" });
+  await turn.evaluate((button: HTMLElement) => (button.click(), button.click()));
+  await expect(page).toHaveURL(/#\/runes\/fehu$/);
+  await turn.evaluate((button: HTMLElement) => (button.click(), button.click(), button.click()));
+  await expect(name(page)).toHaveText("Fehu reversed");
+  await expect(turn).toHaveAttribute("aria-pressed", "true");
+  await turn.evaluate((button: HTMLElement) => (button.click(), button.click(), button.click()));
+  await expect(name(page)).toHaveText("Fehu");
+  await expect(turn).toHaveAttribute("aria-pressed", "false");
+});
+
+test("midnight takes nothing from a person who reads", async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 30, 23) });
+  await page.goto("./#/runes/fehu");
+  await page.locator("summary").click();
+  // The candle of the holidays shows that the page has heard of the new day.
+  await page.clock.fastForward("02:00:00");
+  await expect(page.locator(".candlelight")).toBeAttached();
+  await expect(page.locator("summary")).toBeFocused();
+  await expect(page.locator("details")).toHaveAttribute("open");
+});
+
+test("a find whose other carving does not come is there all the same", async ({ page }) => {
+  await page.route(/fehu-reversed/, (route) => route.abort());
+  await page.goto("./#/runes/fehu/reversed");
+  await expect(name(page)).toHaveText("Fehu reversed");
+  await expect(page.locator(".turn .late")).toHaveCount(0);
+  expect(await page.locator(".turn canvas").first().evaluate((canvas: HTMLCanvasElement) => canvas.width)).toBeGreaterThan(500);
 });
 
 for (const [width, height, locale] of [[320, 568, "uk-UA"], [390, 844, "ru-RU"], [768, 1024, "uk-UA"], [844, 390, "en-US"], [1440, 820, "ru-RU"]] as const)
@@ -141,8 +205,8 @@ test("a turned stone is still lit from the upper left", async ({ page }) => {
       return mean(0.24, 0.2) - mean(0.66, 0.72);
     }, picture);
   };
-  expect(await lit()).toBeGreaterThan(10);
+  await expect.poll(lit).toBeGreaterThan(10);
   await page.getByRole("button", { name: "Turn the stone" }).click();
   await expect(name(page)).toHaveText("Fehu reversed");
-  expect(await lit()).toBeGreaterThan(10);
+  await expect.poll(lit).toBeGreaterThan(10);
 });

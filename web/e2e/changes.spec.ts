@@ -185,3 +185,18 @@ test.describe("without motion", () => {
     await expect(answer(page)).toHaveText(/\S{3}/);
   });
 });
+
+test.describe("a small phone held sideways", () => {
+  test.use({ viewport: { width: 480, height: 320 } });
+  test("the ways to the other pages stand on the page", async ({ page }) => {
+    for (const part of ["changes/", "biorhythms/", ""]) {
+      await page.goto(`./${part}`);
+      const links = page.locator(".others a:visible");
+      await expect(links).toHaveCount(2);
+      for (const { left, right } of await links.evaluateAll((all) => all.map((link) => link.getBoundingClientRect().toJSON() as DOMRect))) {
+        expect(left).toBeGreaterThanOrEqual(0);
+        expect(right).toBeLessThanOrEqual(480);
+      }
+    }
+  });
+});

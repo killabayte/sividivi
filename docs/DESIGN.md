@@ -91,7 +91,7 @@ From 31 December to 14 January, by the date of the device, Linen lies in candlel
 
 One excellent theme for each part comes first, the other two follow. The first screen is the cloth with the stones already on it, never a menu. A link to the runes shows the pouch and three carved runes on the linen in a messenger, the icon on a phone is one stone on red cloth. The other two pages have a picture and an icon of their own.
 
-DOM and SVG, animation only with `transform` and `opacity`, prepared textures, no WebGL. Canvas only for the picture to share and to cut a rune into its stone. The page asks for all stones and carvings every time, whatever is drawn. The music plays from the first touch, "Road to the inn" for a new visitor. It rises slowly, settles down and rises again, and it never breaks off. The sound of the stones is always there and has no switch, and the stones land when a knock is heard. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
+DOM and SVG, animation only with `transform` and `opacity` (a turning find moves both with one angle), prepared textures, no WebGL. Canvas only for the picture to share, to cut a rune into its stone and to light a find that turns. The page asks for all stones and carvings every time, whatever is drawn. The music plays from the first touch, "Road to the inn" for a new visitor. It rises slowly, settles down and rises again, and it never breaks off. The sound of the stones is always there and has no switch, and the stones land when a knock is heard. Reduced motion is respected. Open fonts with good Cyrillic, served by us.
 
 ## 6. Accounts
 

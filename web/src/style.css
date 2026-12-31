@@ -244,6 +244,11 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 @media (max-width: 760px) and (orientation: portrait), (max-width: 559px) {
   .foot { flex-direction: column; gap: 4px; text-align: center; }
 }
+/* On a narrow phone held sideways the other pages stand at the bottom too. */
+@media (max-width: 559px) {
+  #app .others { display: flex; }
+  #app .head .others { display: none; }
+}
 @media (max-width: 383px) {
   .links .others { flex-basis: 100%; }
 }

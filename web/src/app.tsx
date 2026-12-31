@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import { About } from "./about.tsx";
 import mark from "./art/mark.svg";
 import { isLanguage, languages, order, pick, type Language } from "./language.ts";
@@ -36,7 +36,8 @@ export function App() {
     const title = isRune(page) ? texts[page].name + (reversed ? `, ${words.reversed}` : "") : page === "library" ? words.library : words.title;
     document.title = page === "about" ? words.aboutTitle : `SiviDivi · ${title}`;
   }, [language, page, reversed]);
-  useEffect(() => {
+  // Before the first paint: a key may be pressed at once.
+  useLayoutEffect(() => {
     const follow = () => setHash(location.hash);
     addEventListener("hashchange", follow);
     return () => removeEventListener("hashchange", follow);
@@ -79,11 +80,10 @@ export function App() {
           </select>
         </label>
       </header>
-      <Runes key={day} {...{ day, look, words, tag, texts }}>
-        {page === "table" ? null : page === "about" ? <About words={words} /> : (
-          <Library rune={page === "library" ? undefined : page} {...{ reversed, day, texts, words }} />
-        )}
-      </Runes>
+      {page === "about" ? <About words={words} /> : page !== "table" && (
+        <Library rune={page === "library" ? undefined : page} {...{ reversed, day, texts, words }} />
+      )}
+      <Runes key={day} away={page !== "table"} {...{ day, look, words, tag, texts }} />
     </>
   );
 }

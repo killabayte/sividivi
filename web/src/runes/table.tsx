@@ -1,4 +1,3 @@
-import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Words } from "../language.ts";
 import { load, save } from "../store.ts";
@@ -59,7 +58,7 @@ function Links({ words }: { words: Words }) {
 }
 
 /** The runes of one day. At midnight the whole table is set anew, whatever was going on: `key` is the day. */
-export function Runes({ day, look, children, words, tag, texts }: Saying & { look: () => void; children?: ComponentChildren }) {
+export function Runes({ day, look, away, words, tag, texts }: Saying & { look: () => void; away: boolean }) {
   // Each spread answers once a day.
   const [count, setCount] = useState(() => load("runes.spread", 1, isCount));
   const [kept, setKept] = useState(recall);
@@ -84,7 +83,6 @@ export function Runes({ day, look, children, words, tag, texts }: Saying & { loo
   }, [mine]);
 
   // A stone that was turning when we left the table has turned, and it does not fly in afterwards.
-  const away = !!children;
   useLayoutEffect(() => {
     if (!away) return;
     setFrom(undefined);
@@ -126,7 +124,7 @@ export function Runes({ day, look, children, words, tag, texts }: Saying & { loo
     return true;
   };
 
-  if (away) return <>{children}<Others words={words} /></>;
+  if (away) return <Others words={words} />;
   const places = spreads[count];
   if (bag)
     return (
