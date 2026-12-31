@@ -70,6 +70,8 @@ for (const [locale, title, sign, difference, place] of [
 });
 
 test("the coins follow the hand, the brush writes, the corner turns the sheet", async ({ page, baseURL }) => {
+  // Six throws with all their motion take 18 seconds on a fast computer.
+  test.slow();
   const problems = watched(page, baseURL!);
   await lines(page, "777777");
   await page.goto("changes/");
