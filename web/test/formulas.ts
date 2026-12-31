@@ -16,6 +16,8 @@ export const formulas = [
   formula("无大咎", "большой вины нет", "великої провини немає", "no great blame"),
   formula("吝", "стыд~", "сором~", "shame"),
   formula("厲", "опасн~", "небезпе~", "danger~"),
+  formula("坎有險", "в бездне есть опасность", "у безодні є небезпека", "in the abyss there is danger"),
+  formula("險且枕", "опасно, и опора шаткая", "небезпечно, і опора хитка", "dangerous, and the support is shaky"),
   formula("亨", "успех~", "успіх~", "success"),
   formula("亨于", "подносит дары|приносит жертву", "підносить дари|приносить жертву", "presents offerings to|makes an offering on"),
   formula("元亨", "велик~ успех~", "найвищ~ успіх~", "supreme success"),
