@@ -27,6 +27,7 @@ function speak(chosenLanguage: Language) {
   document.documentElement.lang = tag;
   document.title = `SiviDivi · ${w.title}`;
   for (const place of all("[data-word]")) place.textContent = w[place.dataset.word as Exclude<keyof Words, "moods">];
+  for (const place of all(".others")) place.setAttribute("aria-label", w.others);
   for (const [id, word] of Object.entries({ prev: w.prev, next: w.next, music: w.music, lang: w.language })) $("#" + id).setAttribute("aria-label", word);
   // The browser shows its own order of day, month and year in the field, and an empty field shows ours.
   const pattern = { day: w.formatDay, month: w.formatMonth, year: w.formatYear } as Record<string, string>;

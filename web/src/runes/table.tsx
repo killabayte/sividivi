@@ -41,11 +41,14 @@ const written = (day: string, tag: string) =>
 
 type Saying = { day: string; words: Words; tag: string; texts: Record<Rune, Text> };
 
-/** On a phone the header has no room for the way to the biorhythms. */
+/** The other pages of the site: in the header, and on a phone below, see header.css. */
+export const Others = ({ words }: { words: Words }) => (
+  <nav class="others" aria-label={words.others}><a class="quiet" href="biorhythms/">{words.biorhythms}</a></nav>
+);
 function Links({ words }: { words: Words }) {
   return (
     <div class="links">
-      <a class="quiet part" href="biorhythms/">{words.biorhythms}</a>
+      <Others words={words} />
       <a class="quiet" href="#/about">{words.about}</a>
     </div>
   );
@@ -118,11 +121,11 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
     return true;
   };
 
-  if (about) return <About words={words} />;
+  if (about) return <><About words={words} /><Others words={words} /></>;
   const places = spreads[count];
   if (bag)
     return (
-      <Cloth
+      <><Cloth
         bag={bag}
         touched={touched}
         title={words.touch}
@@ -134,7 +137,7 @@ export function Runes({ day, look, about, words, tag, texts }: Saying & { look: 
           setFrom(place);
           setBag(undefined);
         }}
-      />
+      /><Others words={words} /></>
     );
   const spread = <Spread count={count} words={words} onChange={change} />;
   if (mine)

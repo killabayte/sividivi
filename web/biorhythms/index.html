@@ -23,18 +23,18 @@
 </head>
 <body>
   <div class="linen" aria-hidden="true"></div>
-  <header>
+  <header class="head">
     <a class="brand" href="../">
       <img src="/src/art/mark.svg" width="35" height="35" alt="">SiviDivi
     </a>
-    <a class="quiet runes" href="../" data-word="runes"></a>
-    <button id="music" popovertarget="tunes">
+    <nav class="others"><a class="quiet" href="../" data-word="runes"></a></nav>
+    <button id="music" class="note" popovertarget="tunes">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M12 23V9l13-3v14M12 23a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM25 20a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/>
         <path id="mute" d="M5 5l22 22"/>
       </svg>
     </button>
-    <div id="tunes" popover>
+    <div id="tunes" class="tunes" popover>
       <fieldset>
         <legend data-word="music"></legend>
         <label><input type="radio" name="music" value="none" checked><span data-word="none"></span></label>
@@ -211,6 +211,7 @@
   </main>
 
   <footer>
+    <nav class="others"><a class="quiet" href="../" data-word="runes"></a></nav>
     <button class="quiet" id="forget" data-word="forget" hidden></button>
     <button class="quiet" id="about" data-word="about"></button>
   </footer>
