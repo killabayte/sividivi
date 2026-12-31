@@ -62,3 +62,33 @@ for (const part of ["", "biorhythms/"]) test(`a messenger finds the picture of t
   expect(new Set(icons.map(({ sizes }) => sizes))).toEqual(new Set(["192x192", "512x512"]));
   for (const { src, sizes } of icons) expect(await size(new URL(src, url).href)).toBe(sizes);
 });
+
+for (const [width, height] of [[1440, 820], [1024, 768], [844, 390], [390, 844], [320, 568]] as const) {
+  test(`nothing in the header jumps on the way to another page: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const upright = width < 761 && height > width;
+    /** The one link to `other` stands above on a wide window and below on an upright phone. */
+    const way = async (other: string) => {
+      const link = page.getByRole("link", { name: other, exact: true });
+      await expect(link).toHaveCount(1);
+      expect(await link.evaluate((link) => Boolean(link.closest(".head")))).toBe(!upright);
+      const { x, y, width, height } = (await link.boundingBox())!;
+      return upright ? [] : [x + width, y, height];
+    };
+    const header = async (address: string, other: string) => {
+      await page.goto(address);
+      await page.evaluate(() => document.fonts.ready);
+      const parts = await page.evaluate(() => [".brand", ".brand img", ".note", ".note svg", ".language", ".language svg", ".language select"].map((part) => {
+        const { x, y, width, height } = document.querySelector(`.head ${part}`)!.getBoundingClientRect();
+        return [part, x, y, width, height].join(" ");
+      }));
+      return [...parts, ...(await way(other))];
+    };
+    const runes = await header("", "Biorhythms");
+    expect(await header("biorhythms/", "Runes")).toEqual(runes);
+    await page.evaluate(() => localStorage.setItem("sividivi:1:birth", '"1991-09-25"'));
+    expect(await header("biorhythms/", "Runes")).toEqual(runes);
+    await expect(page.locator(".has-date")).toHaveCount(1);
+    expect(await header("#/about", "Biorhythms")).toEqual(runes);
+  });
+}
