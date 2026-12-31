@@ -6,6 +6,7 @@ import { ids, type Rune, type Text } from "../src/runes/runes.ts";
 import cisWords from "../src/words/cis.json" with { type: "json" };
 import enWords from "../src/words/en.json" with { type: "json" };
 import ukWords from "../src/words/uk.json" with { type: "json" };
+import { listen } from "./listen.ts";
 
 const all = (page: Page) => page.locator("main.library a[href^='#/runes/']");
 const name = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -93,7 +94,7 @@ test("a look into the library disturbs neither the open cloth nor the rune of th
 test("the host can't tell which rune is read", async ({ browser, baseURL }) => {
   const traces = await Promise.all(["uruz", "fehu/reversed", "isa", "blank"].map(async (side) => {
     const context = await browser.newContext({ baseURL: baseURL!, locale: "en-US", reducedMotion: "reduce" });
-    const page = await context.newPage(), asked = new Set<string>();
+    const page = await context.newPage(), stones = listen(page), asked = new Set<string>();
     page.on("request", (request) => {
       if (!/^(data|blob):/.test(request.url())) asked.add([request.method(), request.url(), request.postData(), JSON.stringify(request.headers())].join(" "));
     });
@@ -109,9 +110,10 @@ test("the host can't tell which rune is read", async ({ browser, baseURL }) => {
     await page.waitForLoadState("networkidle");
     steps.push([...asked].sort());
     await context.close();
-    return steps;
+    return { stones, steps };
   }));
-  expect(traces[0]![0]!.length).toBeGreaterThan(60);
+  // All 26 finds and 39 carvings, each once.
+  expect(traces[0]!.stones).toHaveLength(65);
   for (const trace of traces) expect(trace).toEqual(traces[0]);
 });
 

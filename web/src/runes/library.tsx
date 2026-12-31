@@ -6,7 +6,7 @@ import { land } from "./cloth.tsx";
 import { Origin } from "./origin.tsx";
 import { ids, story, type Rune, type Side, type Text } from "./runes.ts";
 import { Stone } from "./stone.tsx";
-import { relight, usual, views, type Piece } from "./stones.ts";
+import { relight, usual, type Piece } from "./stones.ts";
 import "./library.css";
 
 type Book = { texts: Record<Rune, Text>; words: Words };
@@ -55,11 +55,8 @@ export function Library({ rune, reversed, day, texts, words }: Book & { day: str
 function Light({ piece, rune }: { piece: Piece; rune: Rune }) {
   const quarter = useRef<HTMLCanvasElement>(null), half = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
-    let gone = false;
-    views(piece, rune).then((all) => gone || relight(piece, all, quarter.current!, half.current!)).catch(() => {});
-    return () => {
-      gone = true;
-    };
+    // The canvases are gone as soon as the entry is.
+    relight(piece, rune, () => (quarter.current && half.current ? [quarter.current, half.current] : undefined)).catch(() => {});
   }, []);
   return <><canvas class="quarter" ref={quarter} width="1" height="1" /><canvas class="half" ref={half} width="1" height="1" /></>;
 }

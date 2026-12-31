@@ -194,11 +194,16 @@ function light({ w, h, p }: Pixels, high: Pixels, strength: number) {
     }
 }
 
-/** What a find needs to be turned under the light. */
-export const views = (piece: Piece, rune: Rune) => Promise.all([face(piece, { rune, reversed: false }), picture(piece), picture(`${rune}-reversed`)]);
-/** Paints the find as it is lit after a quarter and after a half turn. Both line up with it grain for grain. */
-export function relight(piece: Piece, [front, back, cut]: Awaited<ReturnType<typeof views>>, quarter: HTMLCanvasElement, half: HTMLCanvasElement) {
-  const high = read(front), other = read(back);
+/**
+ * Paints a find as it is lit after a quarter and after a half turn. Both line up with it grain for grain. The carved find
+ * is made last: held while a picture never comes, it would stay in memory. Gives up as soon as nobody `waits`.
+ */
+export async function relight(piece: Piece, rune: Rune, waits: () => [quarter: HTMLCanvasElement, half: HTMLCanvasElement] | undefined) {
+  const [back, cut] = await Promise.all([picture(piece), picture(`${rune}-reversed`)]);
+  if (!waits()) return;
+  const front = await face(piece, { rune, reversed: false }), canvases = waits();
+  if (!canvases) return;
+  const [quarter, half] = canvases, high = read(front), other = read(back);
   light(other, high, falloff[piece]!);
   // The reversed carving is already upside down. Align it with the grain before the whole find rotates.
   const seat: Seat = [...finds[piece].seat];
