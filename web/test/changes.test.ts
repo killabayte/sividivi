@@ -22,8 +22,6 @@ test("every hexagram and every trigram has a name of its own in each language", 
   }
 });
 
-/** The texts come in parts, see #21 to #25. */
-const written = 36;
 type Text = { title: string; you: string; book: string; then: string; parable: string[] };
 const texts = Object.fromEntries(order.map((language) => {
   const folder = new URL(`../src/changes/texts/${language}/`, import.meta.url);
@@ -41,7 +39,7 @@ const expected = (at: string, original: string) => inChinese(original).flatMap((
 
 for (const language of order) {
   test(`${language}: every place of a hexagram has its texts, each short enough for the page, and a panda in its parable`, () => {
-    assert.equal(texts[language]!.length, written);
+    assert.equal(texts[language]!.length, chinese.length);
     texts[language]!.forEach((hexagram, i) => assert.deepEqual(Object.keys(hexagram), chinese[i]!.map((_, place) => String(place))));
     for (const { at, text } of all(language)) {
       assert.deepEqual(Object.keys(text), ["title", "you", "book", "then", "parable"], at);
