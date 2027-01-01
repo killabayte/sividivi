@@ -75,7 +75,8 @@ h1:focus { outline: none; }
 .late { animation: late 0s 1.5s backwards; }
 @keyframes late { from { opacity: 0; } }
 
-.links { display: flex; justify-content: center; gap: 22px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(12px, 25vw - 85px, 22px); }
+.links .others { column-gap: inherit; }
 /* One, two or three runes */
 .spreads { position: relative; z-index: 1; flex: none; display: flex; align-self: center; margin: 0; padding: 3px; border: 1px solid var(--hair); border-radius: 999px; background: #fffdf780; }
 .spreads label { position: relative; cursor: pointer; }
@@ -240,6 +241,17 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 .trouble { color: var(--accent); text-align: center; }
 .trouble:not(:empty) { margin-top: 10px; }
 .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 3px; font-size: 15px; }
+@media (max-width: 760px) and (orientation: portrait), (max-width: 559px) {
+  .foot { flex-direction: column; gap: 4px; text-align: center; }
+}
+/* On a narrow phone held sideways the other pages stand at the bottom too. */
+@media (max-width: 559px) {
+  #app .others { display: flex; }
+  #app .head .others { display: none; }
+}
+@media (max-width: 383px) {
+  .links .others { flex-basis: 100%; }
+}
 
 /* Two or three runes side by side, then one after another */
 .reading.several { justify-content: flex-start; padding-top: 16px; }

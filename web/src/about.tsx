@@ -15,7 +15,7 @@ export function About({ words }: { words: Words }) {
         <h2>{words.licence}</h2>
         <p>{words.licenceText} <a href={contact}>{words.contact}</a></p>
       </section>
-      <a class="quiet return" href="#/"><span aria-hidden="true">←</span> <span>{words.toTable}</span></a>
+      <a class="quiet return" href="#/"><span aria-hidden="true">←</span> <span>{words.title}</span></a>
     </main>
   );
 }

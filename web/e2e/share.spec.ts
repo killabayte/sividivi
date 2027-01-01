@@ -223,13 +223,13 @@ test("About opens from everywhere, and the way back leads to the rune", async ({
   await page.getByRole("combobox").selectOption("СНГ");
   await expect(page).toHaveTitle("О SiviDivi");
   await page.getByRole("combobox").selectOption("English");
-  await page.getByRole("link", { name: "Back to the table" }).click();
+  await page.getByRole("link", { name: "Divination" }).click();
   await first(page).click();
   await draw(page, 8);
   await expect(heading(page)).toHaveAccessibleDescription("Rune of the day");
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  for (const back of [() => page.goBack(), () => page.getByRole("link", { name: "Back to the table" }).click()]) {
+  for (const back of [() => page.goBack(), () => page.getByRole("link", { name: "Divination" }).click()]) {
     await page.getByRole("link", { name: "About" }).click();
     await expect(heading(page)).toHaveText("About SiviDivi");
     await back();
@@ -245,7 +245,7 @@ test("a stone that was turning when About came has turned", async ({ page }) => 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   // About is the page before the table, so the way back leads there from an open cloth.
   await page.goto("./#/about");
-  await page.getByRole("link", { name: "Back to the table" }).click();
+  await page.getByRole("link", { name: "Divination" }).click();
   const interrupted = async (stone: number) => {
     await page.locator(".cast:enabled").nth(stone - 1).click();
     await page.locator(".picked .flip").evaluate((flip) => flip.getAnimations()[0]!.pause());

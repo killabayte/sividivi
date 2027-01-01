@@ -1,0 +1,142 @@
+/* Keep the fine print legible even in a fold at the edge of the candlelight. */
+#app:has(> .library, > .entry) { --muted: #40362b; --accent: #632311; }
+
+/* Each family takes one line of linen, folded in two on a phone or an upright tablet. */
+.library {
+  --find: min(17.8vw, max(56px, 15.7vw, 10svh - 24px), 102px);
+  flex: 1; width: min(94%, 548px); margin-inline: auto; padding-bottom: 12px;
+  font: 400 clamp(15px, 4.35vw, 21px)/1.2 var(--serif);
+}
+.library-head { margin: 0 3.5% calc(.31 * var(--find)); }
+.library-head h1 { font-size: clamp(36px, 10.5vw, 54px); }
+.library-head .return { margin: 0; font-size: var(--link); }
+.family {
+  display: flex; flex-wrap: wrap; row-gap: calc(.18 * var(--find));
+  margin: 0; padding: 0; list-style: none;
+}
+.family + .family { margin-top: calc(.44 * var(--find)); }
+.family li { width: 25%; min-height: calc(1.05 * var(--find) + 1.2em); }
+.family a, .odin {
+  position: relative; display: flex; align-items: center; margin-inline: auto; width: max-content;
+}
+.family a { flex-direction: column; top: calc(var(--down) * var(--find)); }
+/* Tuck the name up closer to a little pebble. */
+.library .stone { width: var(--find); }
+.family .stone { margin-bottom: calc((var(--tall) - .9) * .46 * var(--find)); }
+.family a[href="#/runes/naudiz"] .stone { --tall: .79 !important; }
+.odin { gap: .5em; margin-top: calc(.26 * var(--find)); }
+.odin .stone { width: calc(1.14 * var(--find)); }
+.family a:focus-visible, .odin:focus-visible { color: var(--accent); }
+@media (hover: hover) {
+  .family a:hover, .odin:hover { color: var(--accent); text-decoration: underline 1px; text-underline-offset: .2em; }
+}
+
+.library .eve { overflow: hidden; }
+.library .candle { width: calc(108 * var(--u)); top: calc(var(--head) + 5px); right: calc(-25 * var(--u)); }
+.library .mandarin, .library .spruce { display: none; }
+
+@media (min-width: 760px) {
+  .library {
+    --find: min(9.2vw, max(80px, 17svh - 33px), 180px);
+    width: min(86%, max(780px, 145svh), 1740px);
+    display: flex; flex-direction: column; justify-content: center;
+    font-size: clamp(17px, min(1.55vw, 2.7svh), 27px); padding-block: 10px 24px;
+  }
+  .library-head { position: relative; margin: 0 0 calc(.22 * var(--find)); text-align: center; }
+  .library-head .return { position: absolute; left: 1%; top: 50%; transform: translateY(-50%); }
+  .library-head h1 { font-size: clamp(42px, 4.1vw, 74px); }
+  .family { position: relative; right: 2.5%; }
+  .family + .family { margin-top: calc(.32 * var(--find)); right: -3.2%; }
+  .family + .family + .family { right: .4%; }
+  .family li { width: 12.5%; }
+  .odin { margin-top: calc(.17 * var(--find)); left: 3%; }
+  .library .candle { width: min(13vw, 190px); right: max(-4.4vw, -55px); }
+  .library .mandarin, .library .spruce { display: block; }
+  .library .mandarin { width: var(--find); left: 2vw; bottom: 3%; }
+  .library .spruce { width: calc(1.4 * var(--find)); left: 4vw; bottom: 0; transform: rotate(-111deg); }
+}
+@media (min-width: 760px) and (orientation: portrait) {
+  .library {
+    --find: min(8svh, 14vw, 156px);
+    width: min(77%, 6.6 * var(--find)); padding-block: 8px 12px; font-size: clamp(18px, 2svh, 27px);
+  }
+  .family li { width: 25%; }
+  .family + .family { margin-top: calc(.42 * var(--find)); }
+}
+
+/* One stone stays beside its story for as long as there is room. */
+.entry {
+  --size: clamp(145px, min(49vw, 25svh), 250px);
+  width: min(100% - 2 * var(--side), 540px); margin: 0 auto; padding-bottom: 16px;
+}
+.entry:focus { outline: none; }
+.study, .legend > div { text-align: center; }
+.neighbours {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px;
+  margin: 0 auto; max-width: 30em; font-size: var(--link);
+}
+.neighbours a { display: inline-flex; gap: .3em; align-items: center; min-height: 44px; white-space: nowrap; }
+.neighbours a:first-child { justify-self: start; text-align: left; }
+.neighbours a:last-child { justify-self: end; text-align: right; }
+.neighbours span { font: 400 1.4em/1 var(--serif); }
+.neighbours .quiet, .neighbours span, .turn-label { color: var(--accent); }
+.study .neighbours { margin-bottom: clamp(12px, 3svh, 36px); }
+.entry > .neighbours { border-top: 1px solid var(--hair); margin-top: 16px; padding-top: 10px; }
+.held {
+  display: block; width: var(--size); margin: auto;
+  filter: drop-shadow(2px 3px 2px rgba(var(--shade), .45)) drop-shadow(5px 8px 7px rgba(var(--shade), .32)) drop-shadow(11px 16px 15px rgba(var(--shade), .18));
+}
+.held .stone { --tall: .94 !important; }
+.held .stone > :is(canvas, img) { filter: none; }
+.turn { display: block; margin-inline: auto; }
+.turn-label {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  margin-top: 4px; min-height: 44px; font-size: 15px; font-weight: 500;
+  text-decoration: underline 1px var(--hair); text-underline-offset: .23em;
+}
+.turn svg { width: 29px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.turn[aria-pressed=true] svg { transform: scaleX(-1); }
+/* The find comes nearest the eye halfway round. A second touch can catch it in midair. */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.turn .stone {
+  --high: sin(var(--spin, 0deg));
+  --over: calc(1 - cos(var(--spin, 0deg)));
+  transform: translateY(calc(-5% * var(--high))) rotate(var(--spin, 0deg)) scale(calc(1 + .1 * var(--high)));
+}
+/* The next light takes over at 90 degrees, then the last at 180. Both follow the angle on the way back too. */
+.turn .quarter { opacity: calc((var(--over) + var(--high)) / 2); }
+.turn .half { opacity: calc((var(--over) - var(--high)) / 2); }
+.turn[aria-pressed=true] .stone { --spin: 180deg; }
+@media (hover: hover) {
+  .neighbours a:hover, .turn:hover .turn-label { color: var(--accent); text-decoration: underline 1px; text-underline-offset: .23em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .turn .stone { transition: --spin .68s cubic-bezier(.36, -.05, .2, 1.08); }
+}
+.legend { margin-top: 18px; }
+.legend h1 { font-size: clamp(35px, 10vw, 48px); text-wrap: balance; }
+.legend h1 em { font-size: .5em; letter-spacing: 0; color: var(--muted); }
+.legend .sign { margin-top: 6px; text-wrap: balance; }
+.legend article { line-height: 1.47; }
+@media (min-width: 900px), (min-width: 760px) and (orientation: landscape) {
+  .entry {
+    --size: clamp(172px, min(28vw, 46svh), 21.5em);
+    flex: 1; width: min(89%, 62.5em); display: grid; grid-template-columns: 39% 54%; gap: 7%;
+    font-size: clamp(20px, 1.08vw, 28px);
+    align-content: center; padding-block: clamp(24px, 5svh, 72px);
+  }
+  .study { align-self: start; position: sticky; top: max(10px, (100svh - var(--size) - 164px) / 2); }
+  .study .neighbours { margin-bottom: clamp(28px, 6svh, 80px); }
+  .turn-label { margin-top: 16px; font-size: .85em; }
+  .turn svg { width: 1.7em; }
+  .legend { margin-top: 0; }
+  .legend > div { text-align: left; }
+  .legend h1 { font-size: clamp(44px, 4.4vw, 3.6em); }
+  .legend .sign { font-size: .9em; }
+  .legend article { margin-top: 1.1em; padding-top: 1.1em; }
+  .entry > .neighbours { display: none; }
+}
+@media (min-width: 900px) {
+  .legend article { font-size: inherit; }
+  .legend summary, .legend .source { font-size: .75em; }
+}
