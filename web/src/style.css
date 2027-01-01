@@ -333,9 +333,9 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
   .still { height: 100%; overflow: visible; }
   /* The turned twig reaches below the page. */
   #app:has(.still .eve) { overflow-y: clip; }
-  .eve, .candlelight { --candle: min(190px, 21svh); }
-  #app:has(> .table) .candlelight { --flame: calc(var(--things) - 60px + var(--candle) * .08) calc(var(--head) - 40px + var(--candle) / 2); }
-  .still .candle { right: calc(60px - var(--candle) * .58); top: -40px; width: var(--candle); }
+  .eve, .candlelight { --candle: min(190px, 21svh); --in: calc(60px - var(--candle) * .58); --down: -40px; }
+  #app:has(> .table) .candlelight { --flame: calc(var(--things) - var(--in) - var(--candle) / 2) calc(var(--head) + var(--down) + var(--candle) / 2); }
+  .still .candle { right: var(--in); top: var(--down); width: var(--candle); }
   .casting .cast { left: var(--wide-x); top: var(--wide-y); width: 7.66%; }
   .face .stone { --turn: var(--wide-a) !important; }
   .front .stone { --turn: -5deg !important; }
@@ -366,23 +366,27 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 
 /* A phone held sideways is wide and low. The button and all the stones are on the screen at once. */
 @media (orientation: landscape) and (max-height: 540px) {
+  /* The camera of a phone may be on either side, its bar is below. */
+  #app { --left: max(var(--side), env(safe-area-inset-left, 0px)); --right: max(var(--side), env(safe-area-inset-right, 0px)); }
   .table { grid-template-rows: minmax(0, 1fr); }
   .arrangement { width: min(104%, (100svh - 64px) * 1.24); transform: translate(-2%, -50%); }
-  .eve, .candlelight { --candle: min(21svh, 10.5vw); }
+  .eve, .candlelight { --candle: min(21svh, 10.5vw); --in: 6px; --down: 0px; }
   .oats { position: absolute; top: -4px; right: 14px; bottom: auto; width: 20svh; }
-  .welcome { padding: 0 var(--side) 4px 12px; }
+  .welcome { padding: 0 var(--right) 4px 12px; }
   .welcome h1 { font-size: clamp(30px, 11svh, 44px); }
   .welcome p { margin-top: 2px; font-size: clamp(16px, 4.9svh, 20px); line-height: 1.32; }
   .choices { gap: 6px; margin-top: clamp(8px, 10svh - 24px, 18px); }
+  .choices .spreads { flex-wrap: wrap; }
   .choices .spreads span { padding: 0 8px; }
   .choices .primary { min-height: 48px; font-size: 17px; }
   .choices .links { margin-top: -6px; }
-  .scatter { flex-direction: row; gap: 0; padding: 0 var(--side) 10px 0; }
-  .ask { flex: 1; padding: 0 12px 0 var(--side); }
+  /* The stones at the edge lie a little over it. */
+  .scatter { flex-direction: row; gap: 0; padding: 0 calc(var(--right) + 12px) 10px 0; }
+  .ask { flex: 1; padding: 0 12px 0 var(--left); }
   .scatter h1 { padding: 0; font-size: clamp(26px, 9svh, 38px); }
-  .casting { width: min(64vw, (100svh - var(--head) - 14px) * 1.855); aspect-ratio: 820/442; }
+  .casting { width: min(64vw, (100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - var(--head) - 14px) * 1.855); aspect-ratio: 820/442; }
 }
-/* Here the candle would stand on the name of the site, and the oats on a stone. */
+/* Here they would lie on the stones. */
 @media (orientation: landscape) and (max-height: 540px) and (max-width: 659px) {
   .still .candle, .oats { display: none; }
 }

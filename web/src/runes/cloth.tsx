@@ -101,8 +101,8 @@ export function Cloth({ bag, touched, title, places, label, name, onTouch, onTur
     const next = [...touched, index];
     if (open < touched.length || touched.includes(index)) return;
     if (!onTouch(next, next.map((i) => ({ ...bag[i]!, piece: pieces[i]! }))) || !alone) return;
-    const [cloth, here] = [casting.current!, button].map((element) => element.getBoundingClientRect());
-    button.style.setProperty("--dx", `${cloth!.x + cloth!.width / 2 - here!.x - here!.width / 2}px`);
+    const [table, cloth, here] = [casting.current!.parentElement!, casting.current!, button].map((element) => element.getBoundingClientRect());
+    button.style.setProperty("--dx", `${table!.x + table!.width / 2 - here!.x - here!.width / 2}px`);
     button.style.setProperty("--dy", `${cloth!.y + cloth!.height / 2 - here!.y - here!.height / 2}px`);
   };
 
