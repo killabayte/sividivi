@@ -325,18 +325,28 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
   .arrangement { width: min(94vw, 760px); }
 }
 
-@media (min-width: 900px) {
-  :root { --side: clamp(44px, 6.1vw, 130px); }
-  .table { grid-template: minmax(420px, 1fr) / 54.5% 1fr; align-items: center; }
+/* A computer, and a phone held sideways: the things lie on the left, the words stand on the right. */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 540px) {
+  /* How far the things reach. The switch between one, two and three runes needs its room too. */
+  #app { --things: min(54.5%, 100% - 338px); }
+  .table { grid-template: minmax(0, 1fr) / var(--things) minmax(0, 1fr); align-items: center; }
   .still { height: 100%; overflow: visible; }
-  .arrangement { width: min(59vw, max(614px, (100svh - 202px) * 1.24), 1080px); transform: translate(-2%, -53%); }
-  .oats { position: fixed; top: auto; bottom: 4svh; width: min(10vw, 170px); }
-  .welcome { padding: 0 var(--side) 8svh 3vw; }
   /* The turned twig reaches below the page. */
   #app:has(.still .eve) { overflow-y: clip; }
   .eve, .candlelight { --candle: min(190px, 21svh); }
-  #app:has(> .table) .candlelight { --flame: calc(54.5% - 60px + var(--candle) * .08) calc(var(--head) - 40px + var(--candle) / 2); }
+  #app:has(> .table) .candlelight { --flame: calc(var(--things) - 60px + var(--candle) * .08) calc(var(--head) - 40px + var(--candle) / 2); }
   .still .candle { right: calc(60px - var(--candle) * .58); top: -40px; width: var(--candle); }
+  .casting .cast { left: var(--wide-x); top: var(--wide-y); width: 7.66%; }
+  .face .stone { --turn: var(--wide-a) !important; }
+  .front .stone { --turn: -5deg !important; }
+}
+
+@media (min-width: 900px) {
+  :root { --side: clamp(44px, 6.1vw, 130px); }
+  .table { grid-template-rows: minmax(420px, 1fr); }
+  .arrangement { width: min(59vw, max(614px, (100svh - 202px) * 1.24), 1080px); transform: translate(-2%, -53%); }
+  .oats { position: fixed; top: auto; bottom: 4svh; width: min(10vw, 170px); }
+  .welcome { padding: 0 var(--side) 8svh 3vw; }
   .still .mandarin { left: 10px; bottom: 34px; width: min(196px, 22svh); }
   .still .spruce { left: 46px; bottom: -26px; width: min(246px, 27.5svh); }
   .reading .candle { right: -207px; top: 10px; width: 190px; }
@@ -348,11 +358,31 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
   .choices { max-width: 460px; margin-top: 34px; }
   .choices .primary { min-height: 65px; font-size: 20px; }
   .casting { width: min(82vw, max(620px, (100svh - 260px) * 1.855), 1030px); aspect-ratio: 820/442; }
-  .casting .cast { left: var(--wide-x); top: var(--wide-y); width: 7.66%; }
-  .face .stone { --turn: var(--wide-a) !important; }
-  .front .stone { --turn: -5deg !important; }
   .reading { width: min(654px, 65vw); }
   article { font-size: 20px; }
   article .closing { font-size: 23px; }
   .about p { font-size: 20px; }
+}
+
+/* A phone held sideways is wide and low. The button and all the stones are on the screen at once. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .table { grid-template-rows: minmax(0, 1fr); }
+  .arrangement { width: min(104%, (100svh - 64px) * 1.24); transform: translate(-2%, -50%); }
+  .eve, .candlelight { --candle: min(21svh, 10.5vw); }
+  .oats { position: absolute; top: -4px; right: 14px; bottom: auto; width: 20svh; }
+  .welcome { padding: 0 var(--side) 4px 12px; }
+  .welcome h1 { font-size: clamp(30px, 11svh, 44px); }
+  .welcome p { margin-top: 2px; font-size: clamp(16px, 4.9svh, 20px); line-height: 1.32; }
+  .choices { gap: 6px; margin-top: clamp(8px, 10svh - 24px, 18px); }
+  .choices .spreads span { padding: 0 8px; }
+  .choices .primary { min-height: 48px; font-size: 17px; }
+  .choices .links { margin-top: -6px; }
+  .scatter { flex-direction: row; gap: 0; padding: 0 var(--side) 10px 0; }
+  .ask { flex: 1; padding: 0 12px 0 var(--side); }
+  .scatter h1 { padding: 0; font-size: clamp(26px, 9svh, 38px); }
+  .casting { width: min(64vw, (100svh - var(--head) - 14px) * 1.855); aspect-ratio: 820/442; }
+}
+/* Here the candle would stand on the name of the site, and the oats on a stone. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 659px) {
+  .still .candle, .oats { display: none; }
 }
