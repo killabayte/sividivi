@@ -327,8 +327,8 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 
 /* A computer, and a phone held sideways: the things lie on the left, the words stand on the right. */
 @media (min-width: 900px), (orientation: landscape) and (max-height: 540px) {
-  /* How far the things reach. The switch between one, two and three runes needs its room too. */
-  #app { --things: min(54.5%, 100% - 338px); }
+  /* How far the things reach. */
+  #app { --things: 54.5%; }
   .table { grid-template: minmax(0, 1fr) / var(--things) minmax(0, 1fr); align-items: center; }
   .still { height: 100%; overflow: visible; }
   /* The turned twig reaches below the page. */
@@ -366,8 +366,11 @@ details .source { color: var(--muted); font: 400 15px/1.4 var(--sans); }
 
 /* A phone held sideways is wide and low. The button and all the stones are on the screen at once. */
 @media (orientation: landscape) and (max-height: 540px) {
-  /* The camera of a phone may be on either side, its bar is below. */
-  #app { --left: max(var(--side), env(safe-area-inset-left, 0px)); --right: max(var(--side), env(safe-area-inset-right, 0px)); }
+  /* The camera of a phone may be on either side, its bar is below. The switch between one, two and three runes needs 290px. */
+  #app {
+    --left: max(var(--side), env(safe-area-inset-left, 0px)); --right: max(var(--side), env(safe-area-inset-right, 0px));
+    --things: min(54.5%, 100% - 302px - var(--right));
+  }
   .table { grid-template-rows: minmax(0, 1fr); }
   .arrangement { width: min(104%, (100svh - 64px) * 1.24); transform: translate(-2%, -50%); }
   .eve, .candlelight { --candle: min(21svh, 10.5vw); --in: 6px; --down: 0px; }

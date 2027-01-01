@@ -15,9 +15,9 @@ const lost = (page: Page, free: typeof none) => page.locator(".cast").evaluateAl
 }), free);
 
 // Phones held sideways, some of them with the bars of the browser.
-for (const [width, height, edges] of [[568, 320, none], [740, 288, none], [667, 331, none], [844, 335, camera], [844, 390, none], [932, 430, camera]] as const)
+for (const [width, height, edges] of [[568, 320, none], [740, 288, none], [740, 288, camera], [667, 331, none], [844, 335, camera], [844, 390, none], [932, 430, camera]] as const)
   for (const [locale, words] of [["en-US", en], ["uk-UA", uk], ["ru-RU", cis]] as const)
-    test.describe(`${width} × ${height}, ${locale}`, () => {
+    test.describe(`${width} × ${height}${edges === camera ? " with a camera" : ""}, ${locale}`, () => {
       test.use({ viewport: { width, height }, locale, contextOptions: { reducedMotion: "reduce" } });
 
       test("the button and then all stones are on the screen of a phone held sideways", async ({ page, context }) => {
